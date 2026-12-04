@@ -184,7 +184,9 @@ os.system("bash /etc/DigitProtect/firewall.sh")
 
 app = Flask(__name__)
 api = Api(app)
-key_valid = "SECRET_KEY_HERE"
+key_valid = os.environ.get("VLADIBEER_API_KEY")
+if not key_valid:
+    raise RuntimeError("VLADIBEER_API_KEY environment variable is not set")
 set_string = "set"
 drop_string = "drop"
 setup_string = "setup"

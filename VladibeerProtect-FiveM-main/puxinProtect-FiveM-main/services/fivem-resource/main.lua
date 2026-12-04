@@ -13,7 +13,7 @@ disabledProxies = {
 ProxyPairs = {}
 AleardyWhitlelist = {}
 
-local ApiKey = "SECRET_KEY_HERE"
+local ApiKey = GetConvar("vladibeer_apikey", "")
 local FivemIP = "REPLACE_WITH_FIVEM_SERVER_IP"
 local FivemPort = 30120 -- Replace with your FiveM server port
 local DomainName = "replaceby.domainname.fr"

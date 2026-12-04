@@ -5,3 +5,5 @@ set sv_forceIndirectListing true
 sv_listingIPOverride "https://replaceby.domainname.fr:443/"
 sv_listingHostOverride "replaceby.domainname.fr:443"
 sv_endpointprivacy true
+# Vladibeer-protect : clef API partagee (doit matcher VLADIBEER_API_KEY cote proxies/loadbalancer)
+set vladibeer_apikey "REMPLACE_PAR_TA_CLEF"
