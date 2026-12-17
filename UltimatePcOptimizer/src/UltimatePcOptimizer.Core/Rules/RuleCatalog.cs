@@ -11,10 +11,16 @@ public static class RuleCatalog
 {
     public static IReadOnlyList<IOptimizationRule> Default() => new IOptimizationRule[]
     {
+        // Reversible Windows tuning (conditional on current state)
         new GameModeRule(),
+        new HagsRule(),
+        new VisualEffectsRule(),
+        new PowerPlanRule(),
+        // Read-only findings
         new DisplayRefreshRule(),
         new SmartHealthRule(),
         new MemoryPressureRule(),
         new NvidiaPresenceRule(),
+        new StartupLoadRule(),
     };
 }

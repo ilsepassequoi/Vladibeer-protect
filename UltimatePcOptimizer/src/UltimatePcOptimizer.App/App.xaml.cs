@@ -33,9 +33,12 @@ public partial class App : Application
         ISystemInventoryProvider inventory = new WindowsInventoryProvider();
         var engine = new RuleEngine(RuleCatalog.Default());
         var audit = new AuditService(inventory, engine, log);
-        var executor = new RegistryChangeExecutor(backup, log);
+        var executor = new SystemChangeExecutor(backup, log);
+        var network = new NetworkAuditService(new SystemNetworkProbe());
+        var restore = new WindowsSystemRestore();
+        var sampler = new WindowsMetricsSampler();
 
-        var main = new MainViewModel(audit, executor, backup, dataDir);
+        var main = new MainViewModel(audit, executor, backup, dataDir, network, restore, sampler);
         var window = new MainWindow { DataContext = main };
         window.Show();
     }

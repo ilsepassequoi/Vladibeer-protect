@@ -19,16 +19,18 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | Domaine | État | Fiches |
 |---|---|---|
 | Architecture modulaire (UI / Core / collecte / règles / exécution / journal / sauvegarde) | ✅ | 09, 10, 11 |
-| Audit matériel/logiciel **en lecture seule** (CPU, GPU, RAM, stockage, écrans, carte mère, logiciels, démarrage) | ✅ | 18–24, 31 |
+| Audit matériel/logiciel **en lecture seule** (CPU, GPU, RAM, stockage, écrans, carte mère, logiciels, démarrage, **processus, services**) | ✅ | 18–26, 31 |
 | Moteur de règles versionné + détection de conflits | ✅ | 12 |
-| Recommandations traçables (effet, risque, prérequis, retour arrière) | ✅ | 28 |
-| Sauvegarde avant changement + restauration sélective | ✅ | 99, 101 |
-| Exécuteur de changement **typé et réversible** (registre) | ✅ | 09, 10 |
-| Journalisation sans secrets | ✅ | 14 |
-| Rapport d'audit HTML exportable, chaque valeur sourcée | ✅ | 18, 98 |
-| Interface sombre, accessible, navigation, profils (fiche 02) | ✅ | 05, 06, 07, 08 |
-| Tests unitaires du moteur (12, verts) | ✅ | 103 |
-| Modules NVIDIA / Réseau / Streaming / Monitoring / Benchmarks | 🔲 spécifiés, non implémentés (affichés honnêtement comme « à venir ») | 40–97 |
+| **Pack de réglages Windows réversibles** : Game Mode, HAGS, effets visuels, plan d'alimentation | ✅ | 34, 35, 36, 37 |
+| **Diagnostic réseau mesuré** : latence, gigue, pertes, DNS (méthode documentée) | ✅ | 81, 84, 86 |
+| **Monitoring temps réel** CPU / mémoire (fenêtre glissante) | ✅ | 91 |
+| **Comparaison avant/après** des constats | 🟡 | 95 |
+| Sauvegarde avant changement + restauration sélective + **point de restauration système** | ✅ | 99, 100, 101 |
+| Exécuteur de changement **typé et réversible** (registre + plan d'alimentation) | ✅ | 09, 10 |
+| Journalisation sans secrets · rapport HTML sourcé | ✅ | 14, 18, 98 |
+| Interface sombre, accessible, navigation, profils | ✅ | 02, 05–08 |
+| Tests unitaires du moteur (**27, verts**) | ✅ | 103 |
+| Modules NVIDIA, jeux Fortnite/Valorant, OBS/streaming, benchmarks FPS | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–80, 92–94 |
 | Installateur signé, mises à jour | 🔲 à faire | 16, 17 |
 
 Voir [`docs/STATUS.md`](docs/STATUS.md) pour le détail fiche par fiche.

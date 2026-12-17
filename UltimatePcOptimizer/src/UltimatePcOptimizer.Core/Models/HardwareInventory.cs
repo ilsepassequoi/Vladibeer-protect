@@ -106,6 +106,9 @@ public sealed record HardwareInventory
     public IReadOnlyList<ServiceEntry> Services { get; init; } = Array.Empty<ServiceEntry>();
     public IReadOnlyList<ProcessSnapshot> TopProcesses { get; init; } = Array.Empty<ProcessSnapshot>();
 
+    /// <summary>Current value of known Windows tuning settings (fiche 12 conditionality).</summary>
+    public TuningSnapshot Tuning { get; init; } = TuningSnapshot.Empty;
+
     /// <summary>Human-readable notes about what could not be collected and why.</summary>
     public IReadOnlyList<string> CollectionNotes { get; init; } = Array.Empty<string>();
 }

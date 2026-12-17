@@ -3,7 +3,6 @@ using UltimatePcOptimizer.App.Services;
 using UltimatePcOptimizer.Core.Abstractions;
 using UltimatePcOptimizer.Core.Backup;
 using UltimatePcOptimizer.Core.Diagnostics;
-using UltimatePcOptimizer.Core.Rules;
 
 namespace UltimatePcOptimizer.App.ViewModels;
 
@@ -33,9 +32,9 @@ public sealed class MainViewModel : ViewModelBase
         new NavItem { Key = "nvidia",     Label = "NVIDIA",      Glyph = "\uE7F4", Implemented = false },
         new NavItem { Key = "games",      Label = "Jeux",        Glyph = "\uE7FC", Implemented = false },
         new NavItem { Key = "streaming",  Label = "Streaming",   Glyph = "\uE714", Implemented = false },
-        new NavItem { Key = "network",    Label = "Réseau",      Glyph = "\uE968", Implemented = false },
-        new NavItem { Key = "hardware",   Label = "Matériel",    Glyph = "\uE950", Implemented = false },
-        new NavItem { Key = "monitoring", Label = "Monitoring",  Glyph = "\uE9D2", Implemented = false },
+        new NavItem { Key = "network",    Label = "Réseau",      Glyph = "\uE968", Implemented = true },
+        new NavItem { Key = "hardware",   Label = "Matériel",    Glyph = "\uE950", Implemented = true },
+        new NavItem { Key = "monitoring", Label = "Monitoring",  Glyph = "\uE9D2", Implemented = true },
         new NavItem { Key = "backups",    Label = "Sauvegardes", Glyph = "\uE777", Implemented = true },
         new NavItem { Key = "settings",   Label = "Paramètres",  Glyph = "\uE713", Implemented = false },
     };
@@ -44,14 +43,22 @@ public sealed class MainViewModel : ViewModelBase
     public object Current { get => _current; private set => Set(ref _current, value); }
 
     private readonly BackupsViewModel _backups;
+    private readonly NetworkViewModel _network;
+    private readonly MonitoringViewModel _monitoring;
+    private readonly HardwareViewModel _hardware;
 
     public RelayCommand<string> NavigateCommand { get; }
 
-    public MainViewModel(AuditService audit, IChangeExecutor executor, IBackupStore backup, string dataDir)
+    public MainViewModel(
+        AuditService audit, IChangeExecutor executor, IBackupStore backup, string dataDir,
+        NetworkAuditService network, ISystemRestore restore, IMetricsSampler sampler)
     {
-        Diagnostic = new DiagnosticViewModel(audit, executor, dataDir);
+        Diagnostic = new DiagnosticViewModel(audit, executor, dataDir, restore);
         Dashboard = new DashboardViewModel(Diagnostic);
         _backups = new BackupsViewModel(backup);
+        _network = new NetworkViewModel(network);
+        _monitoring = new MonitoringViewModel(sampler);
+        _hardware = new HardwareViewModel(Diagnostic);
 
         NavigateCommand = new RelayCommand<string>(Navigate);
         Current = Dashboard;
@@ -63,6 +70,9 @@ public sealed class MainViewModel : ViewModelBase
         {
             "home" => Dashboard,
             "diagnostic" => Diagnostic,
+            "network" => _network,
+            "monitoring" => _monitoring,
+            "hardware" => _hardware,
             "backups" => _backups,
             _ => new PlaceholderViewModel(
                 Sections.FirstOrDefault(s => s.Key == key)?.Label ?? "Section")

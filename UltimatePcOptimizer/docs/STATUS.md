@@ -42,8 +42,8 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 | 22 | Carte mère / BIOS / Secure Boot / TPM | ✅ (lecture seule, aucun flash) |
 | 23 | Écrans et fréquence réelle vs max | ✅ (EnumDisplaySettings) |
 | 24 | Inventaire logiciels | ✅ (clés Uninstall) |
-| 25 | Inventaire processus | 🟡 (modèle prêt ; collecteur à brancher) |
-| 26 | Services et tâches planifiées | 🟡 (modèle prêt ; collecteur à brancher) |
+| 25 | Inventaire processus | ✅ (top par mémoire + échantillon CPU) |
+| 26 | Services | ✅ (listing + classification ; graphe de dépendances à la demande 🔲) |
 | 27 | Journaux système / erreurs | 🔲 |
 | 28 | Rapport de santé hiérarchisé | ✅ |
 
@@ -52,13 +52,13 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 |---|---|---|
 | 29 | Nettoyage temporaire sécurisé | 🔲 |
 | 30 | Nettoyage composants Windows (DISM/Storage Sense) | 🔲 |
-| 31 | Applications au démarrage | 🟡 (inventaire ✅ ; activation/désactivation via règle 🔲) |
+| 31 | Applications au démarrage | ✅ (inventaire + constat + recommandation guidée) |
 | 32 | Applications en arrière-plan | 🔲 |
-| 33 | Politique de gestion des services | 🔲 |
-| 34 | Paramètres gaming Windows (Game Mode) | ✅ (règle réversible) |
-| 35 | HAGS / planification GPU | 🔲 |
-| 36 | Plan d'alimentation | 🔲 (type de changement prévu) |
-| 37 | Animations / effets visuels | 🔲 |
+| 33 | Politique de gestion des services | 🟡 (inventaire ✅ ; changement de type reste guidé/élévation 🔲) |
+| 34 | Paramètres gaming Windows (Game Mode) | ✅ (règle réversible, conditionnelle) |
+| 35 | HAGS / planification GPU | ✅ (règle réversible, élévation + redémarrage) |
+| 36 | Plan d'alimentation | ✅ (exécuteur PowerPlan réversible) |
+| 37 | Animations / effets visuels | ✅ (règle réversible) |
 | 38 | Confidentialité / tâches de fond | 🔲 |
 | 39 | Intégrité Windows (SFC/DISM en lecture) | 🔲 |
 
@@ -82,18 +82,28 @@ toucher à l'intégrité anti-cheat** (fiche 68).
 mixte. À faire via détection OBS + recommandations guidées.
 
 ## I. Réseau / débit / latence / routeur (81–90)
-🔲. Mesures ping/jitter/pertes/bufferbloat avec méthode documentée (fiche 03) et
-serveurs identifiés ; assistance routeur **guidée** sans prise de contrôle (fiche 89).
+| Fiche | Sujet | État |
+|---|---|---|
+| 81 | Audit réseau initial | ✅ (service de mesure + constats) |
+| 84 | Ping / gigue / pertes | ✅ (méthode documentée, serveurs identifiés) |
+| 86 | DNS et résolution | ✅ (temps + échec) |
+| 82/83/85/87/88 | Ethernet / Wi-Fi / bufferbloat / carte réseau / upload stream | 🔲 |
+| 89 | Routeur QoS/SQM | 🔲 (restera **guidé**, sans prise de contrôle) |
+| 90 | Diagnostic réseau continu | 🔲 |
 
 ## J. Monitoring / benchmarks / preuve des gains (91–98)
-🔲 sauf export de rapport (98, ✅). Le monitoring temps réel, frametime/1 % low et la
-comparaison avant/après (fiche 95) s'appuieront sur le modèle d'audit déjà sourcé.
+| Fiche | Sujet | État |
+|---|---|---|
+| 91 | Monitoring temps réel | ✅ (CPU/mémoire, fenêtre glissante, moyenne/pic) |
+| 95 | Comparaison avant/après | 🟡 (diff des constats ✅ ; benchmark FPS reproductible 🔲) |
+| 98 | Export des rapports | ✅ |
+| 92/93/94/96/97 | Frametime/1 % low, benchmarks, goulots, alertes | 🔲 |
 
 ## K. Sauvegarde / restauration / tests / livraison (99–108)
 | Fiche | Sujet | État |
 |---|---|---|
 | 99 | Sauvegarde avant changement | ✅ |
-| 100 | Point de restauration système | 🔲 (à ajouter via `SystemRestore`) |
+| 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ |
 | 102 | Sécurité applicative | 🟡 (moindre privilège, pas de shell, pas de télémétrie) |
 | 103 | Tests unitaires et intégration | ✅ (12 tests du moteur, verts) |
@@ -107,11 +117,16 @@ comparaison avant/après (fiche 95) s'appuieront sur le modèle d'audit déjà s
 
 ## Prochaines étapes recommandées (par priorité)
 
-1. Brancher les collecteurs déjà modélisés : processus (25) et services (26).
-2. Point de restauration système (100) avant toute campagne de changements.
-3. Pack de règles « réglages sûrs Windows » : plan d'alimentation (36), HAGS (35),
-   effets visuels (37), démarrage (31) — toutes réversibles, risque faible.
-4. Composant d'exécution élevé séparé (fiche 10) pour les écritures HKLM/services.
-5. NVIDIA via NVAPI (53–62) et détection de jeux (63).
-6. Monitoring + comparaison avant/après (91–98), puis réseau (81–90).
+Faits à l'incrément 2 : collecteurs processus/services (25/26), point de restauration
+(100), pack de réglages Windows sûrs (34/35/36/37), démarrage (31), réseau (81/84/86),
+monitoring (91), comparaison avant/après (95, partiel).
+
+À suivre :
+1. Composant d'exécution élevé séparé (fiche 10) pour écritures HKLM/services sans
+   lancer toute l'app en administrateur.
+2. NVIDIA via NVAPI (53–62) : détection des capacités, profils par application, Reflex.
+3. Détection des jeux et profils Fortnite/Valorant (63–70), sans toucher l'anti-cheat.
+4. Benchmarks reproductibles + frametime/1 % low (92–94) pour prouver les gains (fiche 03).
+5. Réseau avancé : Wi-Fi, bufferbloat, carte réseau (82–88).
+6. Nettoyage sûr (29/30) via Storage Sense/DISM documentés.
 7. Installateur MSIX signé + mises à jour vérifiées (16, 17).

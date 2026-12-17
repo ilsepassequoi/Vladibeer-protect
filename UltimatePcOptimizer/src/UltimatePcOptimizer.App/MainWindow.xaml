@@ -155,6 +155,152 @@
             </Grid>
         </DataTemplate>
 
+        <!-- ===== Réseau ===== -->
+        <DataTemplate DataType="{x:Type vm:NetworkViewModel}">
+            <Grid Margin="28">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0">
+                    <TextBlock Text="Réseau" Style="{StaticResource H1}"/>
+                    <TextBlock Style="{StaticResource Muted}"
+                               Text="Mesure latence, gigue, pertes et DNS vers des serveurs identifiés. Rien n'est modifié."/>
+                </StackPanel>
+                <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,14,0,12">
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Lancer la mesure" Style="{StaticResource AccentButton}" Command="{Binding RunCommand}"/>
+                        <TextBlock Text="{Binding Status}" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                    </StackPanel>
+                </Border>
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <ItemsControl ItemsSource="{Binding Pings}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource Card}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Target}" FontWeight="SemiBold" Width="140"/>
+                                            <TextBlock Text="{Binding Stats}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="Constats réseau" Style="{StaticResource H2}"/>
+                        <ItemsControl ItemsSource="{Binding Findings}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource Card}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Explanation}" Margin="0,6,0,0"/>
+                                            <TextBlock Text="{Binding Sources}" Style="{StaticResource Muted}" Margin="0,6,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{Binding Method}" Style="{StaticResource Muted}" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </DataTemplate>
+
+        <!-- ===== Monitoring ===== -->
+        <DataTemplate DataType="{x:Type vm:MonitoringViewModel}">
+            <StackPanel Margin="28">
+                <TextBlock Text="Monitoring" Style="{StaticResource H1}"/>
+                <TextBlock Style="{StaticResource Muted}" Text="Échantillonnage CPU et mémoire, sans jauge décorative."/>
+                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                    <Button Content="Démarrer" Style="{StaticResource AccentButton}" Command="{Binding StartCommand}"/>
+                    <Button Content="Arrêter" Command="{Binding StopCommand}" Margin="8,0,0,0"/>
+                </StackPanel>
+                <WrapPanel Margin="0,14,0,0">
+                    <Border Style="{StaticResource Card}" Width="200">
+                        <StackPanel>
+                            <TextBlock Text="CPU" Style="{StaticResource Muted}"/>
+                            <TextBlock Text="{Binding Cpu, StringFormat={}{0:F0} %}" FontSize="30" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Width="200" Margin="12,0,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Mémoire" Style="{StaticResource Muted}"/>
+                            <TextBlock Text="{Binding Mem, StringFormat={}{0:F0} %}" FontSize="30" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Width="200" Margin="12,0,0,0">
+                        <StackPanel>
+                            <TextBlock Text="CPU moyenne / pic" Style="{StaticResource Muted}"/>
+                            <TextBlock FontSize="30" FontWeight="SemiBold">
+                                <Run Text="{Binding AvgCpu, StringFormat={}{0:F0}}"/><Run Text=" / "/><Run Text="{Binding PeakCpu, StringFormat={}{0:F0}}"/><Run Text=" %"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </WrapPanel>
+                <TextBlock Text="{Binding Status}" Style="{StaticResource Muted}" Margin="0,12,0,0"/>
+            </StackPanel>
+        </DataTemplate>
+
+        <!-- ===== Matériel (processus / services) ===== -->
+        <DataTemplate DataType="{x:Type vm:HardwareViewModel}">
+            <Grid Margin="28">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0">
+                    <TextBlock Text="Matériel · Processus · Services" Style="{StaticResource H1}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Actualiser (relance l'audit)" Command="{Binding RefreshCommand}"/>
+                        <TextBlock Text="{Binding Status}" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+                <Grid Grid.Row="1" Margin="0,14,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <DockPanel Grid.Column="0" Margin="0,0,8,0">
+                        <TextBlock DockPanel.Dock="Top" Text="Processus (par mémoire)" Style="{StaticResource H2}"/>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding Processes}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource Card}" Padding="12">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Name}" Width="190" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Cpu}" Width="60" Foreground="{StaticResource TextSecondary}"/>
+                                                <TextBlock Text="{Binding Memory}" Foreground="{StaticResource TextSecondary}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                    <DockPanel Grid.Column="1" Margin="8,0,0,0">
+                        <TextBlock DockPanel.Dock="Top" Text="Services" Style="{StaticResource H2}"/>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding Services}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource Card}" Padding="12">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Display}" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Detail}" Style="{StaticResource Muted}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Grid>
+            </Grid>
+        </DataTemplate>
+
         <!-- ===== Placeholder (section spécifiée, non implémentée) ===== -->
         <DataTemplate DataType="{x:Type vm:PlaceholderViewModel}">
             <StackPanel Margin="28">

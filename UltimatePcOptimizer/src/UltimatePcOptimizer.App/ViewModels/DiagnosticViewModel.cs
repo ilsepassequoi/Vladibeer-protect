@@ -51,6 +51,7 @@ public sealed class DiagnosticViewModel : ViewModelBase
     private readonly AuditService _audit;
     private readonly IChangeExecutor _executor;
     private readonly string _dataDir;
+    private readonly ISystemRestore? _restore;
 
     public ObservableCollection<FindingRow> Findings { get; } = new();
     public ObservableCollection<RecommendationRow> Recommendations { get; } = new();
@@ -80,11 +81,12 @@ public sealed class DiagnosticViewModel : ViewModelBase
     public RelayCommand ExportReportCommand { get; }
     public RelayCommand ApplyAcceptedCommand { get; }
 
-    public DiagnosticViewModel(AuditService audit, IChangeExecutor executor, string dataDir)
+    public DiagnosticViewModel(AuditService audit, IChangeExecutor executor, string dataDir, ISystemRestore? restore = null)
     {
         _audit = audit;
         _executor = executor;
         _dataDir = dataDir;
+        _restore = restore;
         _selectedScenario = Scenarios[1]; // Competitive by default for this product
 
         RunAuditCommand = new RelayCommand(RunAuditAsync, () => !Busy);
@@ -146,6 +148,14 @@ public sealed class DiagnosticViewModel : ViewModelBase
     {
         var accepted = Recommendations.Where(r => r.Accepted).ToList();
         if (accepted.Count == 0) { Status = "Aucune recommandation sélectionnée."; return; }
+
+        // Spec fiche 100: create a system restore point before a batch of changes.
+        if (_restore is not null && accepted.Any(r => r.Model.Change is not null))
+        {
+            Status = "Création d'un point de restauration système…";
+            var rp = await _restore.CreateAsync("Ultimate PC Optimizer — avant optimisation");
+            Status = rp.Message;
+        }
 
         int applied = 0;
         foreach (var row in accepted)

@@ -3,15 +3,16 @@ using UltimatePcOptimizer.Core.Models;
 namespace UltimatePcOptimizer.Core.Rules.Catalog;
 
 /// <summary>
-/// Spec fiche 34 — Windows gaming settings. Proposes enabling Windows Game Mode
-/// for competitive/mixed scenarios when it is currently off. Fully reversible via
-/// a single HKCU value, low risk, no elevation, no reboot.
+/// Spec fiche 34 — Windows gaming settings. Proposes enabling Windows Game Mode for
+/// competitive/mixed scenarios when it is currently off. Conditional on the tuning
+/// snapshot (fiche 12): if already enabled, the rule does not apply. Fully reversible
+/// via a single HKCU value, low risk, no elevation, no reboot.
 /// </summary>
 public sealed class GameModeRule : IOptimizationRule
 {
-    public const string RegistryTarget = @"HKCU\Software\Microsoft\GameBar\AutoGameModeEnabled";
+    public const string RegistryTarget = TuningKeys.GameModeTarget;
     public string Id => "WIN.GAME_MODE";
-    public int Version => 1;
+    public int Version => 2;
     public string Title => "Activer le mode Jeu de Windows";
 
     public RuleResult Evaluate(RuleContext context)
@@ -19,10 +20,10 @@ public sealed class GameModeRule : IOptimizationRule
         if (context.Scenario is UsageScenario.General)
             return RuleResult.NotApplicable("Pertinent seulement pour les profils jeu/streaming (fiche 34).");
 
-        // We read current state from the inventory's startup/registry probe in a
-        // real run. Here the inventory does not carry per-value registry reads, so
-        // we model the rule as "propose, then the executor checks and skips if
-        // already set" — the proposal remains honest and reversible.
+        var current = context.Inventory.Tuning.Get(TuningKeys.GameMode);
+        if (current == "1")
+            return RuleResult.NotApplicable("Le mode Jeu est déjà activé.");
+
         var rec = new Recommendation
         {
             RuleId = Id,
@@ -34,7 +35,7 @@ public sealed class GameModeRule : IOptimizationRule
                 "Peut réduire de petites saccades liées à des tâches de fond. Aucun gain de FPS garanti.",
             Risk = RiskLevel.Low,
             Prerequisites = new[] { "Windows 11", "Compte utilisateur courant (HKCU)" },
-            EvidenceSources = new[] { "Scénario sélectionné : " + context.Scenario },
+            EvidenceSources = new[] { "État actuel : " + (current ?? "non défini"), "Scénario : " + context.Scenario },
             RequiresElevation = false,
             RequiresReboot = false,
             RollbackPlan =

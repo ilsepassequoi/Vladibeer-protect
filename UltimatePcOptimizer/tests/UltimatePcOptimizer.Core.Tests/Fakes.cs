@@ -15,6 +15,29 @@ public sealed class FakeInventoryProvider : ISystemInventoryProvider
         => Task.FromResult(_inventory);
 }
 
+/// <summary>Deterministic network probe for testing the diagnostic logic without a network.</summary>
+public sealed class FakeNetworkProbe : INetworkProbe
+{
+    private readonly Dictionary<string, PingResult> _pings;
+    private readonly Dictionary<string, DnsResult> _dns;
+
+    public FakeNetworkProbe(
+        IEnumerable<PingResult>? pings = null,
+        IEnumerable<DnsResult>? dns = null)
+    {
+        _pings = (pings ?? Enumerable.Empty<PingResult>()).ToDictionary(p => p.Host);
+        _dns = (dns ?? Enumerable.Empty<DnsResult>()).ToDictionary(d => d.Host);
+    }
+
+    public Task<PingResult> PingAsync(string host, int count, int timeoutMs, CancellationToken ct = default)
+        => Task.FromResult(_pings.TryGetValue(host, out var p)
+            ? p
+            : new PingResult(host, count, count, Enumerable.Repeat(20.0, count).ToList()));
+
+    public Task<DnsResult> ResolveAsync(string host, CancellationToken ct = default)
+        => Task.FromResult(_dns.TryGetValue(host, out var d) ? d : new DnsResult(host, true, 10, 1));
+}
+
 internal static class Build
 {
     private static readonly DateTimeOffset At = DateTimeOffset.UnixEpoch;
@@ -26,7 +49,9 @@ internal static class Build
         MemoryInfo? memory = null,
         IReadOnlyList<DisplayInfo>? displays = null,
         IReadOnlyList<GpuInfo>? gpus = null,
-        IReadOnlyList<StorageDevice>? storage = null)
+        IReadOnlyList<StorageDevice>? storage = null,
+        IReadOnlyList<StartupEntry>? startup = null,
+        IDictionary<string, string?>? tuning = null)
         => new()
         {
             Memory = memory ?? new MemoryInfo
@@ -40,5 +65,7 @@ internal static class Build
             Displays = displays ?? Array.Empty<DisplayInfo>(),
             Gpus = gpus ?? Array.Empty<GpuInfo>(),
             Storage = storage ?? Array.Empty<StorageDevice>(),
+            StartupItems = startup ?? Array.Empty<StartupEntry>(),
+            Tuning = tuning is null ? TuningSnapshot.Empty : new TuningSnapshot(new Dictionary<string, string?>(tuning)),
         };
 }

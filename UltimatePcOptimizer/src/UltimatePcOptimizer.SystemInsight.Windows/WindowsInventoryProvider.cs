@@ -57,6 +57,18 @@ public sealed class WindowsInventoryProvider : ISystemInventoryProvider
 
         progress?.Report("Éléments de démarrage…");
         var startup = SoftwareCollector.CollectStartup(at, notes);
+        ct.ThrowIfCancellationRequested();
+
+        progress?.Report("Services Windows…");
+        var services = ProcessServiceCollector.CollectServices(notes);
+        ct.ThrowIfCancellationRequested();
+
+        progress?.Report("Processus (échantillon CPU)…");
+        var processes = ProcessServiceCollector.CollectTopProcesses(15, notes);
+        ct.ThrowIfCancellationRequested();
+
+        progress?.Report("Réglages Windows actuels…");
+        var tuning = TuningCollector.Collect(notes);
 
         return new HardwareInventory
         {
@@ -70,6 +82,9 @@ public sealed class WindowsInventoryProvider : ISystemInventoryProvider
             Motherboard = board,
             InstalledSoftware = software,
             StartupItems = startup,
+            Services = services,
+            TopProcesses = processes,
+            Tuning = tuning,
             CollectionNotes = notes
         };
     }
