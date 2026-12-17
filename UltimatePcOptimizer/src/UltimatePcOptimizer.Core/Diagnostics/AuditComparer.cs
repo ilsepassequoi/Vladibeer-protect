@@ -22,18 +22,27 @@ public sealed record AuditComparison(
 /// </summary>
 public static class AuditComparer
 {
-    public static AuditComparison Compare(AuditReport before, AuditReport after)
+    public static AuditComparison Compare(AuditReport before, AuditReport after) =>
+        Diff(before.AuditId, before.Findings, before.Recommendations.Count,
+             after.AuditId, after.Findings, after.Recommendations.Count);
+
+    /// <summary>Compares two persisted summaries (spec fiche 95, cross-session).</summary>
+    public static AuditComparison Compare(AuditSummary before, AuditSummary after) =>
+        Diff(before.AuditId, before.Findings, before.RecommendationCount,
+             after.AuditId, after.Findings, after.RecommendationCount);
+
+    private static AuditComparison Diff(
+        Guid beforeId, IReadOnlyList<AuditFinding> beforeFindings, int beforeRecs,
+        Guid afterId, IReadOnlyList<AuditFinding> afterFindings, int afterRecs)
     {
-        var beforeById = before.Findings.ToDictionary(f => f.Id, f => f);
-        var afterById = after.Findings.ToDictionary(f => f.Id, f => f);
+        // Distinct-by-id (an id can appear once per audit; guard against dupes defensively).
+        var beforeById = beforeFindings.GroupBy(f => f.Id).ToDictionary(g => g.Key, g => g.First());
+        var afterById = afterFindings.GroupBy(f => f.Id).ToDictionary(g => g.Key, g => g.First());
 
         var resolved = beforeById.Keys.Except(afterById.Keys).Select(id => beforeById[id]).ToList();
         var added = afterById.Keys.Except(beforeById.Keys).Select(id => afterById[id]).ToList();
         var still = beforeById.Keys.Intersect(afterById.Keys).ToList();
 
-        return new AuditComparison(
-            before.AuditId, after.AuditId,
-            resolved, added, still,
-            before.Recommendations.Count, after.Recommendations.Count);
+        return new AuditComparison(beforeId, afterId, resolved, added, still, beforeRecs, afterRecs);
     }
 }

@@ -24,14 +24,14 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Pack de réglages Windows réversibles** : Game Mode, HAGS, effets visuels, plan d'alimentation | ✅ | 34, 35, 36, 37 |
 | **Diagnostic réseau mesuré** : latence, gigue, pertes, DNS (méthode documentée) | ✅ | 81, 84, 86 |
 | **Monitoring temps réel** CPU / mémoire (fenêtre glissante) | ✅ | 91 |
-| **Comparaison avant/après** des constats | 🟡 | 95 |
+| **Comparaison avant/après** des constats (persistée entre sessions) | ✅ | 95 |
 | Sauvegarde avant changement + restauration sélective + **point de restauration système** | ✅ | 99, 100, 101 |
 | Exécuteur de changement **typé et réversible** (registre + plan d'alimentation) | ✅ | 09, 10 |
 | Journalisation sans secrets · rapport HTML sourcé | ✅ | 14, 18, 98 |
 | Interface sombre, accessible, navigation, profils | ✅ | 02, 05–08 |
 | **Détection des jeux installés** (Fortnite, Valorant, CS2, …) | ✅ | 63 |
 | **Profil par jeu** : désactivation réversible des optimisations plein écran | 🟡 | 64, 66 |
-| Tests unitaires du moteur (**62, verts**) | ✅ | 103 |
+| Tests unitaires du moteur (**66, verts**) | ✅ | 103 |
 | NVIDIA (NVAPI), OBS/streaming, benchmarks FPS, limitation FPS | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 65–80, 92–94 |
 | Installateur signé, mises à jour | 🔲 à faire | 16, 17 |
 

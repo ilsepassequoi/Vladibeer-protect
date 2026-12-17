@@ -51,9 +51,10 @@ public sealed class MainViewModel : ViewModelBase
 
     public MainViewModel(
         AuditService audit, IChangeExecutor executor, IBackupStore backup, string dataDir,
-        NetworkAuditService network, ISystemRestore restore, IMetricsSampler sampler)
+        NetworkAuditService network, ISystemRestore restore, IMetricsSampler sampler,
+        JsonAuditHistoryStore history)
     {
-        Diagnostic = new DiagnosticViewModel(audit, executor, dataDir, restore);
+        Diagnostic = new DiagnosticViewModel(audit, executor, dataDir, restore, history);
         Dashboard = new DashboardViewModel(Diagnostic);
         _backups = new BackupsViewModel(backup);
         _network = new NetworkViewModel(network);

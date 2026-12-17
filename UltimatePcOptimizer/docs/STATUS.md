@@ -104,7 +104,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | Fiche | Sujet | État |
 |---|---|---|
 | 91 | Monitoring temps réel | ✅ (CPU/mémoire, fenêtre glissante, moyenne/pic) |
-| 95 | Comparaison avant/après | 🟡 (diff des constats ✅ ; benchmark FPS reproductible 🔲) |
+| 95 | Comparaison avant/après | ✅ (persistance des audits + diff inter-sessions ; benchmark FPS reste 🔲) |
 | 98 | Export des rapports | ✅ |
 | 92/93/94/96/97 | Frametime/1 % low, benchmarks, goulots, alertes | 🔲 |
 

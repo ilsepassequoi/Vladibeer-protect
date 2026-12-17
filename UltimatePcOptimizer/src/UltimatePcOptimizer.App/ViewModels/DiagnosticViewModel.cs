@@ -52,6 +52,7 @@ public sealed class DiagnosticViewModel : ViewModelBase
     private readonly IChangeExecutor _executor;
     private readonly string _dataDir;
     private readonly ISystemRestore? _restore;
+    private readonly JsonAuditHistoryStore? _history;
 
     public ObservableCollection<FindingRow> Findings { get; } = new();
     public ObservableCollection<RecommendationRow> Recommendations { get; } = new();
@@ -71,6 +72,9 @@ public sealed class DiagnosticViewModel : ViewModelBase
     private string _status = "Prêt. L'audit est en lecture seule : aucun paramètre ne sera modifié.";
     public string Status { get => _status; set => Set(ref _status, value); }
 
+    private string _comparison = "";
+    public string Comparison { get => _comparison; set => Set(ref _comparison, value); }
+
     private bool _busy;
     public bool Busy { get => _busy; set { if (Set(ref _busy, value)) { RunAuditCommand.RaiseCanExecuteChanged(); } Raise(nameof(HasReport)); } }
 
@@ -81,12 +85,14 @@ public sealed class DiagnosticViewModel : ViewModelBase
     public RelayCommand ExportReportCommand { get; }
     public RelayCommand ApplyAcceptedCommand { get; }
 
-    public DiagnosticViewModel(AuditService audit, IChangeExecutor executor, string dataDir, ISystemRestore? restore = null)
+    public DiagnosticViewModel(AuditService audit, IChangeExecutor executor, string dataDir,
+        ISystemRestore? restore = null, JsonAuditHistoryStore? history = null)
     {
         _audit = audit;
         _executor = executor;
         _dataDir = dataDir;
         _restore = restore;
+        _history = history;
         _selectedScenario = Scenarios[1]; // Competitive by default for this product
 
         RunAuditCommand = new RelayCommand(RunAuditAsync, () => !Busy);
@@ -122,6 +128,8 @@ public sealed class DiagnosticViewModel : ViewModelBase
 
             Status = $"Audit terminé : {Findings.Count} constat(s), {Recommendations.Count} recommandation(s). " +
                      "Aucun changement appliqué.";
+
+            await SaveAndCompareAsync(report);
         }
         catch (Exception ex)
         {
@@ -132,6 +140,34 @@ public sealed class DiagnosticViewModel : ViewModelBase
             Busy = false;
             ExportReportCommand.RaiseCanExecuteChanged();
             ApplyAcceptedCommand.RaiseCanExecuteChanged();
+        }
+    }
+
+    private async Task SaveAndCompareAsync(AuditReport report)
+    {
+        if (_history is null) return;
+        try
+        {
+            var summary = AuditSummary.From(report);
+            var previous = await _history.GetPreviousAsync(summary.AuditId);
+            await _history.SaveAsync(summary);
+
+            if (previous is null)
+            {
+                Comparison = "Premier audit enregistré : un prochain audit pourra être comparé à celui-ci.";
+                return;
+            }
+
+            var cmp = AuditComparer.Compare(previous, summary);
+            Comparison =
+                $"Depuis l'audit du {previous.GeneratedAt.LocalDateTime:g} : " +
+                $"{cmp.Resolved.Count} constat(s) résolu(s), {cmp.New.Count} nouveau(x), " +
+                $"{cmp.StillPresent.Count} inchangé(s). " +
+                "(Comparaison des constats, pas une preuve de gain de FPS — fiche 03.)";
+        }
+        catch (Exception ex)
+        {
+            Comparison = "Historique indisponible : " + ex.Message;
         }
     }
 

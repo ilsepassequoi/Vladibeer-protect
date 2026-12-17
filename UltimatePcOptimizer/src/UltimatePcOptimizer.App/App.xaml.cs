@@ -37,8 +37,9 @@ public partial class App : Application
         var network = new NetworkAuditService(new SystemNetworkProbe());
         var restore = new WindowsSystemRestore();
         var sampler = new WindowsMetricsSampler();
+        var history = new JsonAuditHistoryStore(Path.Combine(dataDir, "history"));
 
-        var main = new MainViewModel(audit, executor, backup, dataDir, network, restore, sampler);
+        var main = new MainViewModel(audit, executor, backup, dataDir, network, restore, sampler, history);
         var window = new MainWindow { DataContext = main };
         window.Show();
     }
