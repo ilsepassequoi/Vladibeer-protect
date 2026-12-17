@@ -92,8 +92,9 @@ mixte. À faire via détection OBS + recommandations guidées.
 |---|---|---|
 | 81 | Audit réseau initial | ✅ (service de mesure + constats) |
 | 84 | Ping / gigue / pertes | ✅ (méthode documentée, serveurs identifiés) |
+| 85 | Bufferbloat et saturation de ligne | ✅ (latence à vide vs sous charge, note A→F) |
 | 86 | DNS et résolution | ✅ (temps + échec) |
-| 82/83/85/87/88 | Ethernet / Wi-Fi / bufferbloat / carte réseau / upload stream | 🔲 |
+| 82/83/87/88 | Ethernet / Wi-Fi / carte réseau / upload stream | 🔲 |
 | 89 | Routeur QoS/SQM | 🔲 (restera **guidé**, sans prise de contrôle) |
 | 90 | Diagnostic réseau continu | 🔲 |
 
@@ -136,6 +137,6 @@ Fait aux incréments 3–4 : détection des jeux (63) + 1ʳᵉ règle de profil 
 2. Suite des profils par jeu (65/69) : modes de rendu, restauration par jeu.
 3. NVIDIA via NVAPI (53–62) : détection des capacités, profils par application, Reflex.
 4. Benchmarks reproductibles + frametime/1 % low (92–94) pour prouver les gains (fiche 03).
-5. Réseau avancé : Wi-Fi, bufferbloat, carte réseau (82–88).
+5. Réseau avancé : Wi-Fi, carte réseau, upload en stream (82/83/87/88).
 6. Nettoyage sûr (29/30) via Storage Sense/DISM documentés.
 7. Installateur MSIX signé + mises à jour vérifiées (16, 17).

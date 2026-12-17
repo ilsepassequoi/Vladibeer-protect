@@ -36,6 +36,47 @@ public sealed class SystemNetworkProbe : INetworkProbe
         return new PingResult(host, count, received, rtts);
     }
 
+    public async Task<PingResult> PingUnderLoadAsync(string host, int count, int timeoutMs, string loadUrl, CancellationToken ct = default)
+    {
+        using var loadCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        var downloads = StartLoad(loadUrl, parallel: 4, loadCts.Token);
+        try
+        {
+            // Give the download a moment to ramp up and fill buffers.
+            await Task.Delay(500, ct).ConfigureAwait(false);
+            return await PingAsync(host, count, timeoutMs, ct).ConfigureAwait(false);
+        }
+        finally
+        {
+            loadCts.Cancel();
+            try { await Task.WhenAll(downloads).ConfigureAwait(false); } catch { /* cancellation expected */ }
+        }
+    }
+
+    private static Task[] StartLoad(string url, int parallel, CancellationToken ct)
+    {
+        var tasks = new Task[parallel];
+        for (int i = 0; i < parallel; i++) tasks[i] = DownloadLoopAsync(url, ct);
+        return tasks;
+    }
+
+    private static async Task DownloadLoopAsync(string url, CancellationToken ct)
+    {
+        using var http = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
+        var buffer = new byte[64 * 1024];
+        while (!ct.IsCancellationRequested)
+        {
+            try
+            {
+                using var resp = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);
+                await using var stream = await resp.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
+                while (await stream.ReadAsync(buffer, ct).ConfigureAwait(false) > 0 && !ct.IsCancellationRequested) { }
+            }
+            catch (OperationCanceledException) { break; }
+            catch { await Task.Delay(100, ct).ContinueWith(_ => { }, TaskScheduler.Default).ConfigureAwait(false); }
+        }
+    }
+
     public async Task<DnsResult> ResolveAsync(string host, CancellationToken ct = default)
     {
         var sw = Stopwatch.StartNew();

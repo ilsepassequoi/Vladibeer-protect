@@ -29,14 +29,37 @@ public sealed class NetworkViewModel : ViewModelBase
     public string Method { get => _method; set => Set(ref _method, value); }
 
     private bool _busy;
-    public bool Busy { get => _busy; set { if (Set(ref _busy, value)) RunCommand.RaiseCanExecuteChanged(); } }
+    public bool Busy { get => _busy; set { if (Set(ref _busy, value)) { RunCommand.RaiseCanExecuteChanged(); BufferbloatCommand.RaiseCanExecuteChanged(); } } }
+
+    private string _bufferbloat = "";
+    public string Bufferbloat { get => _bufferbloat; set => Set(ref _bufferbloat, value); }
 
     public RelayCommand RunCommand { get; }
+    public RelayCommand BufferbloatCommand { get; }
 
     public NetworkViewModel(NetworkAuditService service)
     {
         _service = service;
         RunCommand = new RelayCommand(RunAsync, () => !Busy);
+        BufferbloatCommand = new RelayCommand(RunBufferbloatAsync, () => !Busy);
+    }
+
+    private async Task RunBufferbloatAsync()
+    {
+        Busy = true;
+        Bufferbloat = "";
+        var progress = new Progress<string>(m => Status = m);
+        try
+        {
+            var (result, finding) = await _service.RunBufferbloatAsync(progress: progress);
+            Bufferbloat = $"Note {result.Grade} · à vide {result.IdleMs:F0} ms · sous charge {result.LoadedMs:F0} ms (+{result.IncreaseMs:F0} ms)";
+            Status = finding.Explanation;
+        }
+        catch (Exception ex)
+        {
+            Status = "Échec du test bufferbloat : " + ex.Message;
+        }
+        finally { Busy = false; }
     }
 
     private async Task RunAsync()

@@ -28,6 +28,16 @@ public sealed record PingResult(string Host, int Sent, int Received, IReadOnlyLi
 
 public sealed record DnsResult(string Host, bool Resolved, double ElapsedMs, int AddressCount);
 
+/// <summary>Bufferbloat grade (spec fiche 85): how much latency rises under load.</summary>
+public enum BufferbloatGrade { A, B, C, D, F }
+
+/// <summary>
+/// Latency at idle vs under network load, and the resulting grade (spec fiche 85).
+/// A large increase under load points to bufferbloat, which hurts gaming far more
+/// than a high average ping.
+/// </summary>
+public sealed record BufferbloatResult(double IdleMs, double LoadedMs, double IncreaseMs, BufferbloatGrade Grade);
+
 /// <summary>
 /// A full network diagnostic snapshot (spec fiches 81/84/86). Carries the measured
 /// latency/jitter/loss per target and DNS timing, plus the method used, so results

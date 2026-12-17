@@ -62,6 +62,54 @@ public sealed class NetworkAuditService
         return (diagnostics, BuildFindings(diagnostics));
     }
 
+    /// <summary>Default download URL used to saturate the link for the bufferbloat test (fiche 85).</summary>
+    public const string DefaultLoadUrl = "https://speed.cloudflare.com/__down?bytes=100000000";
+
+    /// <summary>
+    /// Measures latency idle vs under download load against one target and grades
+    /// bufferbloat (spec fiche 85). Returns the result and an explaining finding.
+    /// </summary>
+    public async Task<(BufferbloatResult Result, AuditFinding Finding)> RunBufferbloatAsync(
+        string host = "1.1.1.1",
+        string? loadUrl = null,
+        int pingCount = 10,
+        int timeoutMs = 1000,
+        IProgress<string>? progress = null,
+        CancellationToken ct = default)
+    {
+        progress?.Report("Mesure de la latence à vide…");
+        var idle = await _probe.PingAsync(host, pingCount, timeoutMs, ct).ConfigureAwait(false);
+
+        progress?.Report("Mesure de la latence sous charge…");
+        var loaded = await _probe.PingUnderLoadAsync(host, pingCount, timeoutMs, loadUrl ?? DefaultLoadUrl, ct)
+            .ConfigureAwait(false);
+
+        var result = BufferbloatGrader.Grade(idle.AverageMs, loaded.AverageMs);
+        return (result, BuildBufferbloatFinding(result));
+    }
+
+    /// <summary>Builds the bufferbloat finding from a graded result. Pure — unit-testable.</summary>
+    public static AuditFinding BuildBufferbloatFinding(BufferbloatResult r)
+    {
+        var (status, category) = r.Grade switch
+        {
+            BufferbloatGrade.A => (FindingStatus.Normal, FindingCategory.Informational),
+            BufferbloatGrade.B => (FindingStatus.ToVerify, FindingCategory.SafeTuning),
+            _ => (FindingStatus.Probable, FindingCategory.Stability)
+        };
+        return new AuditFinding(
+            "NET.BUFFERBLOAT",
+            $"Bufferbloat : note {r.Grade} (+{r.IncreaseMs:F0} ms sous charge)",
+            $"Latence à vide {r.IdleMs:F0} ms, sous charge {r.LoadedMs:F0} ms. " +
+            (r.Grade <= BufferbloatGrade.B
+                ? "La latence reste stable quand la ligne est chargée : bon pour le jeu + streaming."
+                : "La latence grimpe nettement quand la ligne est saturée (téléversement/téléchargement), " +
+                  "ce qui provoque des à-coups en jeu pendant un stream ou un téléchargement. " +
+                  "Activer SQM/QoS sur le routeur (assistance guidée) réduit ce phénomène."),
+            status, category,
+            new[] { "Ping à vide vs sous charge (méthode documentée)" });
+    }
+
     /// <summary>Derives findings from a diagnostics snapshot. Pure — easy to unit-test.</summary>
     public static IReadOnlyList<AuditFinding> BuildFindings(NetworkDiagnostics d)
     {
