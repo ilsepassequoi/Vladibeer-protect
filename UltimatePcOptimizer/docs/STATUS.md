@@ -87,7 +87,8 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | Fiche | Sujet | État |
 |---|---|---|
 | 71 | Détection OBS / logiciels de diffusion | ✅ (catalogue + config OBS détectée, lecture seule) |
-| 72–80 | Sauvegarde profils/scènes, encodeur, NVENC, charge GPU, profil mixte | 🔲 |
+| 73 | Choix de l'encodeur | 🟡 (conseil guidé encodeur matériel NVENC/AMF/QSV selon GPU) |
+| 72/74–80 | Sauvegarde profils/scènes, réglages NVENC, charge GPU, profil mixte | 🔲 |
 
 ## I. Réseau / débit / latence / routeur (81–90)
 | Fiche | Sujet | État |
