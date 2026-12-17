@@ -40,6 +40,8 @@ public sealed class MonitoringViewModel : ViewModelBase
     private string _status = "Arrêté. Démarrez le monitoring pour échantillonner CPU et mémoire.";
     public string Status { get => _status; private set => Set(ref _status, value); }
 
+    public System.Collections.ObjectModel.ObservableCollection<string> Alerts { get; } = new();
+
     public RelayCommand StartCommand { get; }
     public RelayCommand StopCommand { get; }
 
@@ -66,5 +68,9 @@ public sealed class MonitoringViewModel : ViewModelBase
         Mem = s.MemoryUsedPercent;
         AvgCpu = Math.Round(_history.AverageCpu, 0);
         PeakCpu = Math.Round(_history.PeakCpu, 0);
+
+        Alerts.Clear();
+        foreach (var a in AlertEvaluator.Evaluate(_history.Recent))
+            Alerts.Add(a.Message);
     }
 }
