@@ -77,7 +77,8 @@ détecte la dépendance et n'affiche pas ces pages comme opérationnelles (fiche
 |---|---|---|
 | 63 | Détection des jeux et exécutables | ✅ (catalogue + détection par logiciel/chemin, lecture seule) |
 | 64/66 | Profil par jeu : désactivation des optimisations plein écran (réversible) | 🟡 (1ʳᵉ règle livrée) |
-| 65/67/69/70 | Modes de rendu, limitation FPS, restauration par jeu, validation réelle | 🔲 |
+| 67 | Limitation FPS et régularité | ✅ (conseil guidé basé sur la fréquence écran) |
+| 65/69/70 | Modes de rendu, restauration par jeu, validation réelle | 🔲 |
 
 Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti-cheat**
 (fiche 68) — la détection est strictement en lecture seule.
@@ -132,7 +133,7 @@ Fait aux incréments 3–4 : détection des jeux (63) + 1ʳᵉ règle de profil 
 À suivre :
 1. Composant d'exécution élevé séparé (fiche 10) pour écritures HKLM/services sans
    lancer toute l'app en administrateur.
-2. Suite des profils par jeu (65/67/69) : limitation FPS guidée, restauration par jeu.
+2. Suite des profils par jeu (65/69) : modes de rendu, restauration par jeu.
 3. NVIDIA via NVAPI (53–62) : détection des capacités, profils par application, Reflex.
 4. Benchmarks reproductibles + frametime/1 % low (92–94) pour prouver les gains (fiche 03).
 5. Réseau avancé : Wi-Fi, bufferbloat, carte réseau (82–88).
