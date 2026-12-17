@@ -115,6 +115,9 @@ public sealed record HardwareInventory
     /// <summary>Read-only temp-cleanup scan with safe-to-recover sizes (fiche 29).</summary>
     public CleanupScan Cleanup { get; init; } = CleanupScan.Empty;
 
+    /// <summary>Streaming tools detected as installed (fiche 71). Read-only.</summary>
+    public IReadOnlyList<StreamingToolInfo> StreamingTools { get; init; } = Array.Empty<StreamingToolInfo>();
+
     /// <summary>Human-readable notes about what could not be collected and why.</summary>
     public IReadOnlyList<string> CollectionNotes { get; init; } = Array.Empty<string>();
 }

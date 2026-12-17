@@ -84,8 +84,10 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 (fiche 68) — la détection est strictement en lecture seule.
 
 ## H. Streaming / OBS / NVENC (71–80)
-🔲. Lecture/sauvegarde des profils OBS, choix d'encodeur, réglages NVENC, profil
-mixte. À faire via détection OBS + recommandations guidées.
+| Fiche | Sujet | État |
+|---|---|---|
+| 71 | Détection OBS / logiciels de diffusion | ✅ (catalogue + config OBS détectée, lecture seule) |
+| 72–80 | Sauvegarde profils/scènes, encodeur, NVENC, charge GPU, profil mixte | 🔲 |
 
 ## I. Réseau / débit / latence / routeur (81–90)
 | Fiche | Sujet | État |

@@ -78,6 +78,10 @@ public sealed class WindowsInventoryProvider : ISystemInventoryProvider
 
         progress?.Report("Analyse des fichiers temporaires…");
         var cleanup = CleanupCollector.Scan(notes);
+        ct.ThrowIfCancellationRequested();
+
+        progress?.Report("Logiciels de streaming…");
+        var streaming = CollectStreaming(software);
 
         return new HardwareInventory
         {
@@ -96,6 +100,7 @@ public sealed class WindowsInventoryProvider : ISystemInventoryProvider
             Tuning = tuning,
             DetectedGames = games,
             Cleanup = cleanup,
+            StreamingTools = streaming,
             CollectionNotes = notes
         };
     }
@@ -277,6 +282,20 @@ public sealed class WindowsInventoryProvider : ISystemInventoryProvider
             SecureBoot = secureBoot.HasValue ? SourcedValue<bool>.From(secureBoot.Value, "registry:SecureBoot\\State", at) : SourcedValue<bool>.Missing("registry:SecureBoot\\State", at),
             Tpm2 = tpm.HasValue ? SourcedValue<bool>.From(tpm.Value, "WMI:Win32_Tpm", at) : SourcedValue<bool>.Missing("WMI:Win32_Tpm", at),
         };
+    }
+
+    private static IReadOnlyList<Core.Models.StreamingToolInfo> CollectStreaming(
+        IReadOnlyList<Core.Models.SoftwareEntry> software)
+    {
+        var withConfig = new HashSet<string>(StringComparer.Ordinal);
+        try
+        {
+            var appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            if (Directory.Exists(Path.Combine(appData, "obs-studio"))) withConfig.Add("obs");
+        }
+        catch { /* config presence is best-effort */ }
+
+        return Core.Diagnostics.StreamingMatcher.Match(software, withConfig);
     }
 
     private static bool IsElevated()
