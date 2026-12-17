@@ -76,7 +76,8 @@ détecte la dépendance et n'affiche pas ces pages comme opérationnelles (fiche
 | Fiche | Sujet | État |
 |---|---|---|
 | 63 | Détection des jeux et exécutables | ✅ (catalogue + détection par logiciel/chemin, lecture seule) |
-| 64–70 | Profils Fortnite/Valorant, limitation FPS, restauration par jeu | 🔲 |
+| 64/66 | Profil par jeu : désactivation des optimisations plein écran (réversible) | 🟡 (1ʳᵉ règle livrée) |
+| 65/67/69/70 | Modes de rendu, limitation FPS, restauration par jeu, validation réelle | 🔲 |
 
 Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti-cheat**
 (fiche 68) — la détection est strictement en lecture seule.
@@ -125,13 +126,13 @@ Faits à l'incrément 2 : collecteurs processus/services (25/26), point de resta
 (100), pack de réglages Windows sûrs (34/35/36/37), démarrage (31), réseau (81/84/86),
 monitoring (91), comparaison avant/après (95, partiel).
 
-Fait à l'incrément 3 : détection des jeux (63).
+Fait aux incréments 3–4 : détection des jeux (63) + 1ʳᵉ règle de profil par jeu
+(64/66, désactivation des optimisations plein écran, réversible).
 
 À suivre :
 1. Composant d'exécution élevé séparé (fiche 10) pour écritures HKLM/services sans
    lancer toute l'app en administrateur.
-2. Profils par jeu Fortnite/Valorant (64–70) : réglages guidés/réversibles, sans
-   jamais toucher l'anti-cheat (fiche 68).
+2. Suite des profils par jeu (65/67/69) : limitation FPS guidée, restauration par jeu.
 3. NVIDIA via NVAPI (53–62) : détection des capacités, profils par application, Reflex.
 4. Benchmarks reproductibles + frametime/1 % low (92–94) pour prouver les gains (fiche 03).
 5. Réseau avancé : Wi-Fi, bufferbloat, carte réseau (82–88).

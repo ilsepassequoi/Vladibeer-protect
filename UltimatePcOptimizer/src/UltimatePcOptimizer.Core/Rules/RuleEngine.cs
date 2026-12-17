@@ -60,6 +60,8 @@ public sealed class RuleEngine
 
             if (result.Recommendation is not null)
                 recommendations.Add(result.Recommendation);
+            foreach (var extra in result.ExtraRecommendations)
+                recommendations.Add(extra);
         }
 
         var conflicts = DetectConflicts(recommendations);

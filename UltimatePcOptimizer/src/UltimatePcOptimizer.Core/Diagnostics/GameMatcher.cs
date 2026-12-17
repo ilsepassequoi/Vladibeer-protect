@@ -42,7 +42,7 @@ public static class GameMatcher
                 if (game.ExeHints.Any(e => string.Equals(e, file, StringComparison.OrdinalIgnoreCase)))
                 {
                     found.TryAdd(game.Id, new GameInfo(game.Id, game.DisplayName,
-                        GetDirectory(path), $"Exécutable détecté : {file}"));
+                        GetDirectory(path), $"Exécutable détecté : {file}", ExecutablePath: path));
                     break;
                 }
             }

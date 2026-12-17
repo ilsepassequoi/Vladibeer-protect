@@ -23,5 +23,6 @@ public static class RuleCatalog
         new NvidiaPresenceRule(),
         new StartupLoadRule(),
         new GameDetectionRule(),
+        new GameProfileRule(),
     };
 }

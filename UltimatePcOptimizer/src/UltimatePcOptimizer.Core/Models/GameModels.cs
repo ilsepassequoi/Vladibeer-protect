@@ -15,4 +15,5 @@ public sealed record GameInfo(
     string Id,
     string Name,
     string? InstallPath,
-    string DetectedVia);
+    string DetectedVia,
+    string? ExecutablePath = null);

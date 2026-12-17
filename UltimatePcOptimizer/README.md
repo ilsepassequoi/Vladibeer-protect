@@ -30,8 +30,9 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | Journalisation sans secrets · rapport HTML sourcé | ✅ | 14, 18, 98 |
 | Interface sombre, accessible, navigation, profils | ✅ | 02, 05–08 |
 | **Détection des jeux installés** (Fortnite, Valorant, CS2, …) | ✅ | 63 |
-| Tests unitaires du moteur (**33, verts**) | ✅ | 103 |
-| Profils par jeu, NVIDIA (NVAPI), OBS/streaming, benchmarks FPS | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 64–80, 92–94 |
+| **Profil par jeu** : désactivation réversible des optimisations plein écran | 🟡 | 64, 66 |
+| Tests unitaires du moteur (**37, verts**) | ✅ | 103 |
+| NVIDIA (NVAPI), OBS/streaming, benchmarks FPS, limitation FPS | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 65–80, 92–94 |
 | Installateur signé, mises à jour | 🔲 à faire | 16, 17 |
 
 Voir [`docs/STATUS.md`](docs/STATUS.md) pour le détail fiche par fiche.

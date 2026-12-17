@@ -63,3 +63,55 @@ public class GameDetectionTests
         Assert.False(r.Applicable);
     }
 }
+
+public class GameProfileTests
+{
+    private static HardwareInventory WithGame(string? exe) => Build.Inventory() with
+    {
+        DetectedGames = new[] { new GameInfo("fortnite", "Fortnite", null, "test", ExecutablePath: exe) }
+    };
+
+    [Fact]
+    public void Proposes_fso_disable_per_game_with_exe_for_competitive()
+    {
+        var inv = WithGame(@"C:\Epic\FortniteClient-Win64-Shipping.exe");
+        var r = new GameProfileRule().Evaluate(new RuleContext(inv, UsageScenario.Competitive));
+
+        Assert.True(r.Applicable);
+        var rec = Assert.Single(r.ExtraRecommendations);
+        Assert.NotNull(rec.Change);
+        // Target uses the '|' separator so the exe path (with backslashes) is the value name.
+        Assert.Contains("|C:\\Epic\\FortniteClient-Win64-Shipping.exe", rec.Change!.Target);
+        Assert.Equal(GameProfileRule.DisableFsoValue, rec.Change.DesiredValue);
+        Assert.False(rec.RequiresElevation);
+    }
+
+    [Fact]
+    public void Skips_for_general_scenario()
+    {
+        var inv = WithGame(@"C:\Epic\FortniteClient-Win64-Shipping.exe");
+        Assert.False(new GameProfileRule().Evaluate(new RuleContext(inv, UsageScenario.General)).Applicable);
+    }
+
+    [Fact]
+    public void Skips_when_game_has_no_executable()
+    {
+        Assert.False(new GameProfileRule().Evaluate(new RuleContext(WithGame(null), UsageScenario.Competitive)).Applicable);
+    }
+
+    [Fact]
+    public void Engine_collects_extra_recommendations()
+    {
+        var inv = Build.Inventory() with
+        {
+            DetectedGames = new[]
+            {
+                new GameInfo("fortnite", "Fortnite", null, "t", ExecutablePath: @"C:\a\Fortnite.exe"),
+                new GameInfo("valorant", "VALORANT", null, "t", ExecutablePath: @"C:\b\VALORANT.exe"),
+            }
+        };
+        var engine = new RuleEngine(new IOptimizationRule[] { new GameProfileRule() });
+        var eval = engine.Evaluate(new RuleContext(inv, UsageScenario.Competitive));
+        Assert.Equal(2, eval.Recommendations.Count);
+    }
+}

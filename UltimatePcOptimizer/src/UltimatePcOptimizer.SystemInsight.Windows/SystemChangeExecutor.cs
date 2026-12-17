@@ -171,21 +171,43 @@ public sealed class SystemChangeExecutor : IChangeExecutor
         }
     }
 
+    /// <summary>
+    /// Parses a registry target. Two forms are accepted:
+    ///  - "HIVE\Sub\Key\ValueName" (value name is the last segment), and
+    ///  - "HIVE\Sub\Key|ValueName" where the value name may itself contain
+    ///    backslashes or a colon (e.g. a full exe path, for AppCompatFlags\Layers).
+    /// </summary>
     internal static bool TryParseRegistry(string target, out RegistryHive hive, out string subPath, out string valueName)
     {
         hive = RegistryHive.CurrentUser; subPath = ""; valueName = "";
+
+        string keyPart;
+        int pipe = target.IndexOf('|');
+        if (pipe >= 0)
+        {
+            keyPart = target[..pipe];
+            valueName = target[(pipe + 1)..];
+            var keySegs = keyPart.Split('\\');
+            if (keySegs.Length < 2) return false;
+            hive = ParseHive(keySegs[0]);
+            subPath = string.Join('\\', keySegs[1..]);
+            return subPath.Length > 0 && valueName.Length > 0;
+        }
+
         var parts = target.Split('\\');
         if (parts.Length < 3) return false;
-        hive = parts[0].ToUpperInvariant() switch
-        {
-            "HKCU" or "HKEY_CURRENT_USER" => RegistryHive.CurrentUser,
-            "HKLM" or "HKEY_LOCAL_MACHINE" => RegistryHive.LocalMachine,
-            _ => RegistryHive.CurrentUser
-        };
+        hive = ParseHive(parts[0]);
         valueName = parts[^1];
         subPath = string.Join('\\', parts[1..^1]);
         return subPath.Length > 0 && valueName.Length > 0;
     }
+
+    private static RegistryHive ParseHive(string s) => s.ToUpperInvariant() switch
+    {
+        "HKCU" or "HKEY_CURRENT_USER" => RegistryHive.CurrentUser,
+        "HKLM" or "HKEY_LOCAL_MACHINE" => RegistryHive.LocalMachine,
+        _ => RegistryHive.CurrentUser
+    };
 
     private static string? GetActiveScheme()
     {

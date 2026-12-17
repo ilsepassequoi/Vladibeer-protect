@@ -23,6 +23,9 @@ public sealed record RuleResult
     /// <summary>Proposed change, if any. Only produced when <see cref="Applicable"/>.</summary>
     public Recommendation? Recommendation { get; init; }
 
+    /// <summary>Extra recommendations when one rule yields several (e.g. one per detected game).</summary>
+    public IReadOnlyList<Recommendation> ExtraRecommendations { get; init; } = Array.Empty<Recommendation>();
+
     /// <summary>Why the rule did not apply — shown instead of hiding the check (fiche 12).</summary>
     public string? NotApplicableReason { get; init; }
 
