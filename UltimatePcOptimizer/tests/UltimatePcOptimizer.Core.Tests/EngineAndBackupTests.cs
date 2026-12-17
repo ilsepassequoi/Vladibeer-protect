@@ -98,4 +98,27 @@ public class ReportTests
         Assert.Contains("Lecture seule", html);
         Assert.DoesNotContain("Score global", html); // fiche 07/28: no opaque single score
     }
+
+    [Fact]
+    public void Html_report_includes_games_streaming_cleanup_sections()
+    {
+        var inv = Build.Inventory() with
+        {
+            DetectedGames = new[] { new GameInfo("fortnite", "Fortnite", null, "test") },
+            StreamingTools = new[] { new StreamingToolInfo("obs", "OBS Studio", true, "test") },
+            Cleanup = new CleanupScan(new[]
+            {
+                new CleanupItem(CleanupCategory.UserTemp, "junk", 3L * 1024 * 1024 * 1024, false, null)
+            }),
+            TopProcesses = new[] { new ProcessSnapshot(1, "chrome", null, null, 5, 500L * 1024 * 1024, TimeSpan.Zero) },
+        };
+        var report = new AuditReport(Guid.NewGuid(), DateTimeOffset.UtcNow, inv,
+            Array.Empty<AuditFinding>(), Array.Empty<Recommendation>());
+
+        var html = HtmlReportWriter.Render(report);
+        Assert.Contains("Fortnite", html);
+        Assert.Contains("OBS Studio", html);
+        Assert.Contains("Nettoyage temporaire", html);
+        Assert.Contains("chrome", html);
+    }
 }

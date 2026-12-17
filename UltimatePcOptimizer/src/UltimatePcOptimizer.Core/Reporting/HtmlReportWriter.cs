@@ -80,6 +80,44 @@ public static class HtmlReportWriter
             sb.Append("</table>");
         }
 
+        var inv = report.Inventory;
+
+        // Detected games (fiche 63)
+        if (inv.DetectedGames.Count > 0)
+        {
+            sb.Append("<h2>Jeux détectés</h2><ul class=\"src\">");
+            foreach (var g in inv.DetectedGames)
+                sb.Append("<li>").Append(E(g.Name)).Append(" — ").Append(E(g.DetectedVia)).Append("</li>");
+            sb.Append("</ul>");
+        }
+
+        // Streaming tools (fiche 71)
+        if (inv.StreamingTools.Count > 0)
+        {
+            sb.Append("<h2>Logiciels de streaming</h2><ul class=\"src\">");
+            foreach (var t in inv.StreamingTools)
+                sb.Append("<li>").Append(E(t.Name)).Append(t.ConfigPresent ? " (config détectée)" : "").Append("</li>");
+            sb.Append("</ul>");
+        }
+
+        // Cleanup (fiche 29)
+        if (inv.Cleanup.TotalBytes > 0)
+        {
+            sb.Append("<h2>Nettoyage temporaire</h2><p class=\"src\">")
+              .Append($"Récupérable en sécurité : {Gib(inv.Cleanup.RecoverableBytes):F1} Gio · ")
+              .Append($"exclu (verrouillé/récent) : {Gib(inv.Cleanup.ExcludedBytes):F1} Gio.</p>");
+        }
+
+        // Top processes (fiche 25)
+        if (inv.TopProcesses.Count > 0)
+        {
+            sb.Append("<h2>Processus (par mémoire)</h2><table><tr><th>Processus</th><th>CPU</th><th>Mémoire</th></tr>");
+            foreach (var p in inv.TopProcesses.Take(10))
+                sb.Append("<tr><td>").Append(E(p.Name)).Append("</td><td>").Append($"{p.CpuPercent:F0} %")
+                  .Append("</td><td>").Append($"{p.WorkingSetBytes / (1024 * 1024):N0} Mo").Append("</td></tr>");
+            sb.Append("</table>");
+        }
+
         // Inventory notes
         if (report.Inventory.CollectionNotes.Count > 0)
         {
@@ -102,4 +140,6 @@ public static class HtmlReportWriter
     };
 
     private static string E(string? s) => WebUtility.HtmlEncode(s ?? "");
+
+    private static double Gib(long bytes) => bytes / (1024.0 * 1024 * 1024);
 }
