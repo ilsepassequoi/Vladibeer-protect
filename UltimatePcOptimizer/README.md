@@ -31,7 +31,7 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | Interface sombre, accessible, navigation, profils | ✅ | 02, 05–08 |
 | **Détection des jeux installés** (Fortnite, Valorant, CS2, …) | ✅ | 63 |
 | **Profil par jeu** : désactivation réversible des optimisations plein écran | 🟡 | 64, 66 |
-| Tests unitaires du moteur (**66, verts**) | ✅ | 103 |
+| Tests unitaires du moteur (**74, verts**) | ✅ | 103 |
 | NVIDIA (NVAPI), OBS/streaming, benchmarks FPS, limitation FPS | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 65–80, 92–94 |
 | Installateur signé, mises à jour | 🔲 à faire | 16, 17 |
 

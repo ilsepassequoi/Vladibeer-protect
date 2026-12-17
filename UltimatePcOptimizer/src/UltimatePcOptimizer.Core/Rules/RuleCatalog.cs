@@ -27,5 +27,6 @@ public static class RuleCatalog
         new FpsCapAdvisorRule(),
         new CleanupRule(),
         new StreamingDetectionRule(),
+        new ServicePolicyRule(),
     };
 }
