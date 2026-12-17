@@ -112,6 +112,9 @@ public sealed record HardwareInventory
     /// <summary>Games detected as installed (fiche 63). Read-only identification.</summary>
     public IReadOnlyList<GameInfo> DetectedGames { get; init; } = Array.Empty<GameInfo>();
 
+    /// <summary>Read-only temp-cleanup scan with safe-to-recover sizes (fiche 29).</summary>
+    public CleanupScan Cleanup { get; init; } = CleanupScan.Empty;
+
     /// <summary>Human-readable notes about what could not be collected and why.</summary>
     public IReadOnlyList<string> CollectionNotes { get; init; } = Array.Empty<string>();
 }

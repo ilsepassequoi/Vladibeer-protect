@@ -74,6 +74,10 @@ public sealed class WindowsInventoryProvider : ISystemInventoryProvider
         progress?.Report("Jeux installés…");
         var gameExes = GameCollector.DiscoverExecutables(notes);
         var games = Core.Diagnostics.GameMatcher.Match(software, gameExes);
+        ct.ThrowIfCancellationRequested();
+
+        progress?.Report("Analyse des fichiers temporaires…");
+        var cleanup = CleanupCollector.Scan(notes);
 
         return new HardwareInventory
         {
@@ -91,6 +95,7 @@ public sealed class WindowsInventoryProvider : ISystemInventoryProvider
             TopProcesses = processes,
             Tuning = tuning,
             DetectedGames = games,
+            Cleanup = cleanup,
             CollectionNotes = notes
         };
     }

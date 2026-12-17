@@ -50,7 +50,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 ## D. Windows : démarrage, services, maintenance (29–39)
 | Fiche | Sujet | État |
 |---|---|---|
-| 29 | Nettoyage temporaire sécurisé | 🔲 |
+| 29 | Nettoyage temporaire sécurisé | 🟡 (scan + prévisualisation + exclusions ✅ ; suppression confirmée 🔲) |
 | 30 | Nettoyage composants Windows (DISM/Storage Sense) | 🔲 |
 | 31 | Applications au démarrage | ✅ (inventaire + constat + recommandation guidée) |
 | 32 | Applications en arrière-plan | 🔲 |
@@ -138,5 +138,5 @@ Fait aux incréments 3–4 : détection des jeux (63) + 1ʳᵉ règle de profil 
 3. NVIDIA via NVAPI (53–62) : détection des capacités, profils par application, Reflex.
 4. Benchmarks reproductibles + frametime/1 % low (92–94) pour prouver les gains (fiche 03).
 5. Réseau avancé : Wi-Fi, carte réseau, upload en stream (82/83/87/88).
-6. Nettoyage sûr (29/30) via Storage Sense/DISM documentés.
+6. Suppression confirmée du nettoyage temp (29) + composants Windows via Storage Sense/DISM (30).
 7. Installateur MSIX signé + mises à jour vérifiées (16, 17).

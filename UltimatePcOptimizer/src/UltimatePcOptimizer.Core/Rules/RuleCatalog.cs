@@ -25,5 +25,6 @@ public static class RuleCatalog
         new GameDetectionRule(),
         new GameProfileRule(),
         new FpsCapAdvisorRule(),
+        new CleanupRule(),
     };
 }
