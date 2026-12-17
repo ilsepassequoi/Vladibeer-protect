@@ -1,0 +1,117 @@
+# État d'avancement vis-à-vis du cahier des charges (108 fiches)
+
+Légende : ✅ implémenté et testé · 🟡 socle présent, à compléter · 🔲 spécifié, pas
+encore implémenté (affiché honnêtement comme « à venir » dans l'UI, fiche 00).
+
+Cette v0.1 vise **un socle vrai et compilable**, pas la couverture complète. Le but
+était de livrer une base saine sur laquelle chaque module restant s'ajoute via un
+seul point d'extension (une règle + une page), sans refondre l'architecture.
+
+## A. Vision produit et expérience utilisateur (1–8)
+| Fiche | Sujet | État |
+|---|---|---|
+| 01 | Vision / lecture seule au 1er lancement | ✅ |
+| 02 | Public cible et scénarios (profils) | ✅ (sélecteur de profil) |
+| 03 | Principes de performance mesurable | 🟡 (rapport sépare mesuré/estimé ; benchmarks 🔲) |
+| 04 | Parcours de première utilisation | 🟡 (audit lecture seule + plan ; onboarding à enrichir) |
+| 05 | Design system / thème sombre accessible | ✅ |
+| 06 | Navigation du panneau | ✅ |
+| 07 | Tableau de bord (sans score opaque) | ✅ |
+| 08 | Accessibilité (clavier, focus, DPI, pas de couleur seule) | ✅ |
+
+## B. Architecture, sécurité, distribution (9–17)
+| Fiche | Sujet | État |
+|---|---|---|
+| 09 | Architecture modulaire et testable | ✅ |
+| 10 | Architecture des privilèges (moindre privilège, UAC) | ✅ (manifest asInvoker, exécuteur typé) |
+| 11 | Modèle de données sourcé et versionné | ✅ |
+| 12 | Moteur de règles + conflits | ✅ |
+| 13 | Tâches longues annulables, non bloquantes | ✅ (audit async + progression) |
+| 14 | Journalisation sans secrets, erreurs classées | ✅ |
+| 15 | Compatibilité Windows 11 (détection) | 🟡 (édition/build/arch détectés ; matrice à étendre) |
+| 16 | Compilation / signature / EXE autonome | 🟡 (EXE autonome produit ; signature + installateur 🔲) |
+| 17 | Mises à jour et chaîne de confiance | 🔲 |
+
+## C. Audit système et inventaire (18–28)
+| Fiche | Sujet | État |
+|---|---|---|
+| 18 | Audit initial en lecture seule | ✅ |
+| 19 | Identification CPU | ✅ (WMI Win32_Processor) |
+| 20 | Identification GPU | ✅ (WMI ; VRAM/puissance via API constructeur 🔲) |
+| 21 | Identification RAM | ✅ |
+| 22 | Carte mère / BIOS / Secure Boot / TPM | ✅ (lecture seule, aucun flash) |
+| 23 | Écrans et fréquence réelle vs max | ✅ (EnumDisplaySettings) |
+| 24 | Inventaire logiciels | ✅ (clés Uninstall) |
+| 25 | Inventaire processus | 🟡 (modèle prêt ; collecteur à brancher) |
+| 26 | Services et tâches planifiées | 🟡 (modèle prêt ; collecteur à brancher) |
+| 27 | Journaux système / erreurs | 🔲 |
+| 28 | Rapport de santé hiérarchisé | ✅ |
+
+## D. Windows : démarrage, services, maintenance (29–39)
+| Fiche | Sujet | État |
+|---|---|---|
+| 29 | Nettoyage temporaire sécurisé | 🔲 |
+| 30 | Nettoyage composants Windows (DISM/Storage Sense) | 🔲 |
+| 31 | Applications au démarrage | 🟡 (inventaire ✅ ; activation/désactivation via règle 🔲) |
+| 32 | Applications en arrière-plan | 🔲 |
+| 33 | Politique de gestion des services | 🔲 |
+| 34 | Paramètres gaming Windows (Game Mode) | ✅ (règle réversible) |
+| 35 | HAGS / planification GPU | 🔲 |
+| 36 | Plan d'alimentation | 🔲 (type de changement prévu) |
+| 37 | Animations / effets visuels | 🔲 |
+| 38 | Confidentialité / tâches de fond | 🔲 |
+| 39 | Intégrité Windows (SFC/DISM en lecture) | 🔲 |
+
+## E. CPU/GPU/mémoire/stockage/refroidissement (40–52)
+Majoritairement 🔲. Socle présent : détection matérielle (fiches 19–22), règle de
+pression mémoire (44, ✅), règle SMART (46, ✅ constat). Les analyses en charge,
+VRAM, thermiques, pilotes chipset/USB restent à implémenter.
+
+## F. NVIDIA, affichage, pilotes (53–62)
+🔲 sauf détection NVIDIA (53, ✅ constat informatif). L'intégration réelle requiert
+**NVAPI** (profils par application, Reflex, gestion d'alimentation GPU). Le code
+détecte la dépendance et n'affiche pas ces pages comme opérationnelles (fiche 00).
+
+## G. Profils compétitifs Fortnite / Valorant (63–70)
+🔲. La détection des exécutables de jeu et les profils par jeu s'ajouteront comme
+règles conditionnelles + pages. Contrainte respectée par conception : **ne jamais
+toucher à l'intégrité anti-cheat** (fiche 68).
+
+## H. Streaming / OBS / NVENC (71–80)
+🔲. Lecture/sauvegarde des profils OBS, choix d'encodeur, réglages NVENC, profil
+mixte. À faire via détection OBS + recommandations guidées.
+
+## I. Réseau / débit / latence / routeur (81–90)
+🔲. Mesures ping/jitter/pertes/bufferbloat avec méthode documentée (fiche 03) et
+serveurs identifiés ; assistance routeur **guidée** sans prise de contrôle (fiche 89).
+
+## J. Monitoring / benchmarks / preuve des gains (91–98)
+🔲 sauf export de rapport (98, ✅). Le monitoring temps réel, frametime/1 % low et la
+comparaison avant/après (fiche 95) s'appuieront sur le modèle d'audit déjà sourcé.
+
+## K. Sauvegarde / restauration / tests / livraison (99–108)
+| Fiche | Sujet | État |
+|---|---|---|
+| 99 | Sauvegarde avant changement | ✅ |
+| 100 | Point de restauration système | 🔲 (à ajouter via `SystemRestore`) |
+| 101 | Restauration sélective | ✅ |
+| 102 | Sécurité applicative | 🟡 (moindre privilège, pas de shell, pas de télémétrie) |
+| 103 | Tests unitaires et intégration | ✅ (12 tests du moteur, verts) |
+| 104 | Tests de compatibilité | 🔲 |
+| 105 | Tests de performance de l'outil | 🔲 |
+| 106 | Gestion des erreurs et récupération | 🟡 (résultats typés + journal) |
+| 107 | Documentation utilisateur et support | 🟡 (README + docs techniques ; guide utilisateur 🔲) |
+| 108 | Critères de livraison / définition de terminé | 🟡 (ce document) |
+
+---
+
+## Prochaines étapes recommandées (par priorité)
+
+1. Brancher les collecteurs déjà modélisés : processus (25) et services (26).
+2. Point de restauration système (100) avant toute campagne de changements.
+3. Pack de règles « réglages sûrs Windows » : plan d'alimentation (36), HAGS (35),
+   effets visuels (37), démarrage (31) — toutes réversibles, risque faible.
+4. Composant d'exécution élevé séparé (fiche 10) pour les écritures HKLM/services.
+5. NVIDIA via NVAPI (53–62) et détection de jeux (63).
+6. Monitoring + comparaison avant/après (91–98), puis réseau (81–90).
+7. Installateur MSIX signé + mises à jour vérifiées (16, 17).
