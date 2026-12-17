@@ -109,6 +109,9 @@ public sealed record HardwareInventory
     /// <summary>Current value of known Windows tuning settings (fiche 12 conditionality).</summary>
     public TuningSnapshot Tuning { get; init; } = TuningSnapshot.Empty;
 
+    /// <summary>Games detected as installed (fiche 63). Read-only identification.</summary>
+    public IReadOnlyList<GameInfo> DetectedGames { get; init; } = Array.Empty<GameInfo>();
+
     /// <summary>Human-readable notes about what could not be collected and why.</summary>
     public IReadOnlyList<string> CollectionNotes { get; init; } = Array.Empty<string>();
 }

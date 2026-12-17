@@ -27,6 +27,7 @@ public sealed class HardwareViewModel : ViewModelBase
 
     public ObservableCollection<ProcessRow> Processes { get; } = new();
     public ObservableCollection<ServiceRow> Services { get; } = new();
+    public ObservableCollection<string> Games { get; } = new();
 
     private string _status = "";
     public string Status { get => _status; set => Set(ref _status, value); }
@@ -46,13 +47,16 @@ public sealed class HardwareViewModel : ViewModelBase
 
     private void Load()
     {
-        Processes.Clear(); Services.Clear();
+        Processes.Clear(); Services.Clear(); Games.Clear();
         var report = _diagnostic.Report;
         if (report is null)
         {
             Status = "Lancez un diagnostic pour peupler les processus et services.";
             return;
         }
+
+        foreach (var g in report.Inventory.DetectedGames)
+            Games.Add($"{g.Name} — {g.DetectedVia}");
 
         foreach (var p in report.Inventory.TopProcesses)
             Processes.Add(new ProcessRow

@@ -73,9 +73,13 @@ VRAM, thermiques, pilotes chipset/USB restent à implémenter.
 détecte la dépendance et n'affiche pas ces pages comme opérationnelles (fiche 00).
 
 ## G. Profils compétitifs Fortnite / Valorant (63–70)
-🔲. La détection des exécutables de jeu et les profils par jeu s'ajouteront comme
-règles conditionnelles + pages. Contrainte respectée par conception : **ne jamais
-toucher à l'intégrité anti-cheat** (fiche 68).
+| Fiche | Sujet | État |
+|---|---|---|
+| 63 | Détection des jeux et exécutables | ✅ (catalogue + détection par logiciel/chemin, lecture seule) |
+| 64–70 | Profils Fortnite/Valorant, limitation FPS, restauration par jeu | 🔲 |
+
+Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti-cheat**
+(fiche 68) — la détection est strictement en lecture seule.
 
 ## H. Streaming / OBS / NVENC (71–80)
 🔲. Lecture/sauvegarde des profils OBS, choix d'encodeur, réglages NVENC, profil
@@ -121,11 +125,14 @@ Faits à l'incrément 2 : collecteurs processus/services (25/26), point de resta
 (100), pack de réglages Windows sûrs (34/35/36/37), démarrage (31), réseau (81/84/86),
 monitoring (91), comparaison avant/après (95, partiel).
 
+Fait à l'incrément 3 : détection des jeux (63).
+
 À suivre :
 1. Composant d'exécution élevé séparé (fiche 10) pour écritures HKLM/services sans
    lancer toute l'app en administrateur.
-2. NVIDIA via NVAPI (53–62) : détection des capacités, profils par application, Reflex.
-3. Détection des jeux et profils Fortnite/Valorant (63–70), sans toucher l'anti-cheat.
+2. Profils par jeu Fortnite/Valorant (64–70) : réglages guidés/réversibles, sans
+   jamais toucher l'anti-cheat (fiche 68).
+3. NVIDIA via NVAPI (53–62) : détection des capacités, profils par application, Reflex.
 4. Benchmarks reproductibles + frametime/1 % low (92–94) pour prouver les gains (fiche 03).
 5. Réseau avancé : Wi-Fi, bufferbloat, carte réseau (82–88).
 6. Nettoyage sûr (29/30) via Storage Sense/DISM documentés.

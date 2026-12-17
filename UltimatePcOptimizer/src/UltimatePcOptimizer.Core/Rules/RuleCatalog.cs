@@ -22,5 +22,6 @@ public static class RuleCatalog
         new MemoryPressureRule(),
         new NvidiaPresenceRule(),
         new StartupLoadRule(),
+        new GameDetectionRule(),
     };
 }

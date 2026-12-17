@@ -69,6 +69,11 @@ public sealed class WindowsInventoryProvider : ISystemInventoryProvider
 
         progress?.Report("Réglages Windows actuels…");
         var tuning = TuningCollector.Collect(notes);
+        ct.ThrowIfCancellationRequested();
+
+        progress?.Report("Jeux installés…");
+        var gameExes = GameCollector.DiscoverExecutables(notes);
+        var games = Core.Diagnostics.GameMatcher.Match(software, gameExes);
 
         return new HardwareInventory
         {
@@ -85,6 +90,7 @@ public sealed class WindowsInventoryProvider : ISystemInventoryProvider
             Services = services,
             TopProcesses = processes,
             Tuning = tuning,
+            DetectedGames = games,
             CollectionNotes = notes
         };
     }
