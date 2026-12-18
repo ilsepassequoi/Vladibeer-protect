@@ -28,7 +28,9 @@ public partial class App : Application
             "UltimatePcOptimizer");
         Directory.CreateDirectory(dataDir);
 
-        var log = new FileOperationLog(Path.Combine(dataDir, "logs"));
+        var logDir = Path.Combine(dataDir, "logs");
+        UltimatePcOptimizer.Core.Logging.LogRetention.PruneDailyLogs(logDir, keepDays: 30, DateTime.Now); // fiche 14
+        var log = new FileOperationLog(logDir);
         var backup = new JsonBackupStore(Path.Combine(dataDir, "backups"));
         _ = backup.PruneAsync(500); // keep local backup data bounded (fiche 11/14), best-effort
 
