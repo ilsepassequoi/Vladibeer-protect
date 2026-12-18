@@ -25,6 +25,7 @@ public static class RuleCatalog
         new MemoryPressureRule(),
         new NvidiaPresenceRule(),
         new GpuDriverAgeRule(),
+        new GenericGpuDriverRule(),
         new StartupLoadRule(),
         new GameDetectionRule(),
         new GameProfileRule(),
