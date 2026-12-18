@@ -30,6 +30,7 @@ public partial class App : Application
 
         var log = new FileOperationLog(Path.Combine(dataDir, "logs"));
         var backup = new JsonBackupStore(Path.Combine(dataDir, "backups"));
+        _ = backup.PruneAsync(500); // keep local backup data bounded (fiche 11/14), best-effort
 
         ISystemInventoryProvider inventory = new WindowsInventoryProvider();
         var engine = new RuleEngine(RuleCatalog.Default());

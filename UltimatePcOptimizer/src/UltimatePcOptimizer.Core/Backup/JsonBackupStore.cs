@@ -63,6 +63,26 @@ public sealed class JsonBackupStore : IBackupStore
         return Task.CompletedTask;
     }
 
+    /// <summary>
+    /// Keeps only the newest <paramref name="keepMax"/> backups and deletes the rest
+    /// (spec fiche 11/14: bounded local data, no unbounded growth). File names are
+    /// timestamp-prefixed, so lexical order is chronological. Returns how many were
+    /// deleted. Never throws on a single delete failure.
+    /// </summary>
+    public Task<int> PruneAsync(int keepMax, CancellationToken ct = default)
+    {
+        if (keepMax < 0) keepMax = 0;
+        var files = Directory.EnumerateFiles(_directory, "*.json").OrderBy(f => f, StringComparer.Ordinal).ToList();
+        int toDelete = Math.Max(0, files.Count - keepMax);
+        int deleted = 0;
+        for (int i = 0; i < toDelete; i++)
+        {
+            ct.ThrowIfCancellationRequested();
+            try { File.Delete(files[i]); deleted++; } catch { /* ignore a locked/corrupt file */ }
+        }
+        return Task.FromResult(deleted);
+    }
+
     private static string Sanitize(string key)
     {
         Span<char> buffer = stackalloc char[key.Length];
