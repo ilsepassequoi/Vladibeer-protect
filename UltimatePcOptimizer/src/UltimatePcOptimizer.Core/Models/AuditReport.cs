@@ -30,6 +30,14 @@ public sealed record AuditReport(
     IReadOnlyList<AuditFinding> Findings,
     IReadOnlyList<Recommendation> Recommendations)
 {
+    /// <summary>
+    /// The rule id → version map that produced this audit (spec fiche 12/03 :
+    /// règles versionnées, audits reproductibles). Lets a result be traced back to the
+    /// exact rule versions that ran. Empty when not stamped.
+    /// </summary>
+    public IReadOnlyDictionary<string, int> RuleVersions { get; init; } =
+        new Dictionary<string, int>();
+
     public IEnumerable<AuditFinding> OrderedFindings => Findings
         .OrderByDescending(f => f.Status)
         .ThenBy(f => f.Category);

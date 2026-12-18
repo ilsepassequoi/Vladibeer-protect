@@ -68,6 +68,11 @@ public sealed class AuditService
             $"findings={findings.Count} recommendations={recommendations.Count} " +
             $"conflicts={evaluation.Conflicts.Count} skipped={evaluation.SkippedReasons.Count}", tx);
 
-        return new AuditReport(inventory.AuditId, DateTimeOffset.UtcNow, inventory, findings, recommendations);
+        var ruleVersions = _engine.Rules.ToDictionary(r => r.Id, r => r.Version, StringComparer.Ordinal);
+
+        return new AuditReport(inventory.AuditId, DateTimeOffset.UtcNow, inventory, findings, recommendations)
+        {
+            RuleVersions = ruleVersions
+        };
     }
 }
