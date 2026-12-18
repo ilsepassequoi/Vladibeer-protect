@@ -97,6 +97,9 @@ public sealed class DiagnosticViewModel : ViewModelBase
     private string _comparison = "";
     public string Comparison { get => _comparison; set => Set(ref _comparison, value); }
 
+    private string _planSummary = "";
+    public string PlanSummary { get => _planSummary; set => Set(ref _planSummary, value); }
+
     private bool _busy;
     public bool Busy { get => _busy; set { if (Set(ref _busy, value)) { RunAuditCommand.RaiseCanExecuteChanged(); } Raise(nameof(HasReport)); } }
 
@@ -165,6 +168,9 @@ public sealed class DiagnosticViewModel : ViewModelBase
 
             Status = $"Audit terminé : {Findings.Count} constat(s), {Recommendations.Count} recommandation(s). " +
                      "Aucun changement appliqué.";
+            PlanSummary = report.Recommendations.Count > 0
+                ? UltimatePcOptimizer.Core.Diagnostics.PlanSummary.From(report).OneLine
+                : "";
 
             await SaveAndCompareAsync(report);
         }

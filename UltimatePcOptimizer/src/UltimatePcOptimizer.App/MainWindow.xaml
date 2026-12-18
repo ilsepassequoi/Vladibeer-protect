@@ -69,6 +69,8 @@
                 <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
                     <StackPanel>
                         <TextBlock Text="{Binding Status}" Style="{StaticResource Muted}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{Binding PlanSummary}" Margin="0,0,0,4"
+                                   Visibility="{Binding PlanSummary.Length, Converter={StaticResource CountToVis}}"/>
                         <TextBlock Text="{Binding Comparison}" Foreground="{StaticResource Accent}" Margin="0,0,0,10"
                                    Visibility="{Binding Comparison.Length, Converter={StaticResource CountToVis}}"/>
 

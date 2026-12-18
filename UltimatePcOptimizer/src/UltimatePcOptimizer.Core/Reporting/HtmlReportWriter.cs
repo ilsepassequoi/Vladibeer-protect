@@ -80,6 +80,10 @@ public static class HtmlReportWriter
             sb.Append("</table>");
         }
 
+        // Plan summary (fiche 28): honest at-a-glance counts, no global score.
+        if (report.Recommendations.Count > 0)
+            sb.Append("<p class=\"src\">").Append(E(Diagnostics.PlanSummary.From(report).OneLine)).Append("</p>");
+
         var inv = report.Inventory;
 
         // Detected games (fiche 63)
