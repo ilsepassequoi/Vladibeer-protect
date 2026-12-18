@@ -52,7 +52,7 @@ dotnet run --project src/UltimatePcOptimizer.App
 dotnet publish src/UltimatePcOptimizer.App -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
 ```
 
-Détails complets : [`docs/BUILD.md`](docs/BUILD.md) · Conception : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+Détails complets : [`docs/BUILD.md`](docs/BUILD.md) · Conception : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · Guide utilisateur : [`docs/GUIDE-UTILISATEUR.md`](docs/GUIDE-UTILISATEUR.md)
 
 ## Structure
 

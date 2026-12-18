@@ -123,7 +123,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | 🟡 (résultats typés + journal) |
-| 107 | Documentation utilisateur et support | 🟡 (README + docs techniques ; guide utilisateur 🔲) |
+| 107 | Documentation utilisateur et support | ✅ (guide utilisateur docs/GUIDE-UTILISATEUR.md + README + docs techniques) |
 | 108 | Critères de livraison / définition de terminé | 🟡 (ce document) |
 
 ---
