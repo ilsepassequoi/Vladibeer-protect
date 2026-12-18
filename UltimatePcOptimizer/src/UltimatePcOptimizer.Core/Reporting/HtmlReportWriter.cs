@@ -66,7 +66,7 @@ public static class HtmlReportWriter
         else
         {
             sb.Append("<table><tr><th>Action</th><th>Effet attendu</th><th>Risque</th><th>Réversibilité</th></tr>");
-            foreach (var r in report.Recommendations)
+            foreach (var r in report.OrderedRecommendations)
             {
                 var mode = r.Change is null ? "Procédure guidée" : "Automatique, réversible";
                 sb.Append("<tr><td><b>").Append(E(r.Title)).Append("</b><br><span class=\"src\">")

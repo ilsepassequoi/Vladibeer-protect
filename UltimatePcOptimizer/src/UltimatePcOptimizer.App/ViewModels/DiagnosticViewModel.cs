@@ -149,7 +149,7 @@ public sealed class DiagnosticViewModel : ViewModelBase
                     Sources = "Sources : " + string.Join(", ", f.EvidenceSources),
                 });
 
-            foreach (var r in report.Recommendations)
+            foreach (var r in report.OrderedRecommendations)
             {
                 var row = new RecommendationRow
                 {

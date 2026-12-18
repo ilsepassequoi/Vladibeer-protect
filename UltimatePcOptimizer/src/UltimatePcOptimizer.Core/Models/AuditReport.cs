@@ -33,4 +33,17 @@ public sealed record AuditReport(
     public IEnumerable<AuditFinding> OrderedFindings => Findings
         .OrderByDescending(f => f.Status)
         .ThenBy(f => f.Category);
+
+    /// <summary>
+    /// Recommendations hierarchised for action (spec fiche 28 : plan d'action
+    /// hiérarchisé). Surfaces the safe, quick wins first — no reboot, no elevation,
+    /// lowest risk, automatic-and-reversible before guided — so the user can act on the
+    /// easy gains before the heavier ones. Deterministic (ties broken by rule id).
+    /// </summary>
+    public IEnumerable<Recommendation> OrderedRecommendations => Recommendations
+        .OrderBy(r => r.RequiresReboot)                 // no reboot first
+        .ThenBy(r => r.RequiresElevation)               // no elevation first
+        .ThenBy(r => r.Change is null)                  // automatic & reversible before guided
+        .ThenBy(r => (int)r.Risk)                       // None < Low < Medium < High
+        .ThenBy(r => r.RuleId, StringComparer.Ordinal);
 }
