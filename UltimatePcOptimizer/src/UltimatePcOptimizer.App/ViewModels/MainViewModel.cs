@@ -31,7 +31,7 @@ public sealed class MainViewModel : ViewModelBase
         new NavItem { Key = "windows",    Label = "Windows",     Glyph = "\uE770", Implemented = false },
         new NavItem { Key = "nvidia",     Label = "NVIDIA",      Glyph = "\uE7F4", Implemented = false },
         new NavItem { Key = "games",      Label = "Jeux",        Glyph = "\uE7FC", Implemented = true },
-        new NavItem { Key = "streaming",  Label = "Streaming",   Glyph = "\uE714", Implemented = false },
+        new NavItem { Key = "streaming",  Label = "Streaming",   Glyph = "\uE714", Implemented = true },
         new NavItem { Key = "network",    Label = "Réseau",      Glyph = "\uE968", Implemented = true },
         new NavItem { Key = "hardware",   Label = "Matériel",    Glyph = "\uE950", Implemented = true },
         new NavItem { Key = "monitoring", Label = "Monitoring",  Glyph = "\uE9D2", Implemented = true },
@@ -48,6 +48,7 @@ public sealed class MainViewModel : ViewModelBase
     private readonly HardwareViewModel _hardware;
     private readonly SettingsViewModel _settings;
     private readonly GamesViewModel _games;
+    private readonly StreamingViewModel _streaming;
 
     public RelayCommand<string> NavigateCommand { get; }
 
@@ -64,6 +65,7 @@ public sealed class MainViewModel : ViewModelBase
         _hardware = new HardwareViewModel(Diagnostic);
         _settings = new SettingsViewModel(prefs, dataDir);
         _games = new GamesViewModel(Diagnostic);
+        _streaming = new StreamingViewModel(Diagnostic);
 
         NavigateCommand = new RelayCommand<string>(Navigate);
         Current = Dashboard;
@@ -79,6 +81,7 @@ public sealed class MainViewModel : ViewModelBase
             "monitoring" => _monitoring,
             "hardware" => _hardware,
             "games" => _games,
+            "streaming" => _streaming,
             "backups" => _backups,
             "settings" => _settings,
             _ => new PlaceholderViewModel(

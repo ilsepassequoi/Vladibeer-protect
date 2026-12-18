@@ -89,7 +89,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 ## H. Streaming / OBS / NVENC (71–80)
 | Fiche | Sujet | État |
 |---|---|---|
-| 71 | Détection OBS / logiciels de diffusion | ✅ (catalogue + config OBS détectée, lecture seule) |
+| 71 | Détection OBS + page Streaming dédiée (conseils regroupés) | ✅ (lecture seule) |
 | 73 | Choix de l'encodeur | 🟡 (conseil guidé encodeur matériel NVENC/AMF/QSV selon GPU) |
 | 72/74–80 | Sauvegarde profils/scènes, réglages NVENC, charge GPU, profil mixte | 🔲 |
 
