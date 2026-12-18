@@ -131,6 +131,12 @@ public static class HtmlReportWriter
             sb.Append("</ul>");
         }
 
+        // Security guarantees footer (fiche 102): transparency on how the tool behaves.
+        sb.Append("<h2>Garanties de sécurité de l'outil</h2><ul class=\"src\">");
+        foreach (var g in Diagnostics.SecurityPosture.Guarantees)
+            sb.Append("<li><b>").Append(E(g.Title)).Append("</b> — ").Append(E(g.Detail)).Append("</li>");
+        sb.Append("</ul>");
+
         sb.Append("</body></html>");
         return sb.ToString();
     }

@@ -119,8 +119,8 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 99 | Sauvegarde avant changement | ✅ |
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
-| 102 | Sécurité applicative | 🟡 (moindre privilège, pas de shell, pas de télémétrie) |
-| 103 | Tests unitaires et intégration | ✅ (133 tests du moteur, verts) |
+| 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
+| 103 | Tests unitaires et intégration | ✅ (135 tests du moteur, verts) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
