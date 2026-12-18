@@ -14,6 +14,7 @@ public static class TuningKeys
     public const string ActivePowerPlan = "win.power_plan";  // active scheme GUID
     public const string BackgroundApps = "win.background_apps"; // HKCU BackgroundAccessApplications\GlobalUserDisabled
     public const string AdvertisingId = "win.advertising_id";    // HKCU AdvertisingInfo\Enabled
+    public const string TrimDisabled = "win.trim_disabled";      // fsutil DisableDeleteNotify (NTFS): "0"=TRIM actif, "1"=désactivé
 
     // Concrete registry/power targets used by executors.
     public const string GameModeTarget = @"HKCU\Software\Microsoft\GameBar\AutoGameModeEnabled";

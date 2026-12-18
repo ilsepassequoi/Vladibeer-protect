@@ -30,6 +30,8 @@ internal static class TuningCollector
         try { map[TuningKeys.ActivePowerPlan] = GetActivePowerScheme(); }
         catch { map[TuningKeys.ActivePowerPlan] = null; notes.Add("Réglages : plan d'alimentation actif non lisible."); }
 
+        map[TuningKeys.TrimDisabled] = QueryTrimDisabled();
+
         return new TuningSnapshot(map);
     }
 
@@ -40,6 +42,43 @@ internal static class TuningCollector
             using var baseKey = RegistryKey.OpenBaseKey(hive, RegistryView.Default);
             using var key = baseKey.OpenSubKey(path);
             return key?.GetValue(value)?.ToString();
+        }
+        catch { return null; }
+    }
+
+    /// <summary>
+    /// Reads the global NTFS TRIM state via fsutil (read-only query). Returns "0" when
+    /// TRIM is active, "1" when disabled, or null if it could not be determined.
+    /// </summary>
+    private static string? QueryTrimDisabled()
+    {
+        try
+        {
+            var psi = new System.Diagnostics.ProcessStartInfo("fsutil", "behavior query DisableDeleteNotify")
+            {
+                RedirectStandardOutput = true,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+            using var p = System.Diagnostics.Process.Start(psi);
+            if (p is null) return null;
+            var output = p.StandardOutput.ReadToEnd();
+            p.WaitForExit(5000);
+
+            // Lines look like: "NTFS DisableDeleteNotify = 0". Prefer the NTFS line.
+            foreach (var line in output.Split('\n'))
+            {
+                if (!line.Contains("DisableDeleteNotify", StringComparison.OrdinalIgnoreCase)) continue;
+                var eq = line.LastIndexOf('=');
+                if (eq < 0) continue;
+                var val = line[(eq + 1)..].Trim();
+                if (line.Contains("NTFS", StringComparison.OrdinalIgnoreCase)) return val.StartsWith("1") ? "1" : "0";
+            }
+            // Fallback: any DisableDeleteNotify line.
+            foreach (var line in output.Split('\n'))
+                if (line.Contains("DisableDeleteNotify", StringComparison.OrdinalIgnoreCase) && line.Contains('='))
+                    return line[(line.LastIndexOf('=') + 1)..].Trim().StartsWith("1") ? "1" : "0";
+            return null;
         }
         catch { return null; }
     }

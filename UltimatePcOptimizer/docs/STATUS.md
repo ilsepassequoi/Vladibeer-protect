@@ -64,8 +64,9 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 
 ## E. CPU/GPU/mémoire/stockage/refroidissement (40–52)
 Majoritairement 🔲. Socle présent : détection matérielle (fiches 19–22), règle de
-pression mémoire (44, ✅), règle SMART (46, ✅ constat). Les analyses en charge,
-VRAM, thermiques, pilotes chipset/USB restent à implémenter.
+pression mémoire (44, ✅), règle SMART (46, ✅ constat), **état TRIM (47, ✅ constat +
+réactivation guidée)**. Les analyses en charge, VRAM, thermiques, pilotes chipset/USB
+restent à implémenter.
 
 ## F. NVIDIA, affichage, pilotes (53–62)
 🔲 sauf détection NVIDIA (53, ✅ constat informatif). L'intégration réelle requiert

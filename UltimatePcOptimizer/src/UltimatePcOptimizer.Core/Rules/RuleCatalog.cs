@@ -21,6 +21,7 @@ public static class RuleCatalog
         // Read-only findings
         new DisplayRefreshRule(),
         new SmartHealthRule(),
+        new TrimStatusRule(),
         new MemoryPressureRule(),
         new NvidiaPresenceRule(),
         new StartupLoadRule(),
