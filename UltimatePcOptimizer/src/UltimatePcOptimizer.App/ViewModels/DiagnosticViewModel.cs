@@ -202,10 +202,17 @@ public sealed class DiagnosticViewModel : ViewModelBase
             }
 
             var cmp = AuditComparer.Compare(previous, summary);
+            var differentProfile =
+                !string.IsNullOrEmpty(previous.ScenarioLabel) &&
+                !string.IsNullOrEmpty(summary.ScenarioLabel) &&
+                previous.ScenarioLabel != summary.ScenarioLabel;
             Comparison =
                 $"Depuis l'audit du {previous.GeneratedAt.LocalDateTime:g} : " +
                 $"{cmp.Resolved.Count} constat(s) résolu(s), {cmp.New.Count} nouveau(x), " +
                 $"{cmp.StillPresent.Count} inchangé(s). " +
+                (differentProfile
+                    ? $"⚠ Profils différents ({previous.ScenarioLabel} → {summary.ScenarioLabel}) : comparaison peu fiable (fiche 03). "
+                    : "") +
                 "(Comparaison des constats, pas une preuve de gain de FPS — fiche 03.)";
         }
         catch (Exception ex)
