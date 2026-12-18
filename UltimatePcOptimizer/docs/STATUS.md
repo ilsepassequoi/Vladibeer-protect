@@ -25,7 +25,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 | 09 | Architecture modulaire et testable | ✅ |
 | 10 | Architecture des privilèges (moindre privilège, UAC) | ✅ (manifest asInvoker, exécuteur typé) |
 | 11 | Modèle de données sourcé et versionné | ✅ |
-| 12 | Moteur de règles + conflits | ✅ |
+| 12 | Moteur de règles + conflits + exclusion de recommandation (sans masquer le constat) | ✅ |
 | 13 | Tâches longues annulables, non bloquantes | ✅ (audit async + progression) |
 | 14 | Journalisation sans secrets, erreurs classées | ✅ |
 | 15 | Compatibilité Windows 11 (détection) | 🟡 (édition/build/arch détectés ; matrice à étendre) |

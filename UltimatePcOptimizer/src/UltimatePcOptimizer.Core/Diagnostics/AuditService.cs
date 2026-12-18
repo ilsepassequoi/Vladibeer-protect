@@ -27,6 +27,7 @@ public sealed class AuditService
     public async Task<AuditReport> RunAsync(
         UsageScenario scenario,
         IProgress<string>? progress = null,
+        IReadOnlyCollection<string>? excludedRuleIds = null,
         CancellationToken ct = default)
     {
         var tx = Guid.NewGuid().ToString("N");
@@ -40,6 +41,16 @@ public sealed class AuditService
 
         var findings = evaluation.Findings;
         var recommendations = evaluation.Recommendations;
+
+        // Honor the user's excluded recommendations (fiche 12): set them aside WITHOUT
+        // hiding the finding that justified them.
+        if (excludedRuleIds is { Count: > 0 })
+        {
+            var excluded = excludedRuleIds.ToHashSet(StringComparer.Ordinal);
+            foreach (var rec in recommendations)
+                if (excluded.Contains(rec.RuleId))
+                    rec.Decision = PlanDecision.Excluded;
+        }
 
         // Conflicts become their own "to verify" findings so they are never hidden (fiche 12).
         if (evaluation.Conflicts.Count > 0)

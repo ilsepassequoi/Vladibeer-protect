@@ -100,7 +100,8 @@
                                     <Border Style="{StaticResource Card}">
                                         <StackPanel>
                                             <StackPanel Orientation="Horizontal">
-                                                <CheckBox IsChecked="{Binding Accepted}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                                <CheckBox Content="Appliquer" IsChecked="{Binding Accepted}" IsEnabled="{Binding CanAccept}" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                                                <CheckBox Content="Exclure du plan" IsChecked="{Binding Excluded}" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="{StaticResource TextSecondary}"/>
                                                 <TextBlock Text="{Binding Title}" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                             </StackPanel>
                                             <TextBlock Text="{Binding Explanation}" Margin="0,6,0,0"/>

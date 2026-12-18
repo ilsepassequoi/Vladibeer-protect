@@ -52,9 +52,9 @@ public sealed class MainViewModel : ViewModelBase
     public MainViewModel(
         AuditService audit, IChangeExecutor executor, IBackupStore backup, string dataDir,
         NetworkAuditService network, ISystemRestore restore, IMetricsSampler sampler,
-        JsonAuditHistoryStore history)
+        JsonAuditHistoryStore history, UltimatePcOptimizer.Core.Preferences.IPreferenceStore prefs)
     {
-        Diagnostic = new DiagnosticViewModel(audit, executor, dataDir, restore, history);
+        Diagnostic = new DiagnosticViewModel(audit, executor, dataDir, restore, history, prefs);
         Dashboard = new DashboardViewModel(Diagnostic);
         _backups = new BackupsViewModel(backup);
         _network = new NetworkViewModel(network);

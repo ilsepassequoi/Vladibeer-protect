@@ -5,6 +5,7 @@ using UltimatePcOptimizer.App.Services;
 using UltimatePcOptimizer.Core.Abstractions;
 using UltimatePcOptimizer.Core.Diagnostics;
 using UltimatePcOptimizer.Core.Models;
+using UltimatePcOptimizer.Core.Preferences;
 using UltimatePcOptimizer.Core.Reporting;
 using UltimatePcOptimizer.Core.Rules;
 
@@ -35,8 +36,28 @@ public sealed class RecommendationRow : ViewModelBase
     public string Mode => Model.Change is null ? "Procédure guidée" : "Automatique · réversible";
     public string Rollback => "Retour arrière : " + Model.RollbackPlan;
 
+    /// <summary>Called when the user excludes/includes this recommendation, to persist it.</summary>
+    public Func<string, bool, Task>? PersistExclusion { get; init; }
+
     private bool _accepted;
     public bool Accepted { get => _accepted; set { if (Set(ref _accepted, value)) Model.Decision = value ? PlanDecision.Accepted : PlanDecision.Proposed; } }
+
+    private bool _excluded;
+    public bool Excluded
+    {
+        get => _excluded;
+        set
+        {
+            if (!Set(ref _excluded, value)) return;
+            Model.Decision = value ? PlanDecision.Excluded : PlanDecision.Proposed;
+            if (value) Accepted = false;          // excluded items are not applied
+            Raise(nameof(CanAccept));
+            _ = PersistExclusion?.Invoke(Model.RuleId, value);
+        }
+    }
+
+    /// <summary>An excluded recommendation cannot also be accepted (fiche 12).</summary>
+    public bool CanAccept => !Excluded;
 
     private string _result = "";
     public string Result { get => _result; set => Set(ref _result, value); }
@@ -53,6 +74,7 @@ public sealed class DiagnosticViewModel : ViewModelBase
     private readonly string _dataDir;
     private readonly ISystemRestore? _restore;
     private readonly JsonAuditHistoryStore? _history;
+    private readonly IPreferenceStore? _prefs;
 
     public ObservableCollection<FindingRow> Findings { get; } = new();
     public ObservableCollection<RecommendationRow> Recommendations { get; } = new();
@@ -86,13 +108,14 @@ public sealed class DiagnosticViewModel : ViewModelBase
     public RelayCommand ApplyAcceptedCommand { get; }
 
     public DiagnosticViewModel(AuditService audit, IChangeExecutor executor, string dataDir,
-        ISystemRestore? restore = null, JsonAuditHistoryStore? history = null)
+        ISystemRestore? restore = null, JsonAuditHistoryStore? history = null, IPreferenceStore? prefs = null)
     {
         _audit = audit;
         _executor = executor;
         _dataDir = dataDir;
         _restore = restore;
         _history = history;
+        _prefs = prefs;
         _selectedScenario = Scenarios[1]; // Competitive by default for this product
 
         RunAuditCommand = new RelayCommand(RunAuditAsync, () => !Busy);
@@ -107,7 +130,10 @@ public sealed class DiagnosticViewModel : ViewModelBase
         var progress = new Progress<string>(msg => Status = "Analyse : " + msg);
         try
         {
-            var report = await _audit.RunAsync(SelectedScenario.Value, progress);
+            var excluded = _prefs is null
+                ? null
+                : await _prefs.GetExcludedRuleIdsAsync();
+            var report = await _audit.RunAsync(SelectedScenario.Value, progress, excluded);
             Report = report;
 
             foreach (var f in report.OrderedFindings)
@@ -121,7 +147,18 @@ public sealed class DiagnosticViewModel : ViewModelBase
                 });
 
             foreach (var r in report.Recommendations)
-                Recommendations.Add(new RecommendationRow { Model = r });
+            {
+                var row = new RecommendationRow
+                {
+                    Model = r,
+                    PersistExclusion = _prefs is null
+                        ? null
+                        : (ruleId, isExcluded) => _prefs.SetExcludedAsync(ruleId, isExcluded),
+                };
+                // Reflect a persisted exclusion applied by the audit (fiche 12).
+                if (r.Decision == PlanDecision.Excluded) row.Excluded = true;
+                Recommendations.Add(row);
+            }
 
             foreach (var note in report.Inventory.CollectionNotes)
                 CollectionNotes.Add(note);

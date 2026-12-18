@@ -6,6 +6,7 @@ using UltimatePcOptimizer.Core.Abstractions;
 using UltimatePcOptimizer.Core.Backup;
 using UltimatePcOptimizer.Core.Diagnostics;
 using UltimatePcOptimizer.Core.Logging;
+using UltimatePcOptimizer.Core.Preferences;
 using UltimatePcOptimizer.Core.Rules;
 using UltimatePcOptimizer.SystemInsight.Windows;
 
@@ -38,8 +39,9 @@ public partial class App : Application
         var restore = new WindowsSystemRestore();
         var sampler = new WindowsMetricsSampler();
         var history = new JsonAuditHistoryStore(Path.Combine(dataDir, "history"));
+        var prefs = new JsonPreferenceStore(dataDir);
 
-        var main = new MainViewModel(audit, executor, backup, dataDir, network, restore, sampler, history);
+        var main = new MainViewModel(audit, executor, backup, dataDir, network, restore, sampler, history, prefs);
         var window = new MainWindow { DataContext = main };
         window.Show();
     }
