@@ -12,7 +12,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 |---|---|---|
 | 01 | Vision / lecture seule au 1er lancement | ✅ |
 | 02 | Public cible et scénarios (profils) | ✅ (sélecteur de profil) |
-| 03 | Principes de performance mesurable | 🟡 (rapport sépare mesuré/estimé ; benchmarks 🔲) |
+| 03 | Principes de performance mesurable | 🟡 (séparation mesuré/estimé + statistiques de variabilité « trop variable pour conclure » ; benchmarks FPS 🔲) |
 | 04 | Parcours de première utilisation | 🟡 (audit lecture seule + plan ; onboarding à enrichir) |
 | 05 | Design system / thème sombre accessible | ✅ |
 | 06 | Navigation du panneau | ✅ (+ page Paramètres : gestion des exclusions, emplacement des données) |
@@ -120,7 +120,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (141 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (146 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |

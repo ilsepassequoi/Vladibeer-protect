@@ -148,6 +148,15 @@ public sealed class NetworkAuditService
                     "Une gigue élevée rend la latence irrégulière, ce qui nuit plus que la latence moyenne " +
                     "en jeu compétitif. Souvent liée au Wi-Fi ou à la saturation montante.",
                     FindingStatus.Probable, FindingCategory.Stability, src));
+
+            // Spec fiche 03: say when a measurement is too variable to conclude.
+            var stats = MeasurementStats.From(p.RttsMs);
+            if (!stats.IsStable())
+                findings.Add(new AuditFinding($"NET.UNSTABLE.{p.Host}",
+                    $"Mesure vers {p.Host} trop variable pour conclure",
+                    $"Les temps de réponse varient fortement (±{stats.StdDev:F0} ms autour de {stats.Mean:F0} ms). " +
+                    "Relancez la mesure au calme avant d'en tirer une conclusion.",
+                    FindingStatus.ToVerify, FindingCategory.Informational, src));
         }
 
         foreach (var r in d.DnsChecks)
