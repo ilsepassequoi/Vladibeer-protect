@@ -1,0 +1,149 @@
+# État d'avancement vis-à-vis du cahier des charges (108 fiches)
+
+Légende : ✅ implémenté et testé · 🟡 socle présent, à compléter · 🔲 spécifié, pas
+encore implémenté (affiché honnêtement comme « à venir » dans l'UI, fiche 00).
+
+Cette v0.1 vise **un socle vrai et compilable**, pas la couverture complète. Le but
+était de livrer une base saine sur laquelle chaque module restant s'ajoute via un
+seul point d'extension (une règle + une page), sans refondre l'architecture.
+
+## A. Vision produit et expérience utilisateur (1–8)
+| Fiche | Sujet | État |
+|---|---|---|
+| 01 | Vision / lecture seule au 1er lancement | ✅ |
+| 02 | Public cible et scénarios (profils) | ✅ (sélecteur de profil) |
+| 03 | Principes de performance mesurable | 🟡 (séparation mesuré/estimé + statistiques de variabilité « trop variable pour conclure » ; benchmarks FPS 🔲) |
+| 04 | Parcours de première utilisation | 🟡 (audit lecture seule + plan ; onboarding à enrichir) |
+| 05 | Design system / thème sombre accessible | ✅ |
+| 06 | Navigation du panneau | ✅ (toutes les pages de navigation sont réelles) |
+| 07 | Tableau de bord (sans score opaque) | ✅ |
+| 08 | Accessibilité (clavier, focus, DPI, pas de couleur seule) | ✅ |
+
+## B. Architecture, sécurité, distribution (9–17)
+| Fiche | Sujet | État |
+|---|---|---|
+| 09 | Architecture modulaire et testable | ✅ |
+| 10 | Architecture des privilèges (moindre privilège, UAC) | ✅ (manifest asInvoker, exécuteur typé) |
+| 11 | Modèle de données sourcé et versionné | ✅ (+ rétention des sauvegardes, données locales bornées) |
+| 12 | Moteur de règles + conflits + exclusion de recommandation (sans masquer le constat) | ✅ |
+| 13 | Tâches longues annulables, non bloquantes | ✅ (audit async + progression) |
+| 14 | Journalisation sans secrets, erreurs classées | ✅ |
+| 15 | Compatibilité Windows 11 | 🟡 (détection + matrice de compatibilité qui refuse proprement une fonction incompatible, ex. HAGS) |
+| 16 | Compilation / signature / EXE autonome | 🟡 (EXE autonome produit ; signature + installateur 🔲) |
+| 17 | Mises à jour et chaîne de confiance | 🔲 |
+
+## C. Audit système et inventaire (18–28)
+| Fiche | Sujet | État |
+|---|---|---|
+| 18 | Audit initial en lecture seule | ✅ |
+| 19 | Identification CPU | ✅ (WMI Win32_Processor) |
+| 20 | Identification GPU | ✅ (WMI ; VRAM/puissance via API constructeur 🔲) |
+| 21 | Identification RAM | ✅ |
+| 22 | Carte mère / BIOS / Secure Boot / TPM | ✅ (lecture seule, aucun flash) |
+| 23 | Écrans et fréquence réelle vs max | ✅ (EnumDisplaySettings) |
+| 24 | Inventaire logiciels | ✅ (clés Uninstall) |
+| 25 | Inventaire processus | ✅ (top par mémoire + échantillon CPU) |
+| 26 | Services | ✅ (listing + classification ; graphe de dépendances à la demande 🔲) |
+| 27 | Journaux système / erreurs | 🔲 |
+| 28 | Rapport de santé hiérarchisé | ✅ |
+
+## D. Windows : démarrage, services, maintenance (29–39)
+| Fiche | Sujet | État |
+|---|---|---|
+| 29 | Nettoyage temporaire sécurisé | 🟡 (scan + prévisualisation + exclusions ✅ ; suppression confirmée 🔲) |
+| 30 | Nettoyage composants Windows (DISM/Storage Sense) | 🔲 |
+| 31 | Applications au démarrage | ✅ (inventaire + constat + recommandation guidée) |
+| 32 | Applications en arrière-plan | ✅ (règle réversible : désactive l'activité des apps du Store) |
+| 33 | Politique de gestion des services | 🟡 (inventaire + conseil guidé sur services tiers auto/arrêtés ✅ ; changement de type auto 🔲) |
+| 34 | Paramètres gaming Windows (Game Mode) | ✅ (règle réversible, conditionnelle) |
+| 35 | HAGS / planification GPU | ✅ (règle réversible, élévation + redémarrage) |
+| 36 | Plan d'alimentation | ✅ (exécuteur PowerPlan réversible) |
+| 37 | Animations / effets visuels | ✅ (règle réversible) |
+| 38 | Confidentialité / tâches de fond | 🟡 (identifiant de publicité réversible ✅ ; autres réglages non essentiels 🔲) |
+| 39 | Intégrité Windows (SFC/DISM en lecture) | 🔲 |
+
+## E. CPU/GPU/mémoire/stockage/refroidissement (40–52)
+Majoritairement 🔲. Socle présent : détection matérielle (fiches 19–22), règle de
+pression mémoire (44, ✅), règle SMART (46, ✅ constat), **état TRIM (47, ✅ constat +
+réactivation guidée)**. Les analyses en charge, VRAM, thermiques, pilotes chipset/USB
+restent à implémenter.
+
+## F. NVIDIA, affichage, pilotes (53–62)
+🔲 sauf page NVIDIA honnête (53, ✅ GPU détecté + disponibilité expliquée) et **détection d'un pilote ancien
+(20/61, ✅ constat + mise à jour guidée, jamais imposée)**. L'intégration réelle requiert
+**NVAPI** (profils par application, Reflex, gestion d'alimentation GPU). Le code
+détecte la dépendance et n'affiche pas ces pages comme opérationnelles (fiche 00).
+
+## G. Profils compétitifs Fortnite / Valorant (63–70)
+| Fiche | Sujet | État |
+|---|---|---|
+| 63 | Détection des jeux + page Jeux dédiée (actions par jeu regroupées) | ✅ (lecture seule) |
+| 64/66 | Profil par jeu : désactivation des optimisations plein écran (réversible) | 🟡 (1ʳᵉ règle livrée) |
+| 67 | Limitation FPS et régularité | ✅ (conseil guidé basé sur la fréquence écran) |
+| 69 | Restauration par jeu | 🟡 (sélection groupée des sauvegardes par règle ✅ ; UI dédiée par jeu 🔲) |
+| 65/70 | Modes de rendu, validation en conditions réelles | 🔲 |
+
+Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti-cheat**
+(fiche 68) — la détection est strictement en lecture seule.
+
+## H. Streaming / OBS / NVENC (71–80)
+| Fiche | Sujet | État |
+|---|---|---|
+| 71 | Détection OBS + page Streaming dédiée (conseils regroupés) | ✅ (lecture seule) |
+| 73 | Choix de l'encodeur | 🟡 (conseil guidé encodeur matériel NVENC/AMF/QSV selon GPU) |
+| 72/74–80 | Sauvegarde profils/scènes, réglages NVENC, charge GPU, profil mixte | 🔲 |
+
+## I. Réseau / débit / latence / routeur (81–90)
+| Fiche | Sujet | État |
+|---|---|---|
+| 81 | Audit réseau initial | ✅ (service de mesure + constats) |
+| 84 | Ping / gigue / pertes | ✅ (méthode documentée, serveurs identifiés) |
+| 85 | Bufferbloat et saturation de ligne | ✅ (latence à vide vs sous charge, note A→F) |
+| 86 | DNS et résolution | ✅ (temps + échec) |
+| 82/83/87/88 | Ethernet / Wi-Fi / carte réseau / upload stream | 🔲 |
+| 89 | Routeur QoS/SQM | 🔲 (restera **guidé**, sans prise de contrôle) |
+| 90 | Diagnostic réseau continu | 🔲 |
+
+## J. Monitoring / benchmarks / preuve des gains (91–98)
+| Fiche | Sujet | État |
+|---|---|---|
+| 91 | Monitoring temps réel | ✅ (CPU/mémoire, fenêtre glissante, moyenne/pic) |
+| 95 | Comparaison avant/après | ✅ (persistance des audits + diff inter-sessions ; benchmark FPS reste 🔲) |
+| 97 | Alertes | ✅ (alertes CPU/mémoire soutenues, sans alarmisme) |
+| 98 | Export des rapports | ✅ |
+| 92/93/94/96 | Frametime/1 % low, benchmarks, détection de goulots, profils adaptatifs | 🔲 |
+
+## K. Sauvegarde / restauration / tests / livraison (99–108)
+| Fiche | Sujet | État |
+|---|---|---|
+| 99 | Sauvegarde avant changement | ✅ |
+| 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
+| 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
+| 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
+| 103 | Tests unitaires et intégration | ✅ (162 tests du moteur, verts, + invariants du catalogue de règles) |
+| 104 | Tests de compatibilité | 🔲 |
+| 105 | Tests de performance de l'outil | 🔲 |
+| 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
+| 107 | Documentation utilisateur et support | ✅ (guide utilisateur docs/GUIDE-UTILISATEUR.md + README + docs techniques) |
+| 108 | Critères de livraison / définition de terminé | ✅ (docs/DEFINITION-OF-DONE.md : portes de qualité, livrables, acceptation) |
+
+---
+
+## Prochaines étapes recommandées (par priorité)
+
+Faits à l'incrément 2 : collecteurs processus/services (25/26), point de restauration
+(100), pack de réglages Windows sûrs (34/35/36/37), démarrage (31), réseau (81/84/86),
+monitoring (91), comparaison avant/après (95, partiel).
+
+Fait aux incréments 3–4 : détection des jeux (63) + 1ʳᵉ règle de profil par jeu
+(64/66, désactivation des optimisations plein écran, réversible).
+
+À suivre :
+1. Composant d'exécution élevé séparé (fiche 10) pour écritures HKLM/services sans
+   lancer toute l'app en administrateur.
+2. Suite des profils par jeu (65/69) : modes de rendu, restauration par jeu.
+3. NVIDIA via NVAPI (53–62) : détection des capacités, profils par application, Reflex.
+4. Benchmarks reproductibles + frametime/1 % low (92–94) pour prouver les gains (fiche 03).
+5. Réseau avancé : Wi-Fi, carte réseau, upload en stream (82/83/87/88).
+6. Suppression confirmée du nettoyage temp (29) + composants Windows via Storage Sense/DISM (30).
+7. Installateur MSIX signé + mises à jour vérifiées (16, 17).
