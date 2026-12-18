@@ -226,7 +226,10 @@ public sealed class DiagnosticViewModel : ViewModelBase
         if (Report is null) return;
         var path = Path.Combine(_dataDir, $"rapport-audit-{Report.AuditId:N}.html");
         File.WriteAllText(path, HtmlReportWriter.Render(Report));
-        Status = "Rapport exporté : " + path;
+        // Also write a Markdown copy, handy for pasting into a forum / issue (fiche 98).
+        var mdPath = Path.Combine(_dataDir, $"rapport-audit-{Report.AuditId:N}.md");
+        File.WriteAllText(mdPath, MarkdownReportWriter.Render(Report));
+        Status = "Rapport exporté (HTML + Markdown) : " + path;
         try { Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }); } catch { /* ignore */ }
     }
 
