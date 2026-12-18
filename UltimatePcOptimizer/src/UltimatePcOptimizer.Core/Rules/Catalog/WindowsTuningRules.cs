@@ -18,6 +18,9 @@ public sealed class HagsRule : IOptimizationRule
         if (context.Scenario is UsageScenario.General)
             return RuleResult.NotApplicable("Pertinent pour les profils jeu/streaming (fiche 35).");
 
+        if (!Diagnostics.CompatibilityMatrix.SupportsHags(context.Inventory.Windows))
+            return RuleResult.NotApplicable("HAGS non disponible sur cette version de Windows (build < 19041, fiche 15).");
+
         var current = context.Inventory.Tuning.Get(TuningKeys.Hags);
         if (current is null)
             return RuleResult.NotApplicable("État HAGS non lisible (HwSchMode indisponible).");

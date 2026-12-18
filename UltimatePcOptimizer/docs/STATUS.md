@@ -28,7 +28,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 | 12 | Moteur de règles + conflits + exclusion de recommandation (sans masquer le constat) | ✅ |
 | 13 | Tâches longues annulables, non bloquantes | ✅ (audit async + progression) |
 | 14 | Journalisation sans secrets, erreurs classées | ✅ |
-| 15 | Compatibilité Windows 11 (détection) | 🟡 (édition/build/arch détectés ; matrice à étendre) |
+| 15 | Compatibilité Windows 11 | 🟡 (détection + matrice de compatibilité qui refuse proprement une fonction incompatible, ex. HAGS) |
 | 16 | Compilation / signature / EXE autonome | 🟡 (EXE autonome produit ; signature + installateur 🔲) |
 | 17 | Mises à jour et chaîne de confiance | 🔲 |
 
@@ -120,7 +120,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | 🟡 (moindre privilège, pas de shell, pas de télémétrie) |
-| 103 | Tests unitaires et intégration | ✅ (122 tests du moteur, verts) |
+| 103 | Tests unitaires et intégration | ✅ (127 tests du moteur, verts) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
