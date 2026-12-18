@@ -15,7 +15,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 | 03 | Principes de performance mesurable | 🟡 (séparation mesuré/estimé + statistiques de variabilité « trop variable pour conclure » ; benchmarks FPS 🔲) |
 | 04 | Parcours de première utilisation | 🟡 (audit lecture seule + plan ; onboarding à enrichir) |
 | 05 | Design system / thème sombre accessible | ✅ |
-| 06 | Navigation du panneau | ✅ (toutes pages réelles sauf NVIDIA : Windows, Jeux, Streaming, Paramètres inclus) |
+| 06 | Navigation du panneau | ✅ (toutes les pages de navigation sont réelles) |
 | 07 | Tableau de bord (sans score opaque) | ✅ |
 | 08 | Accessibilité (clavier, focus, DPI, pas de couleur seule) | ✅ |
 
@@ -69,7 +69,7 @@ réactivation guidée)**. Les analyses en charge, VRAM, thermiques, pilotes chip
 restent à implémenter.
 
 ## F. NVIDIA, affichage, pilotes (53–62)
-🔲 sauf détection NVIDIA (53, ✅ constat informatif) et **détection d'un pilote ancien
+🔲 sauf page NVIDIA honnête (53, ✅ GPU détecté + disponibilité expliquée) et **détection d'un pilote ancien
 (20/61, ✅ constat + mise à jour guidée, jamais imposée)**. L'intégration réelle requiert
 **NVAPI** (profils par application, Reflex, gestion d'alimentation GPU). Le code
 détecte la dépendance et n'affiche pas ces pages comme opérationnelles (fiche 00).
