@@ -124,7 +124,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | 🟡 (résultats typés + journal) |
 | 107 | Documentation utilisateur et support | ✅ (guide utilisateur docs/GUIDE-UTILISATEUR.md + README + docs techniques) |
-| 108 | Critères de livraison / définition de terminé | 🟡 (ce document) |
+| 108 | Critères de livraison / définition de terminé | ✅ (docs/DEFINITION-OF-DONE.md : portes de qualité, livrables, acceptation) |
 
 ---
 
