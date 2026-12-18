@@ -12,11 +12,13 @@ public static class TuningKeys
     public const string Hags = "win.hags";                   // HKLM GraphicsDrivers\HwSchMode
     public const string VisualFx = "win.visualfx";           // HKCU VisualEffects\VisualFXSetting
     public const string ActivePowerPlan = "win.power_plan";  // active scheme GUID
+    public const string BackgroundApps = "win.background_apps"; // HKCU BackgroundAccessApplications\GlobalUserDisabled
 
     // Concrete registry/power targets used by executors.
     public const string GameModeTarget = @"HKCU\Software\Microsoft\GameBar\AutoGameModeEnabled";
     public const string HagsTarget = @"HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\HwSchMode";
     public const string VisualFxTarget = @"HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\VisualFXSetting";
+    public const string BackgroundAppsTarget = @"HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications\GlobalUserDisabled";
 
     /// <summary>Windows "High performance" power scheme GUID (stable, built-in).</summary>
     public const string HighPerformancePlanGuid = "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c";

@@ -16,6 +16,7 @@ public static class RuleCatalog
         new HagsRule(),
         new VisualEffectsRule(),
         new PowerPlanRule(),
+        new BackgroundAppsRule(),
         // Read-only findings
         new DisplayRefreshRule(),
         new SmartHealthRule(),

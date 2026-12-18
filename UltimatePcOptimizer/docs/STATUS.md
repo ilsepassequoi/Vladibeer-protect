@@ -53,7 +53,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 | 29 | Nettoyage temporaire sécurisé | 🟡 (scan + prévisualisation + exclusions ✅ ; suppression confirmée 🔲) |
 | 30 | Nettoyage composants Windows (DISM/Storage Sense) | 🔲 |
 | 31 | Applications au démarrage | ✅ (inventaire + constat + recommandation guidée) |
-| 32 | Applications en arrière-plan | 🔲 |
+| 32 | Applications en arrière-plan | ✅ (règle réversible : désactive l'activité des apps du Store) |
 | 33 | Politique de gestion des services | 🟡 (inventaire + conseil guidé sur services tiers auto/arrêtés ✅ ; changement de type auto 🔲) |
 | 34 | Paramètres gaming Windows (Game Mode) | ✅ (règle réversible, conditionnelle) |
 | 35 | HAGS / planification GPU | ✅ (règle réversible, élévation + redémarrage) |
