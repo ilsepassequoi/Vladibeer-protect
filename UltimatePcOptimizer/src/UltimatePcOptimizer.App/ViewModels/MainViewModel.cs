@@ -56,7 +56,7 @@ public sealed class MainViewModel : ViewModelBase
     {
         Diagnostic = new DiagnosticViewModel(audit, executor, dataDir, restore, history, prefs);
         Dashboard = new DashboardViewModel(Diagnostic);
-        _backups = new BackupsViewModel(backup);
+        _backups = new BackupsViewModel(backup, executor as IChangeRestorer);
         _network = new NetworkViewModel(network, dataDir);
         _monitoring = new MonitoringViewModel(sampler);
         _hardware = new HardwareViewModel(Diagnostic);

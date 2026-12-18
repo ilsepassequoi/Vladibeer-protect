@@ -80,7 +80,8 @@ détecte la dépendance et n'affiche pas ces pages comme opérationnelles (fiche
 | 63 | Détection des jeux et exécutables | ✅ (catalogue + détection par logiciel/chemin, lecture seule) |
 | 64/66 | Profil par jeu : désactivation des optimisations plein écran (réversible) | 🟡 (1ʳᵉ règle livrée) |
 | 67 | Limitation FPS et régularité | ✅ (conseil guidé basé sur la fréquence écran) |
-| 65/69/70 | Modes de rendu, restauration par jeu, validation réelle | 🔲 |
+| 69 | Restauration par jeu | 🟡 (sélection groupée des sauvegardes par règle ✅ ; UI dédiée par jeu 🔲) |
+| 65/70 | Modes de rendu, validation en conditions réelles | 🔲 |
 
 Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti-cheat**
 (fiche 68) — la détection est strictement en lecture seule.
@@ -117,9 +118,9 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 |---|---|---|
 | 99 | Sauvegarde avant changement | ✅ |
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
-| 101 | Restauration sélective | ✅ |
+| 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | 🟡 (moindre privilège, pas de shell, pas de télémétrie) |
-| 103 | Tests unitaires et intégration | ✅ (119 tests du moteur, verts) |
+| 103 | Tests unitaires et intégration | ✅ (122 tests du moteur, verts) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |

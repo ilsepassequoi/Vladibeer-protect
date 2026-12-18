@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.IO;
 using UltimatePcOptimizer.App.Services;
+using UltimatePcOptimizer.Core.Abstractions;
 using UltimatePcOptimizer.Core.Backup;
 
 namespace UltimatePcOptimizer.App.ViewModels;
@@ -9,15 +10,21 @@ public sealed class BackupRow
 {
     public required string Token { get; init; }
     public required string Summary { get; init; }
+    public required RelayCommand RestoreCommand { get; init; }
+
+    private string _result = "";
+    public string Result { get => _result; set { _result = value; } }
 }
 
 /// <summary>
-/// Backups / history page (spec fiche 99/101). Lists captured prior states so the
-/// user can review and selectively restore. Loading is async and never blocks.
+/// Backups / history page (spec fiche 99/101). Lists captured prior states and lets
+/// the user restore any single one (selective restore). Loading and restoring are
+/// async and never block.
 /// </summary>
 public sealed class BackupsViewModel : ViewModelBase
 {
     private readonly IBackupStore _store;
+    private readonly IChangeRestorer? _restorer;
     public ObservableCollection<BackupRow> Entries { get; } = new();
 
     private string _status = "Chaque changement appliqué est sauvegardé ici avant exécution.";
@@ -25,9 +32,10 @@ public sealed class BackupsViewModel : ViewModelBase
 
     public RelayCommand RefreshCommand { get; }
 
-    public BackupsViewModel(IBackupStore store)
+    public BackupsViewModel(IBackupStore store, IChangeRestorer? restorer = null)
     {
         _store = store;
+        _restorer = restorer;
         RefreshCommand = new RelayCommand(RefreshAsync);
         _ = RefreshAsync();
     }
@@ -37,15 +45,27 @@ public sealed class BackupsViewModel : ViewModelBase
         Entries.Clear();
         var all = await _store.ListAsync();
         foreach (var e in all)
+        {
+            var token = $"{e.CapturedAt.UtcDateTime:yyyyMMddTHHmmssfff}_{Sanitize(e.BackupKey)}.json";
             Entries.Add(new BackupRow
             {
-                Token = $"{e.CapturedAt.UtcDateTime:yyyyMMddTHHmmssfff}_{Sanitize(e.BackupKey)}.json",
+                Token = token,
                 Summary = $"{e.CapturedAt.LocalDateTime:g} · {e.RuleId} · {e.BackupKey} : " +
                           $"« {e.PriorValue ?? "(absent)"} » → « {e.AppliedValue} »",
+                RestoreCommand = new RelayCommand(() => RestoreAsync(token)),
             });
+        }
         Status = Entries.Count == 0
             ? "Aucune sauvegarde pour l'instant (aucun changement n'a encore été appliqué)."
-            : $"{Entries.Count} sauvegarde(s). Une restauration sélective rétablit une seule modification.";
+            : $"{Entries.Count} sauvegarde(s). « Restaurer » rétablit une seule modification.";
+    }
+
+    private async Task RestoreAsync(string token)
+    {
+        if (_restorer is null) { Status = "Restauration indisponible dans ce contexte."; return; }
+        var result = await _restorer.RestoreAsync(token);
+        Status = "Restauration : " + result.Message;
+        await RefreshAsync();
     }
 
     private static string Sanitize(string key)

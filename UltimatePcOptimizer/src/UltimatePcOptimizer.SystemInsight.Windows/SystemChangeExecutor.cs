@@ -15,7 +15,7 @@ namespace UltimatePcOptimizer.SystemInsight.Windows;
 /// prior value to the backup store so it can be rolled back (fiche 99/101).
 /// </summary>
 [SupportedOSPlatform("windows")]
-public sealed class SystemChangeExecutor : IChangeExecutor
+public sealed class SystemChangeExecutor : IChangeExecutor, IChangeRestorer
 {
     private readonly IBackupStore _backup;
     private readonly IOperationLog _log;
