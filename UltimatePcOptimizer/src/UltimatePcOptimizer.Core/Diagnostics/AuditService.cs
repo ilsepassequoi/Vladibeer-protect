@@ -72,7 +72,8 @@ public sealed class AuditService
 
         return new AuditReport(inventory.AuditId, DateTimeOffset.UtcNow, inventory, findings, recommendations)
         {
-            RuleVersions = ruleVersions
+            RuleVersions = ruleVersions,
+            ScenarioLabel = scenario.ToString()
         };
     }
 }

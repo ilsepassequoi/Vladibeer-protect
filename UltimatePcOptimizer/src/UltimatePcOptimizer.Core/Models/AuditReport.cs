@@ -38,6 +38,13 @@ public sealed record AuditReport(
     public IReadOnlyDictionary<string, int> RuleVersions { get; init; } =
         new Dictionary<string, int>();
 
+    /// <summary>
+    /// The usage profile the audit ran under (spec fiche 02/18), as a label. Part of
+    /// the reproducibility context: recommendations depend on the scenario. Stored as a
+    /// string to keep Models independent of the Rules layer.
+    /// </summary>
+    public string ScenarioLabel { get; init; } = "";
+
     public IEnumerable<AuditFinding> OrderedFindings => Findings
         .OrderByDescending(f => f.Status)
         .ThenBy(f => f.Category);

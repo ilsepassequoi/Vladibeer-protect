@@ -36,6 +36,8 @@ public static class HtmlReportWriter
 
         sb.Append($"<h1>Rapport d'audit système</h1>");
         sb.Append($"<div class=\"sub\">Audit <code>{report.AuditId}</code> · généré le {report.GeneratedAt.LocalDateTime:f}</div>");
+        if (!string.IsNullOrEmpty(report.ScenarioLabel))
+            sb.Append($"<div class=\"sub\">Profil : {E(report.ScenarioLabel)}</div>");
         sb.Append("<div class=\"sub\">Lecture seule — aucun paramètre n'a été modifié.</div>");
         if (report.RuleVersions.Count > 0)
             sb.Append($"<div class=\"sub\">Reproductibilité : {report.RuleVersions.Count} règle(s) évaluée(s) — ")
