@@ -26,6 +26,26 @@
                         </StackPanel>
                     </Border>
 
+                    <ItemsControl ItemsSource="{Binding Areas}" Margin="0,0,0,12">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Card}" Width="200" Margin="0,0,12,12">
+                                    <StackPanel>
+                                        <Border CornerRadius="6" Padding="7,2" HorizontalAlignment="Left"
+                                                Background="{Binding StateBrushKey, Converter={StaticResource KeyToBrush}}">
+                                            <TextBlock Text="{Binding StateLabel}" FontSize="11" Foreground="#FF0B1020" FontWeight="SemiBold"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                                        <TextBlock Text="{Binding Count, StringFormat={}{0} constat(s)}" Style="{StaticResource Muted}"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="Principes" Style="{StaticResource H2}" Margin="0,0,0,8"/>
