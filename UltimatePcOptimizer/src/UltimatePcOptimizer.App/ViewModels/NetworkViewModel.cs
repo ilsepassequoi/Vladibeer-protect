@@ -1,7 +1,10 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.IO;
 using UltimatePcOptimizer.App.Services;
 using UltimatePcOptimizer.Core.Diagnostics;
 using UltimatePcOptimizer.Core.Models;
+using UltimatePcOptimizer.Core.Reporting;
 
 namespace UltimatePcOptimizer.App.ViewModels;
 
@@ -18,6 +21,11 @@ public sealed class PingRow
 public sealed class NetworkViewModel : ViewModelBase
 {
     private readonly NetworkAuditService _service;
+    private readonly string _dataDir;
+
+    private NetworkDiagnostics? _lastDiag;
+    private IReadOnlyList<AuditFinding> _lastFindings = Array.Empty<AuditFinding>();
+    private BufferbloatResult? _lastBufferbloat;
 
     public ObservableCollection<PingRow> Pings { get; } = new();
     public ObservableCollection<FindingRow> Findings { get; } = new();
@@ -29,19 +37,31 @@ public sealed class NetworkViewModel : ViewModelBase
     public string Method { get => _method; set => Set(ref _method, value); }
 
     private bool _busy;
-    public bool Busy { get => _busy; set { if (Set(ref _busy, value)) { RunCommand.RaiseCanExecuteChanged(); BufferbloatCommand.RaiseCanExecuteChanged(); } } }
+    public bool Busy { get => _busy; set { if (Set(ref _busy, value)) { RunCommand.RaiseCanExecuteChanged(); BufferbloatCommand.RaiseCanExecuteChanged(); ExportCommand.RaiseCanExecuteChanged(); } } }
 
     private string _bufferbloat = "";
     public string Bufferbloat { get => _bufferbloat; set => Set(ref _bufferbloat, value); }
 
     public RelayCommand RunCommand { get; }
     public RelayCommand BufferbloatCommand { get; }
+    public RelayCommand ExportCommand { get; }
 
-    public NetworkViewModel(NetworkAuditService service)
+    public NetworkViewModel(NetworkAuditService service, string dataDir)
     {
         _service = service;
+        _dataDir = dataDir;
         RunCommand = new RelayCommand(RunAsync, () => !Busy);
         BufferbloatCommand = new RelayCommand(RunBufferbloatAsync, () => !Busy);
+        ExportCommand = new RelayCommand(Export, () => !Busy && _lastDiag is not null);
+    }
+
+    private void Export()
+    {
+        if (_lastDiag is null) { Status = "Lancez d'abord une mesure réseau."; return; }
+        var path = Path.Combine(_dataDir, $"rapport-reseau-{_lastDiag.MeasuredAt.UtcDateTime:yyyyMMddTHHmmss}.html");
+        File.WriteAllText(path, NetworkReportWriter.Render(_lastDiag, _lastFindings, _lastBufferbloat));
+        Status = "Rapport réseau exporté : " + path;
+        try { Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }); } catch { /* ignore */ }
     }
 
     private async Task RunBufferbloatAsync()
@@ -52,6 +72,7 @@ public sealed class NetworkViewModel : ViewModelBase
         try
         {
             var (result, finding) = await _service.RunBufferbloatAsync(progress: progress);
+            _lastBufferbloat = result;
             Bufferbloat = $"Note {result.Grade} · à vide {result.IdleMs:F0} ms · sous charge {result.LoadedMs:F0} ms (+{result.IncreaseMs:F0} ms)";
             Status = finding.Explanation;
         }
@@ -70,6 +91,8 @@ public sealed class NetworkViewModel : ViewModelBase
         try
         {
             var (diag, findings) = await _service.RunAsync(progress: progress);
+            _lastDiag = diag;
+            _lastFindings = findings;
             Method = "Méthode : " + diag.Method;
 
             foreach (var p in diag.Pings)

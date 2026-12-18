@@ -178,6 +178,7 @@
                         <StackPanel Orientation="Horizontal">
                             <Button Content="Lancer la mesure" Style="{StaticResource AccentButton}" Command="{Binding RunCommand}"/>
                             <Button Content="Test bufferbloat" Command="{Binding BufferbloatCommand}" Margin="8,0,0,0"/>
+                            <Button Content="Exporter le rapport" Command="{Binding ExportCommand}" Margin="8,0,0,0"/>
                             <TextBlock Text="{Binding Status}" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="14,0,0,0" TextTrimming="CharacterEllipsis"/>
                         </StackPanel>
                         <TextBlock Text="{Binding Bufferbloat}" Margin="0,8,0,0" FontWeight="SemiBold"/>
