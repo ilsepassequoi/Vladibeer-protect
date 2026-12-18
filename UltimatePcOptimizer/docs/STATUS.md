@@ -15,7 +15,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 | 03 | Principes de performance mesurable | 🟡 (rapport sépare mesuré/estimé ; benchmarks 🔲) |
 | 04 | Parcours de première utilisation | 🟡 (audit lecture seule + plan ; onboarding à enrichir) |
 | 05 | Design system / thème sombre accessible | ✅ |
-| 06 | Navigation du panneau | ✅ |
+| 06 | Navigation du panneau | ✅ (+ page Paramètres : gestion des exclusions, emplacement des données) |
 | 07 | Tableau de bord (sans score opaque) | ✅ |
 | 08 | Accessibilité (clavier, focus, DPI, pas de couleur seule) | ✅ |
 
@@ -120,7 +120,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (135 tests du moteur, verts) |
+| 103 | Tests unitaires et intégration | ✅ (137 tests du moteur, verts) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |

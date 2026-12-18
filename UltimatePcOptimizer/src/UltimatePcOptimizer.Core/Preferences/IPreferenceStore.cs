@@ -9,4 +9,7 @@ public interface IPreferenceStore
 {
     Task<IReadOnlyCollection<string>> GetExcludedRuleIdsAsync(CancellationToken ct = default);
     Task SetExcludedAsync(string ruleId, bool excluded, CancellationToken ct = default);
+
+    /// <summary>Re-enables every excluded recommendation (clears the whole list).</summary>
+    Task ClearAllExclusionsAsync(CancellationToken ct = default);
 }

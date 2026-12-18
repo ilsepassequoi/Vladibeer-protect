@@ -36,7 +36,7 @@ public sealed class MainViewModel : ViewModelBase
         new NavItem { Key = "hardware",   Label = "Matériel",    Glyph = "\uE950", Implemented = true },
         new NavItem { Key = "monitoring", Label = "Monitoring",  Glyph = "\uE9D2", Implemented = true },
         new NavItem { Key = "backups",    Label = "Sauvegardes", Glyph = "\uE777", Implemented = true },
-        new NavItem { Key = "settings",   Label = "Paramètres",  Glyph = "\uE713", Implemented = false },
+        new NavItem { Key = "settings",   Label = "Paramètres",  Glyph = "\uE713", Implemented = true },
     };
 
     private object _current = default!;
@@ -46,6 +46,7 @@ public sealed class MainViewModel : ViewModelBase
     private readonly NetworkViewModel _network;
     private readonly MonitoringViewModel _monitoring;
     private readonly HardwareViewModel _hardware;
+    private readonly SettingsViewModel _settings;
 
     public RelayCommand<string> NavigateCommand { get; }
 
@@ -60,6 +61,7 @@ public sealed class MainViewModel : ViewModelBase
         _network = new NetworkViewModel(network, dataDir);
         _monitoring = new MonitoringViewModel(sampler);
         _hardware = new HardwareViewModel(Diagnostic);
+        _settings = new SettingsViewModel(prefs, dataDir);
 
         NavigateCommand = new RelayCommand<string>(Navigate);
         Current = Dashboard;
@@ -75,6 +77,7 @@ public sealed class MainViewModel : ViewModelBase
             "monitoring" => _monitoring,
             "hardware" => _hardware,
             "backups" => _backups,
+            "settings" => _settings,
             _ => new PlaceholderViewModel(
                 Sections.FirstOrDefault(s => s.Key == key)?.Label ?? "Section")
         };

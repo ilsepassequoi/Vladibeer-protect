@@ -45,6 +45,19 @@ public sealed class JsonPreferenceStore : IPreferenceStore
         finally { _gate.Release(); }
     }
 
+    public async Task ClearAllExclusionsAsync(CancellationToken ct = default)
+    {
+        await _gate.WaitAsync(ct).ConfigureAwait(false);
+        try
+        {
+            var tmp = _path + ".tmp";
+            await File.WriteAllTextAsync(tmp,
+                JsonSerializer.Serialize(new Model(new List<string>()), Json), ct).ConfigureAwait(false);
+            File.Move(tmp, _path, overwrite: true);
+        }
+        finally { _gate.Release(); }
+    }
+
     private async Task<Model> LoadAsync(CancellationToken ct)
     {
         if (!File.Exists(_path)) return new Model(new List<string>());
