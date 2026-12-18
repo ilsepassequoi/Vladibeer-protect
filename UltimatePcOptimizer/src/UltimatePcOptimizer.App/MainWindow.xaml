@@ -364,6 +364,40 @@
             </Grid>
         </DataTemplate>
 
+        <!-- ===== Jeux ===== -->
+        <DataTemplate DataType="{x:Type vm:GamesViewModel}">
+            <Grid Margin="28">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0">
+                    <TextBlock Text="Jeux" Style="{StaticResource H1}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Détecter (relance l'audit)" Command="{Binding RefreshCommand}"/>
+                        <TextBlock Text="{Binding Status}" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+                <ScrollViewer Grid.Row="1" Margin="0,14,0,0" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Games}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Card}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15"/>
+                                        <TextBlock Text="{Binding DetectedVia}" Style="{StaticResource Muted}" Margin="0,2,0,0"/>
+                                        <TextBlock Text="{Binding Location}" Style="{StaticResource Muted}"/>
+                                        <TextBlock Text="Actions disponibles :" Margin="0,8,0,2"/>
+                                        <TextBlock Text="{Binding Actions}"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </DataTemplate>
+
         <!-- ===== Paramètres ===== -->
         <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
             <Grid Margin="28">

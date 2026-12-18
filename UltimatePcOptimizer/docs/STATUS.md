@@ -77,7 +77,7 @@ détecte la dépendance et n'affiche pas ces pages comme opérationnelles (fiche
 ## G. Profils compétitifs Fortnite / Valorant (63–70)
 | Fiche | Sujet | État |
 |---|---|---|
-| 63 | Détection des jeux et exécutables | ✅ (catalogue + détection par logiciel/chemin, lecture seule) |
+| 63 | Détection des jeux + page Jeux dédiée (actions par jeu regroupées) | ✅ (lecture seule) |
 | 64/66 | Profil par jeu : désactivation des optimisations plein écran (réversible) | 🟡 (1ʳᵉ règle livrée) |
 | 67 | Limitation FPS et régularité | ✅ (conseil guidé basé sur la fréquence écran) |
 | 69 | Restauration par jeu | 🟡 (sélection groupée des sauvegardes par règle ✅ ; UI dédiée par jeu 🔲) |
