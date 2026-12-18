@@ -69,7 +69,8 @@ réactivation guidée)**. Les analyses en charge, VRAM, thermiques, pilotes chip
 restent à implémenter.
 
 ## F. NVIDIA, affichage, pilotes (53–62)
-🔲 sauf détection NVIDIA (53, ✅ constat informatif). L'intégration réelle requiert
+🔲 sauf détection NVIDIA (53, ✅ constat informatif) et **détection d'un pilote ancien
+(20/61, ✅ constat + mise à jour guidée, jamais imposée)**. L'intégration réelle requiert
 **NVAPI** (profils par application, Reflex, gestion d'alimentation GPU). Le code
 détecte la dépendance et n'affiche pas ces pages comme opérationnelles (fiche 00).
 
