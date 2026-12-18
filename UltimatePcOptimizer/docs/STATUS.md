@@ -119,10 +119,10 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ |
 | 102 | Sécurité applicative | 🟡 (moindre privilège, pas de shell, pas de télémétrie) |
-| 103 | Tests unitaires et intégration | ✅ (12 tests du moteur, verts) |
+| 103 | Tests unitaires et intégration | ✅ (110 tests du moteur, verts) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
-| 106 | Gestion des erreurs et récupération | 🟡 (résultats typés + journal) |
+| 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
 | 107 | Documentation utilisateur et support | ✅ (guide utilisateur docs/GUIDE-UTILISATEUR.md + README + docs techniques) |
 | 108 | Critères de livraison / définition de terminé | ✅ (docs/DEFINITION-OF-DONE.md : portes de qualité, livrables, acceptation) |
 

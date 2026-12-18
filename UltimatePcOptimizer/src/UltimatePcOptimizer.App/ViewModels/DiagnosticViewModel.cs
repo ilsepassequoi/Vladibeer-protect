@@ -234,7 +234,10 @@ public sealed class DiagnosticViewModel : ViewModelBase
         foreach (var row in accepted)
         {
             var result = await _executor.ApplyAsync(row.Model);
-            row.Result = result.Message;
+            var category = ErrorClassifier.FromOutcome(result.Outcome);
+            row.Result = category == ErrorCategory.None
+                ? result.Message
+                : $"[{ErrorClassifier.Label(category)}] {result.Message}";
             if (result.Outcome is ChangeOutcome.Applied or ChangeOutcome.AlreadyAtDesiredValue) applied++;
         }
         Status = $"{applied}/{accepted.Count} changement(s) appliqué(s). Chaque modification est sauvegardée et réversible.";
