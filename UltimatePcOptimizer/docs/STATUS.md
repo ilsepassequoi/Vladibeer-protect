@@ -59,7 +59,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 | 35 | HAGS / planification GPU | ✅ (règle réversible, élévation + redémarrage) |
 | 36 | Plan d'alimentation | ✅ (exécuteur PowerPlan réversible) |
 | 37 | Animations / effets visuels | ✅ (règle réversible) |
-| 38 | Confidentialité / tâches de fond | 🔲 |
+| 38 | Confidentialité / tâches de fond | 🟡 (identifiant de publicité réversible ✅ ; autres réglages non essentiels 🔲) |
 | 39 | Intégrité Windows (SFC/DISM en lecture) | 🔲 |
 
 ## E. CPU/GPU/mémoire/stockage/refroidissement (40–52)

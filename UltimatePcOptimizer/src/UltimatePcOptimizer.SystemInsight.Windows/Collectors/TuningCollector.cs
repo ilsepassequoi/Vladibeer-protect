@@ -24,6 +24,8 @@ internal static class TuningCollector
             @"Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects", "VisualFXSetting");
         map[TuningKeys.BackgroundApps] = ReadRegistry(RegistryHive.CurrentUser,
             @"Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications", "GlobalUserDisabled");
+        map[TuningKeys.AdvertisingId] = ReadRegistry(RegistryHive.CurrentUser,
+            @"Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo", "Enabled");
 
         try { map[TuningKeys.ActivePowerPlan] = GetActivePowerScheme(); }
         catch { map[TuningKeys.ActivePowerPlan] = null; notes.Add("Réglages : plan d'alimentation actif non lisible."); }

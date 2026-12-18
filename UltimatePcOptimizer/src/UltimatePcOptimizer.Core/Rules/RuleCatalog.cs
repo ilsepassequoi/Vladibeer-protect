@@ -17,6 +17,7 @@ public static class RuleCatalog
         new VisualEffectsRule(),
         new PowerPlanRule(),
         new BackgroundAppsRule(),
+        new PrivacyRule(),
         // Read-only findings
         new DisplayRefreshRule(),
         new SmartHealthRule(),
