@@ -15,7 +15,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 | 03 | Principes de performance mesurable | 🟡 (séparation mesuré/estimé + statistiques de variabilité « trop variable pour conclure » ; benchmarks FPS 🔲) |
 | 04 | Parcours de première utilisation | 🟡 (audit lecture seule + plan ; onboarding à enrichir) |
 | 05 | Design system / thème sombre accessible | ✅ |
-| 06 | Navigation du panneau | ✅ (+ page Paramètres : gestion des exclusions, emplacement des données) |
+| 06 | Navigation du panneau | ✅ (toutes pages réelles sauf NVIDIA : Windows, Jeux, Streaming, Paramètres inclus) |
 | 07 | Tableau de bord (sans score opaque) | ✅ |
 | 08 | Accessibilité (clavier, focus, DPI, pas de couleur seule) | ✅ |
 

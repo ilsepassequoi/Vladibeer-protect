@@ -28,7 +28,7 @@ public sealed class MainViewModel : ViewModelBase
     {
         new NavItem { Key = "home",       Label = "Accueil",     Glyph = "\uE80F", Implemented = true },
         new NavItem { Key = "diagnostic", Label = "Diagnostic",  Glyph = "\uE9D9", Implemented = true },
-        new NavItem { Key = "windows",    Label = "Windows",     Glyph = "\uE770", Implemented = false },
+        new NavItem { Key = "windows",    Label = "Windows",     Glyph = "\uE770", Implemented = true },
         new NavItem { Key = "nvidia",     Label = "NVIDIA",      Glyph = "\uE7F4", Implemented = false },
         new NavItem { Key = "games",      Label = "Jeux",        Glyph = "\uE7FC", Implemented = true },
         new NavItem { Key = "streaming",  Label = "Streaming",   Glyph = "\uE714", Implemented = true },
@@ -49,6 +49,7 @@ public sealed class MainViewModel : ViewModelBase
     private readonly SettingsViewModel _settings;
     private readonly GamesViewModel _games;
     private readonly StreamingViewModel _streaming;
+    private readonly WindowsViewModel _windows;
 
     public RelayCommand<string> NavigateCommand { get; }
 
@@ -66,6 +67,7 @@ public sealed class MainViewModel : ViewModelBase
         _settings = new SettingsViewModel(prefs, dataDir);
         _games = new GamesViewModel(Diagnostic);
         _streaming = new StreamingViewModel(Diagnostic);
+        _windows = new WindowsViewModel(Diagnostic);
 
         NavigateCommand = new RelayCommand<string>(Navigate);
         Current = Dashboard;
@@ -77,6 +79,7 @@ public sealed class MainViewModel : ViewModelBase
         {
             "home" => Dashboard,
             "diagnostic" => Diagnostic,
+            "windows" => _windows,
             "network" => _network,
             "monitoring" => _monitoring,
             "hardware" => _hardware,
