@@ -32,7 +32,8 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Détection des jeux installés** (Fortnite, Valorant, CS2, …) | ✅ | 63 |
 | **Profil par jeu** : désactivation réversible des optimisations plein écran | 🟡 | 64, 66 |
 | **Analyse frametime / 1 % low / 0,1 % low** + **comparaison avant/après** (gain/recul/non concluant via l'erreur-type de la moyenne) | 🟡 analyse et comparaison testées ; capture des frames (PresentMon/ETW, Windows) 🔲 | 92–94, 95, 03 |
-| Tests unitaires du moteur (**178, verts**) | ✅ | 103 |
+| **Nettoyage temporaire** : scan, exclusions (verrouillé/récent) + **plan de suppression confirmée** (jamais d'élément exclu) | 🟡 plan testé ; exécution de la suppression (Windows) 🔲 | 29 |
+| Tests unitaires du moteur (**186, verts**) | ✅ | 103 |
 | NVIDIA (NVAPI), OBS/streaming, limitation FPS | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 65–80 |
 | Installateur signé, mises à jour | 🔲 à faire | 16, 17 |
 

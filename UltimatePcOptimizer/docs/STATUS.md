@@ -50,7 +50,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 ## D. Windows : démarrage, services, maintenance (29–39)
 | Fiche | Sujet | État |
 |---|---|---|
-| 29 | Nettoyage temporaire sécurisé | 🟡 (scan + prévisualisation + exclusions ✅ ; suppression confirmée 🔲) |
+| 29 | Nettoyage temporaire sécurisé | 🟡 (scan + prévisualisation + exclusions ✅ ; plan de suppression confirmée implémenté et testé — `CleanupConfirmation`, garde-fou : jamais d'élément exclu, confirmation explicite obligatoire ; exécution de la suppression côté Windows 🔲) |
 | 30 | Nettoyage composants Windows (DISM/Storage Sense) | 🔲 |
 | 31 | Applications au démarrage | ✅ (inventaire + constat + recommandation guidée) |
 | 32 | Applications en arrière-plan | ✅ (règle réversible : désactive l'activité des apps du Store) |
@@ -121,7 +121,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (178 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (186 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
@@ -147,5 +147,6 @@ Fait aux incréments 3–4 : détection des jeux (63) + 1ʳᵉ règle de profil 
 4. Capture des frames (PresentMon/ETW, Windows) pour alimenter `FrametimeAnalyzer` et
    prouver les gains sur de vraies sessions (92–94, fiche 03) — l'analyse est déjà faite.
 5. Réseau avancé : Wi-Fi, carte réseau, upload en stream (82/83/87/88).
-6. Suppression confirmée du nettoyage temp (29) + composants Windows via Storage Sense/DISM (30).
+6. Exécution de la suppression du nettoyage temp côté Windows (29 — le plan confirmé et
+   son garde-fou sont faits et testés) + composants Windows via Storage Sense/DISM (30).
 7. Installateur MSIX signé + mises à jour vérifiées (16, 17).
