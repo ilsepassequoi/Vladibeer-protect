@@ -29,6 +29,7 @@ public static class RuleCatalog
         new StartupLoadRule(),
         new GameDetectionRule(),
         new GameProfileRule(),
+        new GameRenderModeRule(),
         new FpsCapAdvisorRule(),
         new CleanupRule(),
         new StreamingDetectionRule(),
