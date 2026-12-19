@@ -68,6 +68,9 @@ public sealed class FileOperationLog : IOperationLog
 
     public void Write(LogLevel level, string operation, string result, string transactionId, string? errorCode = null)
     {
+        // Fiche 14: never write secrets or personal data to the journal.
+        operation = LogRedactor.Redact(operation);
+        result = LogRedactor.Redact(result);
         var line = $"{DateTimeOffset.UtcNow:O}\t{level}\t{operation}\t{errorCode ?? "-"}\t{transactionId}\t{result}";
         var path = Path.Combine(_dir, $"upo-{DateTime.UtcNow:yyyyMMdd}.log");
         lock (_gate)

@@ -35,7 +35,7 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Nettoyage temporaire** : scan, exclusions (verrouillé/récent) + **plan de suppression confirmée** (jamais d'élément exclu) | 🟡 plan testé ; exécution de la suppression (Windows) 🔲 | 29 |
 | **Moindre privilège** : séparation des changements utilisateur / élevés / guidés, **une seule invite UAC** (`ElevationPlanner`) | 🟡 planification testée ; processus assistant élevé (Windows) 🔲 | 10 |
 | **Conseil de mode de rendu** (plein écran exclusif, V-Sync en jeu) — guidé, jamais automatisé | ✅ | 65 |
-| Tests unitaires du moteur (**207, verts**) | ✅ | 103 |
+| Tests unitaires du moteur (**221, verts**) | ✅ | 103 |
 | NVIDIA (NVAPI), réglages OBS/streaming appliqués | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 72–80 |
 | Installateur signé, mises à jour | 🔲 à faire | 16, 17 |
 
