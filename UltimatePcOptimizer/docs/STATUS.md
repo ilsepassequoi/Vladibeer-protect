@@ -80,7 +80,7 @@ détecte la dépendance et n'affiche pas ces pages comme opérationnelles (fiche
 | 63 | Détection des jeux + page Jeux dédiée (actions par jeu regroupées) | ✅ (lecture seule) |
 | 64/66 | Profil par jeu : désactivation des optimisations plein écran (réversible) | 🟡 (1ʳᵉ règle livrée) |
 | 67 | Limitation FPS et régularité | ✅ (conseil guidé basé sur la fréquence écran) |
-| 69 | Restauration par jeu | 🟡 (sélection groupée des sauvegardes par règle ✅ ; UI dédiée par jeu 🔲) |
+| 69 | Restauration par jeu | 🟡 (sélection par jeu `GameProfileScope` — sauvegardes/recommandations filtrées par identifiant de jeu avec frontière sur le point, liste des jeux restaurables ✅ et testée ; bouton dédié par jeu dans l'UI 🔲) |
 | 65/70 | Modes de rendu, validation en conditions réelles | 🔲 |
 
 Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti-cheat**
@@ -121,7 +121,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (193 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (202 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
@@ -143,7 +143,8 @@ Fait aux incréments 3–4 : détection des jeux (63) + 1ʳᵉ règle de profil 
 1. Processus assistant élevé séparé (fiche 10) pour exécuter les écritures HKLM/services
    batchées par `ElevationPlanner`, sans lancer toute l'app en administrateur (la
    répartition et la règle « une seule invite UAC » sont faites et testées).
-2. Suite des profils par jeu (65/69) : modes de rendu, restauration par jeu.
+2. Suite des profils par jeu : modes de rendu (65, conseils guidés) et bouton de
+   restauration par jeu dans l'UI (69 — la sélection par jeu `GameProfileScope` est faite).
 3. NVIDIA via NVAPI (53–62) : détection des capacités, profils par application, Reflex.
 4. Capture des frames (PresentMon/ETW, Windows) pour alimenter `FrametimeAnalyzer` et
    prouver les gains sur de vraies sessions (92–94, fiche 03) — l'analyse est déjà faite.

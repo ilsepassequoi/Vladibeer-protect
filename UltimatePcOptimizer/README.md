@@ -30,11 +30,11 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | Journalisation sans secrets · rapport HTML sourcé | ✅ | 14, 18, 98 |
 | Interface sombre, accessible, navigation, profils | ✅ | 02, 05–08 |
 | **Détection des jeux installés** (Fortnite, Valorant, CS2, …) | ✅ | 63 |
-| **Profil par jeu** : désactivation réversible des optimisations plein écran | 🟡 | 64, 66 |
+| **Profil par jeu** : désactivation réversible des optimisations plein écran + **restauration par jeu** (`GameProfileScope`) | 🟡 | 64, 66, 69 |
 | **Analyse frametime / 1 % low / 0,1 % low** + **comparaison avant/après** (gain/recul/non concluant via l'erreur-type de la moyenne) | 🟡 analyse et comparaison testées ; capture des frames (PresentMon/ETW, Windows) 🔲 | 92–94, 95, 03 |
 | **Nettoyage temporaire** : scan, exclusions (verrouillé/récent) + **plan de suppression confirmée** (jamais d'élément exclu) | 🟡 plan testé ; exécution de la suppression (Windows) 🔲 | 29 |
 | **Moindre privilège** : séparation des changements utilisateur / élevés / guidés, **une seule invite UAC** (`ElevationPlanner`) | 🟡 planification testée ; processus assistant élevé (Windows) 🔲 | 10 |
-| Tests unitaires du moteur (**193, verts**) | ✅ | 103 |
+| Tests unitaires du moteur (**202, verts**) | ✅ | 103 |
 | NVIDIA (NVAPI), OBS/streaming, limitation FPS | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 65–80 |
 | Installateur signé, mises à jour | 🔲 à faire | 16, 17 |
 
