@@ -23,7 +23,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 | Fiche | Sujet | État |
 |---|---|---|
 | 09 | Architecture modulaire et testable | ✅ |
-| 10 | Architecture des privilèges (moindre privilège, UAC) | ✅ (manifest asInvoker, exécuteur typé) |
+| 10 | Architecture des privilèges (moindre privilège, UAC) | ✅ (manifest asInvoker, exécuteur typé, planificateur d'élévation `ElevationPlanner` : séparation changements utilisateur / élevés / guidés, une seule invite UAC au maximum ; processus assistant élevé séparé 🔲) |
 | 11 | Modèle de données sourcé et versionné | ✅ (+ rétention des sauvegardes, données locales bornées) |
 | 12 | Moteur de règles + conflits + exclusion de recommandation (sans masquer le constat) | ✅ |
 | 13 | Tâches longues annulables, non bloquantes | ✅ (audit async + progression) |
@@ -121,7 +121,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (186 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (193 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
@@ -140,8 +140,9 @@ Fait aux incréments 3–4 : détection des jeux (63) + 1ʳᵉ règle de profil 
 (64/66, désactivation des optimisations plein écran, réversible).
 
 À suivre :
-1. Composant d'exécution élevé séparé (fiche 10) pour écritures HKLM/services sans
-   lancer toute l'app en administrateur.
+1. Processus assistant élevé séparé (fiche 10) pour exécuter les écritures HKLM/services
+   batchées par `ElevationPlanner`, sans lancer toute l'app en administrateur (la
+   répartition et la règle « une seule invite UAC » sont faites et testées).
 2. Suite des profils par jeu (65/69) : modes de rendu, restauration par jeu.
 3. NVIDIA via NVAPI (53–62) : détection des capacités, profils par application, Reflex.
 4. Capture des frames (PresentMon/ETW, Windows) pour alimenter `FrametimeAnalyzer` et
