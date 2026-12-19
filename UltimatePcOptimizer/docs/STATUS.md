@@ -12,7 +12,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 |---|---|---|
 | 01 | Vision / lecture seule au 1er lancement | ✅ |
 | 02 | Public cible et scénarios (profils) | ✅ (sélecteur de profil) |
-| 03 | Principes de performance mesurable | 🟡 (séparation mesuré/estimé + statistiques de variabilité « trop variable pour conclure » ; benchmarks FPS 🔲) |
+| 03 | Principes de performance mesurable | 🟡 (séparation mesuré/estimé + statistiques de variabilité « trop variable pour conclure » ; analyse frametime/1 % low implémentée et testée, capture des frames 🔲) |
 | 04 | Parcours de première utilisation | 🟡 (audit lecture seule + plan ; onboarding à enrichir) |
 | 05 | Design system / thème sombre accessible | ✅ |
 | 06 | Navigation du panneau | ✅ (toutes les pages de navigation sont réelles) |
@@ -111,7 +111,8 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 95 | Comparaison avant/après | ✅ (persistance des audits + diff inter-sessions ; benchmark FPS reste 🔲) |
 | 97 | Alertes | ✅ (alertes CPU/mémoire soutenues, sans alarmisme) |
 | 98 | Export des rapports | ✅ |
-| 92/93/94/96 | Frametime/1 % low, benchmarks, détection de goulots, profils adaptatifs | 🔲 |
+| 92/93/94 | Frametime / 1 % low / 0,1 % low, moyenne FPS, variabilité | 🟡 (analyse statistique implémentée et testée — `FrametimeAnalyzer` ; capture des frames via PresentMon/ETW 🔲, nécessite Windows) |
+| 96 | Profils adaptatifs | 🔲 |
 
 ## K. Sauvegarde / restauration / tests / livraison (99–108)
 | Fiche | Sujet | État |
@@ -120,7 +121,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (164 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (171 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
@@ -143,7 +144,8 @@ Fait aux incréments 3–4 : détection des jeux (63) + 1ʳᵉ règle de profil 
    lancer toute l'app en administrateur.
 2. Suite des profils par jeu (65/69) : modes de rendu, restauration par jeu.
 3. NVIDIA via NVAPI (53–62) : détection des capacités, profils par application, Reflex.
-4. Benchmarks reproductibles + frametime/1 % low (92–94) pour prouver les gains (fiche 03).
+4. Capture des frames (PresentMon/ETW, Windows) pour alimenter `FrametimeAnalyzer` et
+   prouver les gains sur de vraies sessions (92–94, fiche 03) — l'analyse est déjà faite.
 5. Réseau avancé : Wi-Fi, carte réseau, upload en stream (82/83/87/88).
 6. Suppression confirmée du nettoyage temp (29) + composants Windows via Storage Sense/DISM (30).
 7. Installateur MSIX signé + mises à jour vérifiées (16, 17).
