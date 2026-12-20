@@ -36,9 +36,10 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Moindre privilège** : séparation des changements utilisateur / élevés / guidés, **une seule invite UAC** (`ElevationPlanner`) | 🟡 planification testée ; processus assistant élevé (Windows) 🔲 | 10 |
 | **Conseil de mode de rendu** (plein écran exclusif, V-Sync en jeu) — guidé, jamais automatisé | ✅ | 65 |
 | **Conseil de débit de streaming** (H.264 selon résolution/FPS, plafonné par plateforme) — guidé | 🟡 calcul testé ; encodeur matériel conseillé (73) | 72, 74 |
-| Tests unitaires du moteur (**265, verts**) | ✅ | 103 |
+| Tests unitaires du moteur (**280, verts**) | ✅ | 103 |
 | NVIDIA (NVAPI), réglages OBS/streaming appliqués | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 75–80 |
-| Installateur signé, mises à jour | 🔲 à faire | 16, 17 |
+| **Décision de mise à jour** (version/manifeste : à jour / disponible / requise, pas de rétrogradation) | 🟡 décision testée ; téléchargement + signature + installateur 🔲 | 17 |
+| Installateur signé | 🔲 à faire | 16 |
 
 Voir [`docs/STATUS.md`](docs/STATUS.md) pour le détail fiche par fiche.
 
