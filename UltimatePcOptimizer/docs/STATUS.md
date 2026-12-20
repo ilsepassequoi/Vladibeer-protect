@@ -69,9 +69,11 @@ réactivation guidée)**. Les analyses en charge, VRAM, thermiques, pilotes chip
 restent à implémenter.
 
 ## F. NVIDIA, affichage, pilotes (53–62)
-🔲 sauf page NVIDIA honnête (53, ✅ GPU détecté + disponibilité expliquée) et **détection d'un pilote ancien
-(20/61, ✅ constat + mise à jour guidée, jamais imposée)**. L'intégration réelle requiert
-**NVAPI** (profils par application, Reflex, gestion d'alimentation GPU). Le code
+🔲 sauf page NVIDIA honnête (53, ✅ GPU détecté + disponibilité expliquée), **détection d'un pilote ancien
+(20/61, ✅ constat + mise à jour guidée, jamais imposée)** et **conseil Reflex / mode faible latence
+(56, ✅ recommandation guidée `NvidiaReflexAdvisorRule` quand un GPU NVIDIA est présent en profil
+compétition/mixte — réglée dans le jeu ou le panneau NVIDIA, jamais par l'app)**. L'intégration *appliquée*
+requiert **NVAPI** (profils par application, bascule Reflex/Low-Latency, gestion d'alimentation GPU) ; le code
 détecte la dépendance et n'affiche pas ces pages comme opérationnelles (fiche 00).
 
 ## G. Profils compétitifs Fortnite / Valorant (63–70)
@@ -123,7 +125,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (254 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (259 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |

@@ -24,6 +24,7 @@ public static class RuleCatalog
         new TrimStatusRule(),
         new MemoryPressureRule(),
         new NvidiaPresenceRule(),
+        new NvidiaReflexAdvisorRule(),
         new GpuDriverAgeRule(),
         new GenericGpuDriverRule(),
         new StartupLoadRule(),
