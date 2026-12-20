@@ -45,7 +45,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 | 25 | Inventaire processus | ✅ (top par mémoire + échantillon CPU) |
 | 26 | Services | ✅ (listing + classification ; graphe de dépendances à la demande 🔲) |
 | 27 | Journaux système / erreurs | 🟡 (`EventLogAnalyzer` : regroupe les erreurs récurrentes par source + id d'événement, compte par niveau, classe par gravité puis fréquence puis récence — implémenté et testé ; lecture réelle du journal d'événements Windows 🔲. Honnête : résume ce que Windows a signalé, ne diagnostique ni ne corrige) |
-| 28 | Rapport de santé hiérarchisé | ✅ |
+| 28 | Rapport de santé hiérarchisé | ✅ (+ `RecommendationPrioritizer` : met le plan d'action en ordre explicable — actifs avant différés/exclus, sans redémarrage ni élévation d'abord, risque croissant, gain réversible automatique avant conseil guidé ; groupe « gains sûrs » ; aucun score opaque, ne réordonne que, ne modifie rien) |
 
 ## D. Windows : démarrage, services, maintenance (29–39)
 | Fiche | Sujet | État |
@@ -133,7 +133,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (349 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (360 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |

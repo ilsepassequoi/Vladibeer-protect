@@ -42,7 +42,8 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Analyse des journaux système** (regroupe les erreurs récurrentes par source + id, classe par gravité/fréquence/récence) — résume, ne diagnostique pas | 🟡 analyse testée ; lecture réelle du journal Windows 🔲 | 27 |
 | **Suggestion de profil** (Général / Compétition / Streaming / Mixte selon jeux et outils de streaming détectés) — suggestion, jamais appliquée seule | 🟡 logique testée ; branchement UI 🔲 | 96 |
 | **Stabilité réseau dans le temps** (fenêtre d'échantillons → Stable / Intermittent / Dégradation + pertes, pics, tendance) — constat, pas de cause certaine | 🟡 analyse testée ; prélèvement périodique réel 🔲 | 90 |
-| Tests unitaires du moteur (**349, verts**) | ✅ | 103 |
+| **Priorisation du plan d'action** (ordre explicable : gains sûrs réversibles d'abord, élévation/redémarrage/risque ensuite) — réordonne seulement, aucun score opaque | ✅ | 28 |
+| Tests unitaires du moteur (**360, verts**) | ✅ | 103 |
 | NVIDIA (NVAPI), réglages OBS/streaming appliqués | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 75–80 |
 | **Décision de mise à jour** (version/manifeste : à jour / disponible / requise, pas de rétrogradation) | 🟡 décision testée ; téléchargement + signature + installateur 🔲 | 17 |
 | Installateur signé | 🔲 à faire | 16 |
