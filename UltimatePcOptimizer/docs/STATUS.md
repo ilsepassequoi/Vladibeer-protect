@@ -99,7 +99,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | Fiche | Sujet | État |
 |---|---|---|
 | 81 | Audit réseau initial | ✅ (service de mesure + constats) |
-| 84 | Ping / gigue / pertes | ✅ (méthode documentée, serveurs identifiés) |
+| 84 | Ping / gigue / pertes | ✅ (méthode documentée, serveurs identifiés ; + verdict global compétitif `ConnectionQualityGrader` : note Excellente→Médiocre = pire des trois dimensions, seuils alignés sur les constats) |
 | 85 | Bufferbloat et saturation de ligne | ✅ (latence à vide vs sous charge, note A→F) |
 | 86 | DNS et résolution | ✅ (temps + échec) |
 | 82/83/87/88 | Ethernet / Wi-Fi / carte réseau / upload stream | 🔲 |
@@ -123,7 +123,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (236 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (254 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |

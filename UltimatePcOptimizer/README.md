@@ -22,7 +22,7 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | Audit matériel/logiciel **en lecture seule** (CPU, GPU, RAM, stockage, écrans, carte mère, logiciels, démarrage, **processus, services**) | ✅ | 18–26, 31 |
 | Moteur de règles versionné + détection de conflits | ✅ | 12 |
 | **Pack de réglages Windows réversibles** : Game Mode, HAGS, effets visuels, plan d'alimentation | ✅ | 34, 35, 36, 37 |
-| **Diagnostic réseau mesuré** : latence, gigue, pertes, DNS (méthode documentée) | ✅ | 81, 84, 86 |
+| **Diagnostic réseau mesuré** : latence, gigue, pertes, DNS + **verdict global compétitif** (pire des trois dimensions) | ✅ | 81, 84, 86 |
 | **Monitoring temps réel** CPU / mémoire (fenêtre glissante) | ✅ | 91 |
 | **Comparaison avant/après** des constats (persistée entre sessions) | ✅ | 95 |
 | Sauvegarde avant changement + restauration sélective + **point de restauration système** | ✅ | 99, 100, 101 |
@@ -36,7 +36,7 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Moindre privilège** : séparation des changements utilisateur / élevés / guidés, **une seule invite UAC** (`ElevationPlanner`) | 🟡 planification testée ; processus assistant élevé (Windows) 🔲 | 10 |
 | **Conseil de mode de rendu** (plein écran exclusif, V-Sync en jeu) — guidé, jamais automatisé | ✅ | 65 |
 | **Conseil de débit de streaming** (H.264 selon résolution/FPS, plafonné par plateforme) — guidé | 🟡 calcul testé ; encodeur matériel conseillé (73) | 72, 74 |
-| Tests unitaires du moteur (**236, verts**) | ✅ | 103 |
+| Tests unitaires du moteur (**254, verts**) | ✅ | 103 |
 | NVIDIA (NVAPI), réglages OBS/streaming appliqués | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 75–80 |
 | Installateur signé, mises à jour | 🔲 à faire | 16, 17 |
 
