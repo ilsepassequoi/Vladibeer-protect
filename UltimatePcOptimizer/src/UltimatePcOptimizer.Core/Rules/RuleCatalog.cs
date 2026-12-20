@@ -22,6 +22,7 @@ public static class RuleCatalog
         new DisplayRefreshRule(),
         new SmartHealthRule(),
         new TrimStatusRule(),
+        new StorageMediaRule(),
         new MemoryPressureRule(),
         new MemoryChannelRule(),
         new NvidiaPresenceRule(),

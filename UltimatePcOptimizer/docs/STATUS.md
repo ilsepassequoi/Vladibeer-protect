@@ -64,9 +64,12 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 
 ## E. CPU/GPU/mémoire/stockage/refroidissement (40–52)
 Majoritairement 🔲. Socle présent : détection matérielle (fiches 19–22), règle de
-pression mémoire (44, ✅), règle SMART (46, ✅ constat), **état TRIM (47, ✅ constat +
-réactivation guidée)**. Les analyses en charge, VRAM, thermiques, pilotes chipset/USB
-restent à implémenter.
+pression mémoire (44, ✅), constat mémoire simple canal (21, ✅ constat + conseil guidé),
+règle SMART (46, ✅ constat), **état TRIM (47, ✅ constat + réactivation guidée)** et
+**conseil SSD pour les jeux (✅ `StorageMediaRule` : quand un HDD mécanique héberge des jeux,
+recommandation guidée de les placer sur SSD/NVMe — formulation honnête : gain sur les temps de
+chargement et le micro-saccadage de streaming d'assets, pas sur le FPS soutenu ; jamais imposé)**.
+Les analyses en charge, VRAM, thermiques, pilotes chipset/USB restent à implémenter.
 
 ## F. NVIDIA, affichage, pilotes (53–62)
 🔲 sauf page NVIDIA honnête (53, ✅ GPU détecté + disponibilité expliquée), **détection d'un pilote ancien
@@ -125,7 +128,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (280 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (286 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
