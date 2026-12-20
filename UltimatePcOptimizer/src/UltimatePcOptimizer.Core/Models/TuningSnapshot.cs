@@ -14,6 +14,7 @@ public static class TuningKeys
     public const string ActivePowerPlan = "win.power_plan";  // active scheme GUID
     public const string BackgroundApps = "win.background_apps"; // HKCU BackgroundAccessApplications\GlobalUserDisabled
     public const string AdvertisingId = "win.advertising_id";    // HKCU AdvertisingInfo\Enabled
+    public const string AppLaunchTracking = "win.app_launch_tracking"; // HKCU Explorer\Advanced\Start_TrackProgs
     public const string TrimDisabled = "win.trim_disabled";      // fsutil DisableDeleteNotify (NTFS): "0"=TRIM actif, "1"=désactivé
 
     // Concrete registry/power targets used by executors.
@@ -22,6 +23,7 @@ public static class TuningKeys
     public const string VisualFxTarget = @"HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\VisualFXSetting";
     public const string BackgroundAppsTarget = @"HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications\GlobalUserDisabled";
     public const string AdvertisingIdTarget = @"HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo\Enabled";
+    public const string AppLaunchTrackingTarget = @"HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_TrackProgs";
 
     /// <summary>Windows "High performance" power scheme GUID (stable, built-in).</summary>
     public const string HighPerformancePlanGuid = "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c";

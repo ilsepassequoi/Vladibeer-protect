@@ -59,7 +59,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 | 35 | HAGS / planification GPU | ✅ (règle réversible, élévation + redémarrage) |
 | 36 | Plan d'alimentation | ✅ (exécuteur PowerPlan réversible) |
 | 37 | Animations / effets visuels | ✅ (règle réversible) |
-| 38 | Confidentialité / tâches de fond | 🟡 (identifiant de publicité réversible ✅ ; autres réglages non essentiels 🔲) |
+| 38 | Confidentialité / tâches de fond | 🟡 (identifiant de publicité réversible ✅ ; suivi des lancements d'applications réversible ✅ — `AppLaunchTrackingRule` : HKCU `Start_TrackProgs`, sans élévation, lu par l'audit et restaurable ; autres réglages non essentiels 🔲) |
 | 39 | Intégrité Windows (SFC/DISM en lecture) | 🔲 |
 
 ## E. CPU/GPU/mémoire/stockage/refroidissement (40–52)
@@ -133,7 +133,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (344 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (349 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |

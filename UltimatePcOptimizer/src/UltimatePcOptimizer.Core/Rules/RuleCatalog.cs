@@ -18,6 +18,7 @@ public static class RuleCatalog
         new PowerPlanRule(),
         new BackgroundAppsRule(),
         new PrivacyRule(),
+        new AppLaunchTrackingRule(),
         // Read-only findings
         new DisplayRefreshRule(),
         new SmartHealthRule(),
