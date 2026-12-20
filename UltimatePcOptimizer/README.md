@@ -37,7 +37,8 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Conseil de mode de rendu** (plein écran exclusif, V-Sync en jeu) — guidé, jamais automatisé | ✅ | 65 |
 | **Conseil de débit de streaming** (H.264 selon résolution/FPS, plafonné par plateforme) — guidé | 🟡 calcul testé ; encodeur matériel conseillé (73) | 72, 74 |
 | **Conseil SSD pour les jeux** (jeux sur HDD → SSD/NVMe) — guidé, gain sur chargements/streaming d'assets, pas sur le FPS soutenu | ✅ | 40–52 |
-| Tests unitaires du moteur (**286, verts**) | ✅ | 103 |
+| **Marge de débit montant pour le streaming** (débit choisi vs upload mesuré → Confortable / Juste / Insuffisant + débit vidéo max confortable) — guidé | 🟡 calcul testé ; mesure réelle du débit montant (Windows) 🔲 | 87, 88 |
+| Tests unitaires du moteur (**298, verts**) | ✅ | 103 |
 | NVIDIA (NVAPI), réglages OBS/streaming appliqués | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 75–80 |
 | **Décision de mise à jour** (version/manifeste : à jour / disponible / requise, pas de rétrogradation) | 🟡 décision testée ; téléchargement + signature + installateur 🔲 | 17 |
 | Installateur signé | 🔲 à faire | 16 |

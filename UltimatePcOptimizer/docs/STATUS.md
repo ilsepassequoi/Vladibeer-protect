@@ -107,7 +107,8 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 84 | Ping / gigue / pertes | ✅ (méthode documentée, serveurs identifiés ; + verdict global compétitif `ConnectionQualityGrader` : note Excellente→Médiocre = pire des trois dimensions, seuils alignés sur les constats) |
 | 85 | Bufferbloat et saturation de ligne | ✅ (latence à vide vs sous charge, note A→F) |
 | 86 | DNS et résolution | ✅ (temps + échec) |
-| 82/83/87/88 | Ethernet / Wi-Fi / carte réseau / upload stream | 🔲 |
+| 87/88 | Débit montant pour le streaming | 🟡 (`UploadHeadroomAdvisor` : à partir du débit montant **mesuré** et du débit choisi, verdict Confortable / Juste / Insuffisant + débit vidéo max confortable sur la ligne — audio et surcoût réseau comptés, formulation honnête : débit partagé, test = instantané, filaire conseillé ; calcul testé. La mesure réelle du débit montant reste côté Windows 🔲) |
+| 82/83 | Ethernet / Wi-Fi / carte réseau | 🔲 |
 | 89 | Routeur QoS/SQM | 🔲 (restera **guidé**, sans prise de contrôle) |
 | 90 | Diagnostic réseau continu | 🔲 |
 
@@ -128,7 +129,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (286 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (298 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
