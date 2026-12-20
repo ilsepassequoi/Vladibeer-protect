@@ -124,7 +124,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 97 | Alertes | ✅ (alertes CPU/mémoire soutenues, sans alarmisme) |
 | 98 | Export des rapports | ✅ |
 | 92/93/94 | Frametime / 1 % low / 0,1 % low, moyenne FPS, variabilité, comparaison avant/après | 🟡 (analyse et comparaison statistiques implémentées et testées — `FrametimeAnalyzer` + `FrametimeComparer`, verdict gain/recul/non concluant via l'erreur-type de la moyenne ; capture des frames via PresentMon/ETW 🔲, nécessite Windows) |
-| 96 | Profils adaptatifs | 🔲 |
+| 96 | Profils adaptatifs | 🟡 (`ProfileRecommender` : suggère le profil — Général / Compétition / Streaming / Mixte — à partir des jeux et outils de streaming détectés, avec les preuves nommées ; implémenté et testé. Honnête : **suggestion** seulement, l'utilisateur choisit, l'application ne change jamais de profil seule ; branchement dans l'UI 🔲) |
 
 ## K. Sauvegarde / restauration / tests / livraison (99–108)
 | Fiche | Sujet | État |
@@ -133,7 +133,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (323 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (332 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
