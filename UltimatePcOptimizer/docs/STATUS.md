@@ -25,7 +25,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 | 09 | Architecture modulaire et testable | ✅ |
 | 10 | Architecture des privilèges (moindre privilège, UAC) | ✅ (manifest asInvoker, exécuteur typé, planificateur d'élévation `ElevationPlanner` : séparation changements utilisateur / élevés / guidés, une seule invite UAC au maximum ; processus assistant élevé séparé 🔲) |
 | 11 | Modèle de données sourcé et versionné | ✅ (+ rétention des sauvegardes, données locales bornées) |
-| 12 | Moteur de règles + conflits + exclusion de recommandation (sans masquer le constat) | ✅ |
+| 12 | Moteur de règles + conflits + exclusion de recommandation (sans masquer le constat) | ✅ (+ garde-fou d'exécution `RecommendationContractValidator` renforçant la règle de vérité fiche 00 : refuse/signale toute recommandation sans règle, sans effet attendu, un changement automatique sans plan de restauration ou clé de sauvegarde, ou dont l'effet cite un nombre de FPS ; testé, y compris que tout le catalogue réel le respecte dans chaque profil) |
 | 13 | Tâches longues annulables, non bloquantes | ✅ (audit async + progression) |
 | 14 | Journalisation sans secrets, erreurs classées | ✅ (classification des erreurs + `LogRedactor` : caviardage du nom d'utilisateur dans les chemins et des valeurs type identifiant/jeton, appliqué par le journal fichier) |
 | 15 | Compatibilité Windows 11 | 🟡 (détection + matrice de compatibilité qui refuse proprement une fonction incompatible, ex. HAGS) |
@@ -133,7 +133,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (360 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (375 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
