@@ -23,6 +23,7 @@ public static class RuleCatalog
         new SmartHealthRule(),
         new TrimStatusRule(),
         new MemoryPressureRule(),
+        new MemoryChannelRule(),
         new NvidiaPresenceRule(),
         new NvidiaReflexAdvisorRule(),
         new GpuDriverAgeRule(),
