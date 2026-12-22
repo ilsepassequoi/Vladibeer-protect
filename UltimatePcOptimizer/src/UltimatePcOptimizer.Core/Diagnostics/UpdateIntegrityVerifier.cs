@@ -48,6 +48,12 @@ public static class UpdateIntegrityVerifier
         return Compare(sha.ComputeHash(content), expectedHex);
     }
 
+    /// <summary>
+    /// Indique si <paramref name="hex"/> est une empreinte SHA-256 valide (64 caractères
+    /// hexadécimaux, après normalisation : espaces retirés, préfixe « sha256: » toléré, casse ignorée).
+    /// </summary>
+    public static bool IsValidSha256Hex(string? hex) => TryParseExpected(hex, out _, out _);
+
     /// <summary>Calcule le SHA-256 d'un flux et le renvoie en hexadécimal minuscule.</summary>
     public static string ComputeSha256Hex(Stream content)
     {
