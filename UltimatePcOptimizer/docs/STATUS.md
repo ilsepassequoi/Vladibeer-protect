@@ -86,6 +86,11 @@ VRAM, pilotes chipset/USB restent à implémenter.
 compétition/mixte — réglée dans le jeu ou le panneau NVIDIA, jamais par l'app)**. L'intégration *appliquée*
 requiert **NVAPI** (profils par application, bascule Reflex/Low-Latency, gestion d'alimentation GPU) ; le code
 détecte la dépendance et n'affiche pas ces pages comme opérationnelles (fiche 00).
+Côté affichage, **conseil de synchronisation adaptative (✅ `AdaptiveSyncAdvisor` : G-SYNC/FreeSync/VRR —
+non pris en charge → rien à faire ; pris en charge mais désactivé → activation conseillée ; déjà actif →
+idéal ; honnête : supprime le tearing et régularise l'affichage, n'augmente pas les FPS, à associer à une
+limite de FPS sous la fréquence max ; guidé et réversible, calcul testé, détection des capacités côté
+Windows/pilote 🔲)**.
 
 ## G. Profils compétitifs Fortnite / Valorant (63–70)
 | Fiche | Sujet | État |
@@ -138,7 +143,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (424 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (433 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
