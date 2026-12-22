@@ -1,0 +1,166 @@
+# État d'avancement vis-à-vis du cahier des charges (108 fiches)
+
+Légende : ✅ implémenté et testé · 🟡 socle présent, à compléter · 🔲 spécifié, pas
+encore implémenté (affiché honnêtement comme « à venir » dans l'UI, fiche 00).
+
+Cette v0.1 vise **un socle vrai et compilable**, pas la couverture complète. Le but
+était de livrer une base saine sur laquelle chaque module restant s'ajoute via un
+seul point d'extension (une règle + une page), sans refondre l'architecture.
+
+## A. Vision produit et expérience utilisateur (1–8)
+| Fiche | Sujet | État |
+|---|---|---|
+| 01 | Vision / lecture seule au 1er lancement | ✅ |
+| 02 | Public cible et scénarios (profils) | ✅ (sélecteur de profil) |
+| 03 | Principes de performance mesurable | 🟡 (séparation mesuré/estimé + statistiques de variabilité « trop variable pour conclure » ; analyse frametime/1 % low implémentée et testée, capture des frames 🔲) |
+| 04 | Parcours de première utilisation | 🟡 (audit lecture seule + plan ; onboarding à enrichir) |
+| 05 | Design system / thème sombre accessible | ✅ |
+| 06 | Navigation du panneau | ✅ (toutes les pages de navigation sont réelles) |
+| 07 | Tableau de bord (sans score opaque) | ✅ |
+| 08 | Accessibilité (clavier, focus, DPI, pas de couleur seule) | ✅ |
+
+## B. Architecture, sécurité, distribution (9–17)
+| Fiche | Sujet | État |
+|---|---|---|
+| 09 | Architecture modulaire et testable | ✅ |
+| 10 | Architecture des privilèges (moindre privilège, UAC) | ✅ (manifest asInvoker, exécuteur typé, planificateur d'élévation `ElevationPlanner` : séparation changements utilisateur / élevés / guidés, une seule invite UAC au maximum ; processus assistant élevé séparé 🔲) |
+| 11 | Modèle de données sourcé et versionné | ✅ (+ rétention des sauvegardes, données locales bornées) |
+| 12 | Moteur de règles + conflits + exclusion de recommandation (sans masquer le constat) | ✅ (+ garde-fou d'exécution `RecommendationContractValidator` renforçant la règle de vérité fiche 00 : refuse/signale toute recommandation sans règle, sans effet attendu, un changement automatique sans plan de restauration ou clé de sauvegarde, ou dont l'effet cite un nombre de FPS ; testé, y compris que tout le catalogue réel le respecte dans chaque profil) |
+| 13 | Tâches longues annulables, non bloquantes | ✅ (audit async + progression) |
+| 14 | Journalisation sans secrets, erreurs classées | ✅ (classification des erreurs + `LogRedactor` : caviardage du nom d'utilisateur dans les chemins et des valeurs type identifiant/jeton, appliqué par le journal fichier) |
+| 15 | Compatibilité Windows 11 | 🟡 (détection + matrice de compatibilité qui refuse proprement une fonction incompatible, ex. HAGS) |
+| 16 | Compilation / signature / EXE autonome | 🟡 (EXE autonome produit ; signature + installateur 🔲) |
+| 17 | Mises à jour et chaîne de confiance | 🟡 (décision de version implémentée et testée — `AppVersion` + `UpdateChecker` : à jour / disponible / requise sous le minimum supporté, jamais de rétrogradation ; téléchargement + vérification SHA-256/signature + installateur 🔲) |
+
+## C. Audit système et inventaire (18–28)
+| Fiche | Sujet | État |
+|---|---|---|
+| 18 | Audit initial en lecture seule | ✅ |
+| 19 | Identification CPU | ✅ (WMI Win32_Processor) |
+| 20 | Identification GPU | ✅ (WMI ; + **marge VRAM** `VramHeadroomAdvisor` : à partir de la VRAM totale et utilisée **mesurées**, verdict Confortable / Juste / Insuffisant + marge en Mo et plafond confortable (~80 %) ; conseil guidé — baisser la qualité des textures / la résolution quand la carte sature et déborde en RAM système via PCIe ; cadré sur la régularité du frametime et les saccades de streaming de textures, **jamais en FPS** ; calcul testé. Lecture réelle de la VRAM via API constructeur 🔲) |
+| 21 | Identification RAM | ✅ (capacité/modules/vitesse ; + constat simple canal `MemoryChannelRule` : un seul module → conseil guidé de passage en double canal) |
+| 22 | Carte mère / BIOS / Secure Boot / TPM | ✅ (lecture seule, aucun flash) |
+| 23 | Écrans et fréquence réelle vs max | ✅ (EnumDisplaySettings) |
+| 24 | Inventaire logiciels | ✅ (clés Uninstall) |
+| 25 | Inventaire processus | ✅ (top par mémoire + échantillon CPU) |
+| 26 | Services | ✅ (listing + classification ; graphe de dépendances à la demande 🔲) |
+| 27 | Journaux système / erreurs | 🟡 (`EventLogAnalyzer` : regroupe les erreurs récurrentes par source + id d'événement, compte par niveau, classe par gravité puis fréquence puis récence — implémenté et testé ; lecture réelle du journal d'événements Windows 🔲. Honnête : résume ce que Windows a signalé, ne diagnostique ni ne corrige) |
+| 28 | Rapport de santé hiérarchisé | ✅ (+ `RecommendationPrioritizer` : met le plan d'action en ordre explicable — actifs avant différés/exclus, sans redémarrage ni élévation d'abord, risque croissant, gain réversible automatique avant conseil guidé ; groupe « gains sûrs » ; aucun score opaque, ne réordonne que, ne modifie rien) |
+
+## D. Windows : démarrage, services, maintenance (29–39)
+| Fiche | Sujet | État |
+|---|---|---|
+| 29 | Nettoyage temporaire sécurisé | 🟡 (scan + prévisualisation + exclusions ✅ ; plan de suppression confirmée implémenté et testé — `CleanupConfirmation`, garde-fou : jamais d'élément exclu, confirmation explicite obligatoire ; exécution de la suppression côté Windows 🔲) |
+| 30 | Nettoyage composants Windows (DISM/Storage Sense) | 🔲 |
+| 31 | Applications au démarrage | ✅ (inventaire + constat + recommandation guidée) |
+| 32 | Applications en arrière-plan | ✅ (règle réversible : désactive l'activité des apps du Store) |
+| 33 | Politique de gestion des services | 🟡 (inventaire + conseil guidé sur services tiers auto/arrêtés ✅ ; changement de type auto 🔲) |
+| 34 | Paramètres gaming Windows (Game Mode) | ✅ (règle réversible, conditionnelle) |
+| 35 | HAGS / planification GPU | ✅ (règle réversible, élévation + redémarrage) |
+| 36 | Plan d'alimentation | ✅ (exécuteur PowerPlan réversible) |
+| 37 | Animations / effets visuels | ✅ (règle réversible) |
+| 38 | Confidentialité / tâches de fond | 🟡 (identifiant de publicité réversible ✅ ; suivi des lancements d'applications réversible ✅ — `AppLaunchTrackingRule` : HKCU `Start_TrackProgs`, sans élévation, lu par l'audit et restaurable ; autres réglages non essentiels 🔲) |
+| 39 | Intégrité Windows (SFC/DISM en lecture) | 🔲 |
+
+## E. CPU/GPU/mémoire/stockage/refroidissement (40–52)
+Majoritairement 🔲. Socle présent : détection matérielle (fiches 19–22), règle de
+pression mémoire (44, ✅), constat mémoire simple canal (21, ✅ constat + conseil guidé),
+règle SMART (46, ✅ constat), **état TRIM (47, ✅ constat + réactivation guidée)** et
+**conseil SSD pour les jeux (✅ `StorageMediaRule` : quand un HDD mécanique héberge des jeux,
+recommandation guidée de les placer sur SSD/NVMe — formulation honnête : gain sur les temps de
+chargement et le micro-saccadage de streaming d'assets, pas sur le FPS soutenu ; jamais imposé)**.
+Côté thermique, **évaluation de la marge (✅ `ThermalHeadroomAssessor` : à partir d'une
+température mesurée et du point de throttling du composant, verdict Frais / Tiède / Chaud /
+Throttling + marge en °C ; actions de refroidissement guidées, jamais automatisées ; calcul
+testé — la mesure réelle du capteur reste côté Windows 🔲)**. Les analyses en charge, VRAM,
+pilotes chipset/USB restent à implémenter.
+
+## F. NVIDIA, affichage, pilotes (53–62)
+🔲 sauf page NVIDIA honnête (53, ✅ GPU détecté + disponibilité expliquée), **détection d'un pilote ancien
+(20/61, ✅ constat + mise à jour guidée, jamais imposée)** et **conseil Reflex / mode faible latence
+(56, ✅ recommandation guidée `NvidiaReflexAdvisorRule` quand un GPU NVIDIA est présent en profil
+compétition/mixte — réglée dans le jeu ou le panneau NVIDIA, jamais par l'app)**. L'intégration *appliquée*
+requiert **NVAPI** (profils par application, bascule Reflex/Low-Latency, gestion d'alimentation GPU) ; le code
+détecte la dépendance et n'affiche pas ces pages comme opérationnelles (fiche 00).
+
+## G. Profils compétitifs Fortnite / Valorant (63–70)
+| Fiche | Sujet | État |
+|---|---|---|
+| 63 | Détection des jeux + page Jeux dédiée (actions par jeu regroupées) | ✅ (lecture seule) |
+| 64/66 | Profil par jeu : désactivation des optimisations plein écran (réversible) | 🟡 (1ʳᵉ règle livrée) |
+| 67 | Limitation FPS et régularité | ✅ (conseil guidé basé sur la fréquence écran) |
+| 69 | Restauration par jeu | 🟡 (sélection par jeu `GameProfileScope` — sauvegardes/recommandations filtrées par identifiant de jeu avec frontière sur le point, liste des jeux restaurables ✅ et testée ; bouton dédié par jeu dans l'UI 🔲) |
+| 65 | Modes de rendu | 🟡 (conseil guidé `GameRenderModeRule` : plein écran exclusif + V-Sync désactivée en jeu, sourcé sur les jeux détectés, jamais automatisé ni touchant les fichiers de jeu/anti-triche — fiche 68) |
+| 70 | Validation en conditions réelles | 🔲 |
+
+Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti-cheat**
+(fiche 68) — la détection est strictement en lecture seule.
+
+## H. Streaming / OBS / NVENC (71–80)
+| Fiche | Sujet | État |
+|---|---|---|
+| 71 | Détection OBS + page Streaming dédiée (conseils regroupés) | ✅ (lecture seule) |
+| 73 | Choix de l'encodeur | 🟡 (conseil guidé encodeur matériel NVENC/AMF/QSV selon GPU) |
+| 72/74 | Conseil de débit de streaming | 🟡 (`StreamingBitrateAdvisor` : débit H.264 indicatif selon résolution/FPS, plafonné au plateau de la plateforme — Twitch/YouTube/générique — implémenté et testé ; réglage fait dans OBS) |
+| 75–80 | Sauvegarde profils/scènes, réglages NVENC appliqués, charge GPU, profil mixte | 🔲 |
+
+## I. Réseau / débit / latence / routeur (81–90)
+| Fiche | Sujet | État |
+|---|---|---|
+| 81 | Audit réseau initial | ✅ (service de mesure + constats) |
+| 84 | Ping / gigue / pertes | ✅ (méthode documentée, serveurs identifiés ; + verdict global compétitif `ConnectionQualityGrader` : note Excellente→Médiocre = pire des trois dimensions, seuils alignés sur les constats) |
+| 85 | Bufferbloat et saturation de ligne | ✅ (latence à vide vs sous charge, note A→F) |
+| 86 | DNS et résolution | ✅ (temps + échec) |
+| 87/88 | Débit montant pour le streaming | 🟡 (`UploadHeadroomAdvisor` : à partir du débit montant **mesuré** et du débit choisi, verdict Confortable / Juste / Insuffisant + débit vidéo max confortable sur la ligne — audio et surcoût réseau comptés, formulation honnête : débit partagé, test = instantané, filaire conseillé ; calcul testé. La mesure réelle du débit montant reste côté Windows 🔲) |
+| 82/83 | Ethernet / Wi-Fi / carte réseau | 🟡 (`ConnectionMediumAdvisor` : conseil guidé filaire vs Wi-Fi selon le profil — Ethernet idéal, Wi-Fi → filaire recommandé en compétition/mixte/streaming avec repli réaliste 5 GHz/QoS ; cadré en latence/gigue, jamais en FPS, ne modifie pas le réseau ; logique testée. Détection réelle du média côté Windows 🔲) |
+| 89 | Routeur QoS/SQM | 🟡 (`SqmShaperAdvisor` : calcule un point de départ de bridage SQM — descendant/montant à ~85–95 % du débit mesuré, avec cake/fq_codel — pour maîtriser le bufferbloat ; calcul testé. **Guidé** : l'application ne configure jamais le routeur, gain sur la latence sous charge, pas sur le FPS ; mesure du débit côté Windows 🔲) |
+| 90 | Diagnostic réseau continu | 🟡 (`NetworkStabilityTracker` : sur une fenêtre d'échantillons de latence dans le temps, verdict Stable / Intermittent / Dégradation + pertes, pics (médiane, donc un pic isolé ne passe pas pour une tendance) et tendance première/seconde moitié — implémenté et testé ; prélèvement périodique réel 🔲. Honnête : la fenêtre décrit la période mesurée, sans promesse ni cause certaine) |
+
+## J. Monitoring / benchmarks / preuve des gains (91–98)
+| Fiche | Sujet | État |
+|---|---|---|
+| 91 | Monitoring temps réel | ✅ (CPU/mémoire, fenêtre glissante, moyenne/pic) |
+| 95 | Comparaison avant/après | ✅ (persistance des audits + diff inter-sessions ; comparaison statistique frametime/FPS faite — capture des frames reste 🔲) |
+| 97 | Alertes | ✅ (alertes CPU/mémoire soutenues, sans alarmisme) |
+| 98 | Export des rapports | ✅ |
+| 92/93/94 | Frametime / 1 % low / 0,1 % low, moyenne FPS, variabilité, comparaison avant/après | 🟡 (analyse et comparaison statistiques implémentées et testées — `FrametimeAnalyzer` + `FrametimeComparer`, verdict gain/recul/non concluant via l'erreur-type de la moyenne ; capture des frames via PresentMon/ETW 🔲, nécessite Windows) |
+| 96 | Profils adaptatifs | 🟡 (`ProfileRecommender` : suggère le profil — Général / Compétition / Streaming / Mixte — à partir des jeux et outils de streaming détectés, avec les preuves nommées ; implémenté et testé. Honnête : **suggestion** seulement, l'utilisateur choisit, l'application ne change jamais de profil seule ; branchement dans l'UI 🔲) |
+
+## K. Sauvegarde / restauration / tests / livraison (99–108)
+| Fiche | Sujet | État |
+|---|---|---|
+| 99 | Sauvegarde avant changement | ✅ |
+| 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
+| 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
+| 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
+| 103 | Tests unitaires et intégration | ✅ (418 tests du moteur, verts, + invariants du catalogue de règles) |
+| 104 | Tests de compatibilité | 🔲 |
+| 105 | Tests de performance de l'outil | 🔲 |
+| 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
+| 107 | Documentation utilisateur et support | ✅ (guide utilisateur docs/GUIDE-UTILISATEUR.md + README + docs techniques) |
+| 108 | Critères de livraison / définition de terminé | ✅ (docs/DEFINITION-OF-DONE.md : portes de qualité, livrables, acceptation) |
+
+---
+
+## Prochaines étapes recommandées (par priorité)
+
+Faits à l'incrément 2 : collecteurs processus/services (25/26), point de restauration
+(100), pack de réglages Windows sûrs (34/35/36/37), démarrage (31), réseau (81/84/86),
+monitoring (91), comparaison avant/après (95, partiel).
+
+Fait aux incréments 3–4 : détection des jeux (63) + 1ʳᵉ règle de profil par jeu
+(64/66, désactivation des optimisations plein écran, réversible).
+
+À suivre :
+1. Processus assistant élevé séparé (fiche 10) pour exécuter les écritures HKLM/services
+   batchées par `ElevationPlanner`, sans lancer toute l'app en administrateur (la
+   répartition et la règle « une seule invite UAC » sont faites et testées).
+2. Bouton de restauration par jeu dans l'UI (69 — la sélection `GameProfileScope` est faite)
+   et page Jeux affichant le conseil de mode de rendu (65, `GameRenderModeRule` livrée).
+3. NVIDIA via NVAPI (53–62) : détection des capacités, profils par application, Reflex.
+4. Capture des frames (PresentMon/ETW, Windows) pour alimenter `FrametimeAnalyzer` et
+   prouver les gains sur de vraies sessions (92–94, fiche 03) — l'analyse est déjà faite.
+5. Réseau avancé : Wi-Fi, carte réseau, upload en stream (82/83/87/88).
+6. Exécution de la suppression du nettoyage temp côté Windows (29 — le plan confirmé et
+   son garde-fou sont faits et testés) + composants Windows via Storage Sense/DISM (30).
+7. Installateur MSIX signé + mises à jour vérifiées (16, 17).
