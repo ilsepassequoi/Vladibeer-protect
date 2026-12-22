@@ -37,7 +37,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 |---|---|---|
 | 18 | Audit initial en lecture seule | ✅ |
 | 19 | Identification CPU | ✅ (WMI Win32_Processor) |
-| 20 | Identification GPU | ✅ (WMI ; VRAM/puissance via API constructeur 🔲) |
+| 20 | Identification GPU | ✅ (WMI ; + **marge VRAM** `VramHeadroomAdvisor` : à partir de la VRAM totale et utilisée **mesurées**, verdict Confortable / Juste / Insuffisant + marge en Mo et plafond confortable (~80 %) ; conseil guidé — baisser la qualité des textures / la résolution quand la carte sature et déborde en RAM système via PCIe ; cadré sur la régularité du frametime et les saccades de streaming de textures, **jamais en FPS** ; calcul testé. Lecture réelle de la VRAM via API constructeur 🔲) |
 | 21 | Identification RAM | ✅ (capacité/modules/vitesse ; + constat simple canal `MemoryChannelRule` : un seul module → conseil guidé de passage en double canal) |
 | 22 | Carte mère / BIOS / Secure Boot / TPM | ✅ (lecture seule, aucun flash) |
 | 23 | Écrans et fréquence réelle vs max | ✅ (EnumDisplaySettings) |
@@ -133,7 +133,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (398 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (418 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
