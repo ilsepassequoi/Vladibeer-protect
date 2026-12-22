@@ -19,6 +19,7 @@ public static class RuleCatalog
         new BackgroundAppsRule(),
         new PrivacyRule(),
         new AppLaunchTrackingRule(),
+        new GameDvrRule(),
         // Read-only findings
         new DisplayRefreshRule(),
         new SmartHealthRule(),

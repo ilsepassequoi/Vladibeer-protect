@@ -21,7 +21,7 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | Architecture modulaire (UI / Core / collecte / règles / exécution / journal / sauvegarde) | ✅ | 09, 10, 11 |
 | Audit matériel/logiciel **en lecture seule** (CPU, GPU, RAM, stockage, écrans, carte mère, logiciels, démarrage, **processus, services**) | ✅ | 18–26, 31 |
 | Moteur de règles versionné + détection de conflits | ✅ | 12 |
-| **Pack de réglages Windows réversibles** : Game Mode, HAGS, effets visuels, plan d'alimentation | ✅ | 34, 35, 36, 37 |
+| **Pack de réglages Windows réversibles** : Game Mode, Game DVR (capture en arrière-plan), HAGS, effets visuels, plan d'alimentation | ✅ | 34, 35, 36, 37 |
 | **Diagnostic réseau mesuré** : latence, gigue, pertes, DNS + **verdict global compétitif** (pire des trois dimensions) | ✅ | 81, 84, 86 |
 | **Monitoring temps réel** CPU / mémoire (fenêtre glissante) | ✅ | 91 |
 | **Comparaison avant/après** des constats (persistée entre sessions) | ✅ | 95 |
@@ -46,7 +46,7 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Garde-fou règle de vérité** (`RecommendationContractValidator` : refuse tout changement automatique non réversible ou tout effet citant un nombre de FPS) | ✅ | 00, 12 |
 | **Conseil filaire vs Wi-Fi** (Ethernet idéal ; Wi-Fi → filaire recommandé en compétition/streaming, repli 5 GHz/QoS) — guidé, cadré en latence | 🟡 logique testée ; détection du média (Windows) 🔲 | 82, 83 |
 | **Bridage SQM du routeur** (caps descendant/montant à ~85–95 % du débit mesuré, cake/fq_codel) contre le bufferbloat — guidé, ne configure pas le routeur | 🟡 calcul testé ; mesure du débit (Windows) 🔲 | 89 |
-| Tests unitaires du moteur (**398, verts**) | ✅ | 103 |
+| Tests unitaires du moteur (**404, verts**) | ✅ | 103 |
 | NVIDIA (NVAPI), réglages OBS/streaming appliqués | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 75–80 |
 | **Décision de mise à jour** (version/manifeste : à jour / disponible / requise, pas de rétrogradation) | 🟡 décision testée ; téléchargement + signature + installateur 🔲 | 17 |
 | Installateur signé | 🔲 à faire | 16 |

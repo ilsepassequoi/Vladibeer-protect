@@ -28,6 +28,8 @@ internal static class TuningCollector
             @"Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo", "Enabled");
         map[TuningKeys.AppLaunchTracking] = ReadRegistry(RegistryHive.CurrentUser,
             @"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "Start_TrackProgs");
+        map[TuningKeys.GameDvr] = ReadRegistry(RegistryHive.CurrentUser,
+            @"System\GameConfigStore", "GameDVR_Enabled");
 
         try { map[TuningKeys.ActivePowerPlan] = GetActivePowerScheme(); }
         catch { map[TuningKeys.ActivePowerPlan] = null; notes.Add("Réglages : plan d'alimentation actif non lisible."); }
