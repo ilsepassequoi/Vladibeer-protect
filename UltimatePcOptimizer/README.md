@@ -50,9 +50,9 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Conseil honnête sur l'algorithme de Nagle** (`NagleAdvisor` : essai conseillé en compétitif, optionnel ailleurs ; dépendant du jeu, non garanti) — guidé, réversible, calcul testé | 🟡 logique testée ; registre réseau (Windows) 🔲 | 85 |
 | **Conseil de synchronisation adaptative** (`AdaptiveSyncAdvisor` : G-SYNC/FreeSync/VRR — activer si pris en charge et désactivé ; supprime le tearing, n'augmente pas les FPS) — guidé, calcul testé | 🟡 logique testée ; détection des capacités (Windows/pilote) 🔲 | 53–62 |
 | **Conseil de latence d'entrée souris** (`MouseInputAdvisor` : taux de scrutation → 500–1000 Hz conseillé, marginal au-delà) — guidé, cadré en latence, calcul testé | 🟡 logique testée ; lecture du taux (Windows) 🔲 | 67 |
-| Tests unitaires du moteur (**470, verts**) | ✅ | 103 |
+| Tests unitaires du moteur (**480, verts**) | ✅ | 103 |
 | NVIDIA (NVAPI), réglages OBS/streaming appliqués | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 75–80 |
-| **Décision de mise à jour** (version/manifeste : à jour / disponible / requise, pas de rétrogradation) **+ vérification d'intégrité SHA-256** (`UpdateIntegrityVerifier`, comparaison en temps constant, intégrité ≠ authenticité) **+ validation du manifeste** (`ReleaseManifestValidator` : min ≤ dernière, URL absolue HTTPS, SHA-256 bien formé) | 🟡 décision + intégrité + manifeste testés ; téléchargement + signature Authenticode + installateur 🔲 | 17 |
+| **Décision de mise à jour** (version/manifeste : à jour / disponible / requise, pas de rétrogradation) **+ vérification d'intégrité SHA-256** (`UpdateIntegrityVerifier`, comparaison en temps constant, intégrité ≠ authenticité) **+ validation du manifeste** (`ReleaseManifestValidator` : min ≤ dernière, URL absolue HTTPS, SHA-256 bien formé) **+ orchestration** (`UpdatePlanner` : valider avant de faire confiance, proposer/exiger, jamais silencieux) | 🟡 décision + intégrité + manifeste + orchestration testés ; téléchargement + signature Authenticode + installateur 🔲 | 17 |
 | Installateur signé | 🔲 à faire | 16 |
 
 Voir [`docs/STATUS.md`](docs/STATUS.md) pour le détail fiche par fiche, et
