@@ -49,7 +49,8 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Bridage SQM du routeur** (caps descendant/montant à ~85–95 % du débit mesuré, cake/fq_codel) contre le bufferbloat — guidé, ne configure pas le routeur | 🟡 calcul testé ; mesure du débit (Windows) 🔲 | 89 |
 | **Conseil honnête sur l'algorithme de Nagle** (`NagleAdvisor` : essai conseillé en compétitif, optionnel ailleurs ; dépendant du jeu, non garanti) — guidé, réversible, calcul testé | 🟡 logique testée ; registre réseau (Windows) 🔲 | 85 |
 | **Conseil de synchronisation adaptative** (`AdaptiveSyncAdvisor` : G-SYNC/FreeSync/VRR — activer si pris en charge et désactivé ; supprime le tearing, n'augmente pas les FPS) — guidé, calcul testé | 🟡 logique testée ; détection des capacités (Windows/pilote) 🔲 | 53–62 |
-| Tests unitaires du moteur (**433, verts**) | ✅ | 103 |
+| **Conseil de latence d'entrée souris** (`MouseInputAdvisor` : taux de scrutation → 500–1000 Hz conseillé, marginal au-delà) — guidé, cadré en latence, calcul testé | 🟡 logique testée ; lecture du taux (Windows) 🔲 | 67 |
+| Tests unitaires du moteur (**444, verts**) | ✅ | 103 |
 | NVIDIA (NVAPI), réglages OBS/streaming appliqués | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 75–80 |
 | **Décision de mise à jour** (version/manifeste : à jour / disponible / requise, pas de rétrogradation) | 🟡 décision testée ; téléchargement + signature + installateur 🔲 | 17 |
 | Installateur signé | 🔲 à faire | 16 |

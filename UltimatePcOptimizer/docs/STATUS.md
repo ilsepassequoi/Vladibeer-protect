@@ -98,6 +98,7 @@ Windows/pilote 🔲)**.
 | 63 | Détection des jeux + page Jeux dédiée (actions par jeu regroupées) | ✅ (lecture seule) |
 | 64/66 | Profil par jeu : désactivation des optimisations plein écran (réversible) | 🟡 (1ʳᵉ règle livrée) |
 | 67 | Limitation FPS et régularité | ✅ (conseil guidé basé sur la fréquence écran) |
+| compl. | Latence d'entrée souris (taux de scrutation) | 🟡 (`MouseInputAdvisor` : à partir du taux en Hz, verdict Bas / Correct / Bon / Rendements décroissants — conseille 500–1000 Hz, marginal au-delà ; guidé (logiciel de la souris), cadré en latence d'entrée jamais en FPS ; calcul testé, lecture du taux côté Windows 🔲) |
 | 69 | Restauration par jeu | 🟡 (sélection par jeu `GameProfileScope` — sauvegardes/recommandations filtrées par identifiant de jeu avec frontière sur le point, liste des jeux restaurables ✅ et testée ; bouton dédié par jeu dans l'UI 🔲) |
 | 65 | Modes de rendu | 🟡 (conseil guidé `GameRenderModeRule` : plein écran exclusif + V-Sync désactivée en jeu, sourcé sur les jeux détectés, jamais automatisé ni touchant les fichiers de jeu/anti-triche — fiche 68) |
 | 70 | Validation en conditions réelles | 🔲 |
@@ -143,7 +144,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (433 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (444 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
