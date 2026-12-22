@@ -119,6 +119,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 82/83 | Ethernet / Wi-Fi / carte réseau | 🟡 (`ConnectionMediumAdvisor` : conseil guidé filaire vs Wi-Fi selon le profil — Ethernet idéal, Wi-Fi → filaire recommandé en compétition/mixte/streaming avec repli réaliste 5 GHz/QoS ; cadré en latence/gigue, jamais en FPS, ne modifie pas le réseau ; logique testée. Détection réelle du média côté Windows 🔲) |
 | 89 | Routeur QoS/SQM | 🟡 (`SqmShaperAdvisor` : calcule un point de départ de bridage SQM — descendant/montant à ~85–95 % du débit mesuré, avec cake/fq_codel — pour maîtriser le bufferbloat ; calcul testé. **Guidé** : l'application ne configure jamais le routeur, gain sur la latence sous charge, pas sur le FPS ; mesure du débit côté Windows 🔲) |
 | 90 | Diagnostic réseau continu | 🟡 (`NetworkStabilityTracker` : sur une fenêtre d'échantillons de latence dans le temps, verdict Stable / Intermittent / Dégradation + pertes, pics (médiane, donc un pic isolé ne passe pas pour une tendance) et tendance première/seconde moitié — implémenté et testé ; prélèvement périodique réel 🔲. Honnête : la fenêtre décrit la période mesurée, sans promesse ni cause certaine) |
+| 85 | Algorithme de Nagle (petits paquets TCP) | 🟡 (`NagleAdvisor` : conseil honnête et dépendant du jeu — déjà désactivé → rien à faire ; compétitif/mixte → essai conseillé avec réserves ; général/streaming → optionnel. **Guidé et réversible** par interface, aucune promesse de FPS ; calcul testé, lecture/écriture du registre réseau côté Windows 🔲) |
 
 ## J. Monitoring / benchmarks / preuve des gains (91–98)
 | Fiche | Sujet | État |
@@ -137,7 +138,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (416 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (424 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |

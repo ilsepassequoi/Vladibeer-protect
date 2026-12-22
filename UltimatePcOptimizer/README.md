@@ -47,7 +47,8 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Conseil anti-placebo sur le fichier d'échange** (`PagefileAdvisor` : « géré par le système » recommandé ; déconseille de désactiver le pagefile « pour les FPS ») — guidé, calcul testé | 🟡 logique testée ; lecture de la config (Windows) 🔲 | 21, 00 |
 | **Conseil filaire vs Wi-Fi** (Ethernet idéal ; Wi-Fi → filaire recommandé en compétition/streaming, repli 5 GHz/QoS) — guidé, cadré en latence | 🟡 logique testée ; détection du média (Windows) 🔲 | 82, 83 |
 | **Bridage SQM du routeur** (caps descendant/montant à ~85–95 % du débit mesuré, cake/fq_codel) contre le bufferbloat — guidé, ne configure pas le routeur | 🟡 calcul testé ; mesure du débit (Windows) 🔲 | 89 |
-| Tests unitaires du moteur (**416, verts**) | ✅ | 103 |
+| **Conseil honnête sur l'algorithme de Nagle** (`NagleAdvisor` : essai conseillé en compétitif, optionnel ailleurs ; dépendant du jeu, non garanti) — guidé, réversible, calcul testé | 🟡 logique testée ; registre réseau (Windows) 🔲 | 85 |
+| Tests unitaires du moteur (**424, verts**) | ✅ | 103 |
 | NVIDIA (NVAPI), réglages OBS/streaming appliqués | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 75–80 |
 | **Décision de mise à jour** (version/manifeste : à jour / disponible / requise, pas de rétrogradation) | 🟡 décision testée ; téléchargement + signature + installateur 🔲 | 17 |
 | Installateur signé | 🔲 à faire | 16 |
