@@ -56,6 +56,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 | 32 | Applications en arrière-plan | ✅ (règle réversible : désactive l'activité des apps du Store) |
 | 33 | Politique de gestion des services | 🟡 (inventaire + conseil guidé sur services tiers auto/arrêtés ✅ ; changement de type auto 🔲) |
 | 34 | Paramètres gaming Windows (Game Mode, Game DVR) | ✅ (Game Mode : règle réversible conditionnelle ; Game DVR / capture en arrière-plan : `GameDvrRule` réversible — HKCU `GameConfigStore\GameDVR_Enabled`, sans élévation, lu par l'audit et restaurable, effet annoncé honnêtement sans promesse de FPS) |
+| compl. | Priorité processus du jeu (anti-placebo, fiche 00) | ✅ (`ProcessPriorityAdvisor` : Normal recommandé ; Au-dessus de la normale optionnel ; Haute déconseillée ; Temps réel fortement déconseillée car elle prive audio/entrée/système — Windows priorise déjà le premier plan ; guidé, non persistant, aucune promesse de FPS ; logique testée) |
 | 35 | HAGS / planification GPU | ✅ (règle réversible, élévation + redémarrage) |
 | 36 | Plan d'alimentation | ✅ (exécuteur PowerPlan réversible) |
 | 37 | Animations / effets visuels | ✅ (règle réversible) |
@@ -148,7 +149,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (495 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (504 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
