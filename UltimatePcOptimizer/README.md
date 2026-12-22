@@ -55,7 +55,9 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Décision de mise à jour** (version/manifeste : à jour / disponible / requise, pas de rétrogradation) **+ vérification d'intégrité SHA-256** (`UpdateIntegrityVerifier`, comparaison en temps constant, intégrité ≠ authenticité) **+ validation du manifeste** (`ReleaseManifestValidator` : min ≤ dernière, URL absolue HTTPS, SHA-256 bien formé) | 🟡 décision + intégrité + manifeste testés ; téléchargement + signature Authenticode + installateur 🔲 | 17 |
 | Installateur signé | 🔲 à faire | 16 |
 
-Voir [`docs/STATUS.md`](docs/STATUS.md) pour le détail fiche par fiche.
+Voir [`docs/STATUS.md`](docs/STATUS.md) pour le détail fiche par fiche, et
+[`docs/CHEMIN-VERS-LA-SORTIE.md`](docs/CHEMIN-VERS-LA-SORTIE.md) pour la checklist
+honnête de ce qu'il reste à faire sur Windows avant une sortie.
 
 ---
 
