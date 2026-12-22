@@ -76,8 +76,12 @@ testé — la mesure réelle du capteur reste côté Windows 🔲)**. Côté mé
 sur le fichier d'échange (✅ `PagefileAdvisor`, fiches 21/00 : « géré par le système » = idéal,
 taille fixe = acceptable, désactivé = à corriger — déconseille fermement de désactiver le fichier
 d'échange « pour les FPS » (mythe, risque de plantage, surtout sous 16 Gio) ; guidé, jamais
-automatisé ; calcul testé, lecture de la config réelle côté Windows 🔲)**. Les analyses en charge,
-VRAM, pilotes chipset/USB restent à implémenter.
+automatisé ; calcul testé, lecture de la config réelle côté Windows 🔲)**. Également, **conseil
+sur l'espace disque libre (✅ `DiskSpaceAdvisor` : verdict Confortable / Bas / Critique selon
+pourcentage ET quantité absolue — honnête : un disque presque plein bloque les mises à jour, les
+caches de shaders et le fichier d'échange, mais n'est pas un gain de FPS ; libération guidée,
+calcul testé, lecture des octets libres côté Windows 🔲)**. Les analyses en charge, VRAM,
+pilotes chipset/USB restent à implémenter.
 
 ## F. NVIDIA, affichage, pilotes (53–62)
 🔲 sauf page NVIDIA honnête (53, ✅ GPU détecté + disponibilité expliquée), **détection d'un pilote ancien
@@ -144,7 +148,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (480 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (495 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
