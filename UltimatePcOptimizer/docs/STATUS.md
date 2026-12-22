@@ -117,6 +117,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 71 | Détection OBS + page Streaming dédiée (conseils regroupés) | ✅ (lecture seule) |
 | 73 | Choix de l'encodeur | 🟡 (conseil guidé encodeur matériel NVENC/AMF/QSV selon GPU) |
 | 72/74 | Conseil de débit de streaming | 🟡 (`StreamingBitrateAdvisor` : débit H.264 indicatif selon résolution/FPS, plafonné au plateau de la plateforme — Twitch/YouTube/générique — implémenté et testé ; réglage fait dans OBS) |
+| 72/74 | Intervalle d'images clés (keyframe) | 🟡 (`StreamKeyframeAdvisor` : verdict Idéal / Acceptable / Auto / Trop élevé — recommande 2 s (convention Twitch/YouTube), signale « auto » et les intervalles > 4 s ; guidé (réglage OBS), concerne la compatibilité et la latence du direct, pas les FPS ; calcul testé) |
 | 75–80 | Sauvegarde profils/scènes, réglages NVENC appliqués, charge GPU, profil mixte | 🔲 |
 
 ## I. Réseau / débit / latence / routeur (81–90)
@@ -149,7 +150,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (504 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (517 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
