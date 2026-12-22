@@ -147,11 +147,12 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | Fiche | Sujet | État |
 |---|---|---|
 | 99 | Sauvegarde avant changement | ✅ |
+| 99/101 | Rétention sûre des sauvegardes | ✅ (`BackupRetentionPlanner` : purge par clé de sauvegarde, garde **toujours** la plus récente de chaque clé — le point de restauration de l'état appliqué — plus un historique configurable ; ne supprime rien soi-même, propose un plan Keep/Prune déterministe ; logique pure testée. Plus sûr qu'une purge « N plus récentes » à plat qui pourrait perdre le seul moyen d'annuler un changement encore appliqué) |
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 00/101 | Comparaison d'instantanés de réglages (avant → après) | ✅ (`TuningSnapshotComparer` : liste exactement les clés dont la valeur a changé — Modifiée / Apparue / Disparue, triées, avec « avant » et « après » ; sert à montrer précisément un lot d'optimisations et à vérifier qu'une restauration a bien remis les valeurs d'origine ; logique pure testée, ne lit ni n'écrit le système) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (525 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (534 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
