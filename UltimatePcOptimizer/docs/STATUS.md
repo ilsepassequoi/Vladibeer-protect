@@ -38,7 +38,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 | 18 | Audit initial en lecture seule | ✅ |
 | 19 | Identification CPU | ✅ (WMI Win32_Processor) |
 | 20 | Identification GPU | ✅ (WMI ; VRAM/puissance via API constructeur 🔲) |
-| 21 | Identification RAM | ✅ (capacité/modules/vitesse ; + constat simple canal `MemoryChannelRule` : un seul module → conseil guidé de passage en double canal) |
+| 21 | Identification RAM | ✅ (capacité/modules/vitesse ; + constat simple canal `MemoryChannelRule` : un seul module → conseil guidé de passage en double canal ; + conseil anti-placebo sur le fichier d'échange `PagefileAdvisor` : « géré par le système » recommandé, désactivation déconseillée) |
 | 22 | Carte mère / BIOS / Secure Boot / TPM | ✅ (lecture seule, aucun flash) |
 | 23 | Écrans et fréquence réelle vs max | ✅ (EnumDisplaySettings) |
 | 24 | Inventaire logiciels | ✅ (clés Uninstall) |
@@ -72,8 +72,12 @@ chargement et le micro-saccadage de streaming d'assets, pas sur le FPS soutenu ;
 Côté thermique, **évaluation de la marge (✅ `ThermalHeadroomAssessor` : à partir d'une
 température mesurée et du point de throttling du composant, verdict Frais / Tiède / Chaud /
 Throttling + marge en °C ; actions de refroidissement guidées, jamais automatisées ; calcul
-testé — la mesure réelle du capteur reste côté Windows 🔲)**. Les analyses en charge, VRAM,
-pilotes chipset/USB restent à implémenter.
+testé — la mesure réelle du capteur reste côté Windows 🔲)**. Côté mémoire, **conseil anti-placebo
+sur le fichier d'échange (✅ `PagefileAdvisor`, fiches 21/00 : « géré par le système » = idéal,
+taille fixe = acceptable, désactivé = à corriger — déconseille fermement de désactiver le fichier
+d'échange « pour les FPS » (mythe, risque de plantage, surtout sous 16 Gio) ; guidé, jamais
+automatisé ; calcul testé, lecture de la config réelle côté Windows 🔲)**. Les analyses en charge,
+VRAM, pilotes chipset/USB restent à implémenter.
 
 ## F. NVIDIA, affichage, pilotes (53–62)
 🔲 sauf page NVIDIA honnête (53, ✅ GPU détecté + disponibilité expliquée), **détection d'un pilote ancien
@@ -133,7 +137,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
 | 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (404 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (416 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
