@@ -29,6 +29,7 @@ public static class RuleCatalog
         new MemoryChannelRule(),
         new NvidiaPresenceRule(),
         new NvidiaReflexAdvisorRule(),
+        new NvidiaPowerModeRule(),
         new GpuDriverAgeRule(),
         new GenericGpuDriverRule(),
         new StartupLoadRule(),

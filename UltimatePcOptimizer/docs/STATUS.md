@@ -95,7 +95,11 @@ pilotes chipset/USB restent à implémenter.
 🔲 sauf page NVIDIA honnête (53, ✅ GPU détecté + disponibilité expliquée), **détection d'un pilote ancien
 (20/61, ✅ constat + mise à jour guidée, jamais imposée)** et **conseil Reflex / mode faible latence
 (56, ✅ recommandation guidée `NvidiaReflexAdvisorRule` quand un GPU NVIDIA est présent en profil
-compétition/mixte — réglée dans le jeu ou le panneau NVIDIA, jamais par l'app)**. L'intégration *appliquée*
+compétition/mixte — réglée dans le jeu ou le panneau NVIDIA, jamais par l'app)** et **conseil de mode
+d'alimentation GPU (53/55, ✅ recommandation guidée `NvidiaPowerModeRule` : « Préférer la performance
+maximale » en compétition/mixte pour des fréquences stables et moins d'à-coups de latence — coût assumé
+conso/chaleur/bruit, risque faible, aucune promesse de FPS, réglé dans le panneau NVIDIA, jamais par l'app)**.
+L'intégration *appliquée*
 requiert **NVAPI** (profils par application, bascule Reflex/Low-Latency, gestion d'alimentation GPU) ; le code
 détecte la dépendance et n'affiche pas ces pages comme opérationnelles (fiche 00).
 Côté affichage, **conseil de synchronisation adaptative (✅ `AdaptiveSyncAdvisor` : G-SYNC/FreeSync/VRR —
@@ -166,7 +170,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 00/101 | Comparaison d'instantanés de réglages (avant → après) | ✅ (`TuningSnapshotComparer` : liste exactement les clés dont la valeur a changé — Modifiée / Apparue / Disparue, triées, avec « avant » et « après » ; sert à montrer précisément un lot d'optimisations et à vérifier qu'une restauration a bien remis les valeurs d'origine ; logique pure testée, ne lit ni n'écrit le système) |
 | 101 | Vérification d'une restauration | ✅ (`RestoreVerifier` : par sauvegarde, verdict Restaurée / Non restaurée / Inattendue / Non vérifiable en comparant la valeur relue à l'origine ET à la valeur appliquée — distingue « encore appliquée » d'« une valeur tierce » ; prudent sur les valeurs non lisibles (pas de faux positif) ; bilan chiffré ; logique pure testée) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (690 tests du moteur, verts, + invariants du catalogue de règles et d'honnêteté des conseillers) |
+| 103 | Tests unitaires et intégration | ✅ (698 tests du moteur, verts, + invariants du catalogue de règles et d'honnêteté des conseillers) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |

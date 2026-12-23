@@ -66,9 +66,10 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Protocole d'élévation typé** (`ElevationProtocol` : lot sérialisable/versionné à passer à un assistant élevé, construit à partir des recommandations, validé avant application ; **réconciliation du résultat** `ElevatedResultReconciler` : applique/échec/non-rapporté, règles inattendues, sans faux succès ; processus assistant + écritures HKLM/services encore 🔲, Windows) | 🟡 | 10 |
 | **Conseil de qualité du lien Wi-Fi** (`WifiLinkAdvisor` : RSSI + bande 2,4/5/6 GHz → Fort / Correct / Faible / Très faible ; se rapprocher, basculer de bande, filaire conseillé — cadré latence/gigue, jamais FPS ; relevé côté Windows 🔲) | ✅ | 82–83 |
 | **Bilan de nettoyage honnête** (`CleanupDeletionReconciler` : espace libéré = seulement les éléments réellement supprimés, échec/ignoré jamais comptés comme gain ; suppression côté Windows 🔲) | 🟡 | 29 |
-| Tests unitaires du moteur (**690, verts**) | ✅ | 103 |
+| Tests unitaires du moteur (**698, verts**) | ✅ | 103 |
 | **Invariant d'honnêteté transversal** : un test vérifie qu'aucun conseiller guidé ne promet de FPS (via `FpsClaimDetector`) | ✅ | 00, 103 |
-| NVIDIA (NVAPI), réglages OBS/streaming appliqués | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 75–80 |
+| **Conseils NVIDIA guidés** : Reflex / mode faible latence (`NvidiaReflexAdvisorRule`) **+ mode d'alimentation « performance maximale »** (`NvidiaPowerModeRule`, compétition/mixte, coût conso/chaleur assumé, jamais de FPS promis) — réglés dans le panneau NVIDIA, pas par l'app | ✅ | 53, 55, 56 |
+| NVIDIA *appliqué* via NVAPI (profils par application, bascule auto), réglages OBS/streaming appliqués | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 75–80 |
 | **Décision de mise à jour** (version/manifeste : à jour / disponible / requise, pas de rétrogradation) **+ vérification d'intégrité SHA-256** (`UpdateIntegrityVerifier`, comparaison en temps constant, intégrité ≠ authenticité) **+ validation du manifeste** (`ReleaseManifestValidator` : min ≤ dernière, URL absolue HTTPS, SHA-256 bien formé) **+ orchestration** (`UpdatePlanner` : valider avant de faire confiance, proposer/exiger, jamais silencieux) | 🟡 décision + intégrité + manifeste + orchestration testés ; téléchargement + signature Authenticode + installateur 🔲 | 17 |
 | Installateur signé | 🔲 à faire | 16 |
 
