@@ -62,7 +62,8 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Vérification de restauration** (`RestoreVerifier` : par sauvegarde, Restaurée / Non restaurée / Inattendue / Non vérifiable ; distingue « encore appliquée » d'une valeur tierce, prudent sur le non lisible) — logique pure testée | ✅ | 101 |
 | **Conseil de marge VRAM** (`VramHeadroomAdvisor` : Confortable / Faible / Saturée selon % utilisé ; VRAM saturée → pop-in de textures, baisser textures/résolution, pas un gain de FPS) — guidé, calcul testé | 🟡 logique testée ; usage VRAM temps réel (Windows) 🔲 | 20, 53–62 |
 | **Conseil de santé du lien réseau** (`NetworkLinkAdvisor` : Semi-duplex / Débit bas / Correct / Optimal — le semi-duplex est le vrai drapeau rouge ; 100 Mbps suffit pour la latence, pas un gain de FPS) — guidé, calcul testé | 🟡 logique testée ; lecture débit/duplex (Windows) 🔲 | 82, 83 |
-| Tests unitaires du moteur (**624, verts**) | ✅ | 103 |
+| Tests unitaires du moteur (**625, verts**) | ✅ | 103 |
+| **Invariant d'honnêteté transversal** : un test vérifie qu'aucun conseiller guidé ne promet de FPS (via `FpsClaimDetector`) | ✅ | 00, 103 |
 | NVIDIA (NVAPI), réglages OBS/streaming appliqués | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 75–80 |
 | **Décision de mise à jour** (version/manifeste : à jour / disponible / requise, pas de rétrogradation) **+ vérification d'intégrité SHA-256** (`UpdateIntegrityVerifier`, comparaison en temps constant, intégrité ≠ authenticité) **+ validation du manifeste** (`ReleaseManifestValidator` : min ≤ dernière, URL absolue HTTPS, SHA-256 bien formé) **+ orchestration** (`UpdatePlanner` : valider avant de faire confiance, proposer/exiger, jamais silencieux) | 🟡 décision + intégrité + manifeste + orchestration testés ; téléchargement + signature Authenticode + installateur 🔲 | 17 |
 | Installateur signé | 🔲 à faire | 16 |
