@@ -41,6 +41,7 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Conseil SSD pour les jeux** (jeux sur HDD → SSD/NVMe) — guidé, gain sur chargements/streaming d'assets, pas sur le FPS soutenu | ✅ | 40–52 |
 | **Marge de débit montant pour le streaming** (débit choisi vs upload mesuré → Confortable / Juste / Insuffisant + débit vidéo max confortable) — guidé | 🟡 calcul testé ; mesure réelle du débit montant (Windows) 🔲 | 87, 88 |
 | **Marge thermique** (température mesurée vs point de throttling → Frais / Tiède / Chaud / Throttling) — refroidissement guidé | 🟡 calcul testé ; mesure réelle du capteur (Windows) 🔲 | 40–52 |
+| **Conseil de source d'alimentation** (`PowerSourceAdvisor` : portable sur batterie → brancher le secteur, le bridage de puissance baisse les fréquences soutenues ; PC fixe sans objet ; pas un gain de FPS) — guidé, calcul testé | 🟡 logique testée ; détection portable/batterie (Windows) 🔲 | 36 |
 | **Analyse des journaux système** (regroupe les erreurs récurrentes par source + id, classe par gravité/fréquence/récence) — résume, ne diagnostique pas | 🟡 analyse testée ; lecture réelle du journal Windows 🔲 | 27 |
 | **Suggestion de profil** (Général / Compétition / Streaming / Mixte selon jeux et outils de streaming détectés) — suggestion, jamais appliquée seule | 🟡 logique testée ; branchement UI 🔲 | 96 |
 | **Stabilité réseau dans le temps** (fenêtre d'échantillons → Stable / Intermittent / Dégradation + pertes, pics, tendance) — constat, pas de cause certaine | 🟡 analyse testée ; prélèvement périodique réel 🔲 | 90 |
@@ -61,7 +62,7 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Vérification de restauration** (`RestoreVerifier` : par sauvegarde, Restaurée / Non restaurée / Inattendue / Non vérifiable ; distingue « encore appliquée » d'une valeur tierce, prudent sur le non lisible) — logique pure testée | ✅ | 101 |
 | **Conseil de marge VRAM** (`VramHeadroomAdvisor` : Confortable / Faible / Saturée selon % utilisé ; VRAM saturée → pop-in de textures, baisser textures/résolution, pas un gain de FPS) — guidé, calcul testé | 🟡 logique testée ; usage VRAM temps réel (Windows) 🔲 | 20, 53–62 |
 | **Conseil de santé du lien réseau** (`NetworkLinkAdvisor` : Semi-duplex / Débit bas / Correct / Optimal — le semi-duplex est le vrai drapeau rouge ; 100 Mbps suffit pour la latence, pas un gain de FPS) — guidé, calcul testé | 🟡 logique testée ; lecture débit/duplex (Windows) 🔲 | 82, 83 |
-| Tests unitaires du moteur (**616, verts**) | ✅ | 103 |
+| Tests unitaires du moteur (**624, verts**) | ✅ | 103 |
 | NVIDIA (NVAPI), réglages OBS/streaming appliqués | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 75–80 |
 | **Décision de mise à jour** (version/manifeste : à jour / disponible / requise, pas de rétrogradation) **+ vérification d'intégrité SHA-256** (`UpdateIntegrityVerifier`, comparaison en temps constant, intégrité ≠ authenticité) **+ validation du manifeste** (`ReleaseManifestValidator` : min ≤ dernière, URL absolue HTTPS, SHA-256 bien formé) **+ orchestration** (`UpdatePlanner` : valider avant de faire confiance, proposer/exiger, jamais silencieux) | 🟡 décision + intégrité + manifeste + orchestration testés ; téléchargement + signature Authenticode + installateur 🔲 | 17 |
 | Installateur signé | 🔲 à faire | 16 |
