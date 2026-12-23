@@ -46,6 +46,7 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Stabilité réseau dans le temps** (fenêtre d'échantillons → Stable / Intermittent / Dégradation + pertes, pics, tendance) — constat, pas de cause certaine | 🟡 analyse testée ; prélèvement périodique réel 🔲 | 90 |
 | **Priorisation du plan d'action** (ordre explicable : gains sûrs réversibles d'abord, élévation/redémarrage/risque ensuite) — réordonne seulement, aucun score opaque | ✅ | 28 |
 | **Garde-fou règle de vérité** (`RecommendationContractValidator` : refuse tout changement automatique non réversible ou tout effet citant un nombre de FPS) | ✅ | 00, 12 |
+| **Détecteur partagé de promesse de FPS** (`FpsClaimDetector` : définition canonique réutilisée par le validateur et l'affichage ; laisse passer les formulations honnêtes) | ✅ | 00 |
 | **Conseil anti-placebo sur le fichier d'échange** (`PagefileAdvisor` : « géré par le système » recommandé ; déconseille de désactiver le pagefile « pour les FPS ») — guidé, calcul testé | 🟡 logique testée ; lecture de la config (Windows) 🔲 | 21, 00 |
 | **Conseil filaire vs Wi-Fi** (Ethernet idéal ; Wi-Fi → filaire recommandé en compétition/streaming, repli 5 GHz/QoS) — guidé, cadré en latence | 🟡 logique testée ; détection du média (Windows) 🔲 | 82, 83 |
 | **Bridage SQM du routeur** (caps descendant/montant à ~85–95 % du débit mesuré, cake/fq_codel) contre le bufferbloat — guidé, ne configure pas le routeur | 🟡 calcul testé ; mesure du débit (Windows) 🔲 | 89 |
@@ -60,7 +61,7 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Vérification de restauration** (`RestoreVerifier` : par sauvegarde, Restaurée / Non restaurée / Inattendue / Non vérifiable ; distingue « encore appliquée » d'une valeur tierce, prudent sur le non lisible) — logique pure testée | ✅ | 101 |
 | **Conseil de marge VRAM** (`VramHeadroomAdvisor` : Confortable / Faible / Saturée selon % utilisé ; VRAM saturée → pop-in de textures, baisser textures/résolution, pas un gain de FPS) — guidé, calcul testé | 🟡 logique testée ; usage VRAM temps réel (Windows) 🔲 | 20, 53–62 |
 | **Conseil de santé du lien réseau** (`NetworkLinkAdvisor` : Semi-duplex / Débit bas / Correct / Optimal — le semi-duplex est le vrai drapeau rouge ; 100 Mbps suffit pour la latence, pas un gain de FPS) — guidé, calcul testé | 🟡 logique testée ; lecture débit/duplex (Windows) 🔲 | 82, 83 |
-| Tests unitaires du moteur (**596, verts**) | ✅ | 103 |
+| Tests unitaires du moteur (**616, verts**) | ✅ | 103 |
 | NVIDIA (NVAPI), réglages OBS/streaming appliqués | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 75–80 |
 | **Décision de mise à jour** (version/manifeste : à jour / disponible / requise, pas de rétrogradation) **+ vérification d'intégrité SHA-256** (`UpdateIntegrityVerifier`, comparaison en temps constant, intégrité ≠ authenticité) **+ validation du manifeste** (`ReleaseManifestValidator` : min ≤ dernière, URL absolue HTTPS, SHA-256 bien formé) **+ orchestration** (`UpdatePlanner` : valider avant de faire confiance, proposer/exiger, jamais silencieux) | 🟡 décision + intégrité + manifeste + orchestration testés ; téléchargement + signature Authenticode + installateur 🔲 | 17 |
 | Installateur signé | 🔲 à faire | 16 |

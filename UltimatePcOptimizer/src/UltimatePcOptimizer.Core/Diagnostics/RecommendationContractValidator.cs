@@ -1,4 +1,3 @@
-using System.Text.RegularExpressions;
 using UltimatePcOptimizer.Core.Models;
 
 namespace UltimatePcOptimizer.Core.Diagnostics;
@@ -39,17 +38,13 @@ public sealed record ContractViolation(string RuleId, ContractViolationKind Kind
 ///   <item>no expected effect may cite an FPS figure (the product never promises FPS numbers).</item>
 /// </list>
 ///
-/// <para>The FPS check looks only for a <b>number next to "fps"</b> (e.g. "+30 fps", "120 FPS"),
-/// so honest wording such as "ce n'est pas un gain de FPS" is never flagged. The validator reads
-/// recommendations and reports; it changes nothing.</para>
+/// <para>The FPS check uses the shared <see cref="FpsClaimDetector"/>, which looks only for a
+/// <b>number next to "fps"</b> (e.g. "+30 fps", "120 FPS"), so honest wording such as "ce n'est pas
+/// un gain de FPS" is never flagged. The validator reads recommendations and reports; it changes
+/// nothing.</para>
 /// </summary>
 public static class RecommendationContractValidator
 {
-    // A digit (optionally with +, decimals, spaces or a % between) immediately tied to "fps".
-    private static readonly Regex FpsFigure = new(
-        @"\+?\s*\d+([.,]\d+)?\s*%?\s*fps",
-        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
-
     /// <summary>Validates <paramref name="recommendations"/>; an empty result means all are honest.</summary>
     public static IReadOnlyList<ContractViolation> Validate(IEnumerable<Recommendation> recommendations)
     {
@@ -69,7 +64,7 @@ public static class RecommendationContractValidator
             if (string.IsNullOrWhiteSpace(r.ExpectedEffect))
                 violations.Add(new(id, ContractViolationKind.EmptyExpectedEffect,
                     "Aucun effet attendu n'est indiqué."));
-            else if (FpsFigure.IsMatch(r.ExpectedEffect))
+            else if (FpsClaimDetector.ContainsClaim(r.ExpectedEffect))
                 violations.Add(new(id, ContractViolationKind.FpsPromise,
                     "L'effet attendu cite un nombre de FPS, ce que le produit ne promet jamais."));
 
