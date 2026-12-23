@@ -63,7 +63,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 | 36 | Plan d'alimentation | ✅ (exécuteur PowerPlan réversible) |
 | 37 | Animations / effets visuels | ✅ (règle réversible) |
 | 38 | Confidentialité / tâches de fond | 🟡 (identifiant de publicité réversible ✅ ; suivi des lancements d'applications réversible ✅ — `AppLaunchTrackingRule` : HKCU `Start_TrackProgs`, sans élévation, lu par l'audit et restaurable ; autres réglages non essentiels 🔲) |
-| 39 | Intégrité Windows (SFC/DISM en lecture) | 🔲 |
+| 39 | Intégrité Windows (SFC/DISM en lecture) | 🟡 (`IntegrityCheckAdvisor` : à partir d'un état d'intégrité normalisé — Non vérifié / Sain / Réparable / Corrompu / Indéterminé — recommande l'étape SUIVANTE honnête de l'échelle CheckHealth → ScanHealth → RestoreHealth, avec gravité, et conseille de sauvegarder avant une réparation profonde ; **guidé** : n'exécute jamais SFC/DISM (opérations élevées), ne promet aucune réparation, prudent sur l'indéterminé ; calcul testé. La lecture réelle de SFC/DISM et la traduction du texte console localisé en état restent côté Windows 🔲) |
 
 ## E. CPU/GPU/mémoire/stockage/refroidissement (40–52)
 Majoritairement 🔲. Socle présent : détection matérielle (fiches 19–22), règle de
@@ -171,7 +171,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 00/101 | Comparaison d'instantanés de réglages (avant → après) | ✅ (`TuningSnapshotComparer` : liste exactement les clés dont la valeur a changé — Modifiée / Apparue / Disparue, triées, avec « avant » et « après » ; sert à montrer précisément un lot d'optimisations et à vérifier qu'une restauration a bien remis les valeurs d'origine ; logique pure testée, ne lit ni n'écrit le système) |
 | 101 | Vérification d'une restauration | ✅ (`RestoreVerifier` : par sauvegarde, verdict Restaurée / Non restaurée / Inattendue / Non vérifiable en comparant la valeur relue à l'origine ET à la valeur appliquée — distingue « encore appliquée » d'« une valeur tierce » ; prudent sur les valeurs non lisibles (pas de faux positif) ; bilan chiffré ; logique pure testée) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (926 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers) |
+| 103 | Tests unitaires et intégration | ✅ (938 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
