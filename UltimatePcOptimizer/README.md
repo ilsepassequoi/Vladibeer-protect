@@ -57,7 +57,8 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Conseil d'intervalle d'images clés streaming** (`StreamKeyframeAdvisor` : 2 s recommandé, signale « auto » et > 4 s) — guidé (OBS), calcul testé | 🟡 logique testée ; lecture de la config OBS 🔲 | 72, 74 |
 | **Rétention sûre des sauvegardes** (`BackupRetentionPlanner` : purge par clé, garde toujours le dernier point de restauration de chaque clé + un historique configurable) — logique pure testée | ✅ | 99, 101 |
 | **Vérification de restauration** (`RestoreVerifier` : par sauvegarde, Restaurée / Non restaurée / Inattendue / Non vérifiable ; distingue « encore appliquée » d'une valeur tierce, prudent sur le non lisible) — logique pure testée | ✅ | 101 |
-| Tests unitaires du moteur (**556, verts**) | ✅ | 103 |
+| **Conseil de marge VRAM** (`VramHeadroomAdvisor` : Confortable / Faible / Saturée selon % utilisé ; VRAM saturée → pop-in de textures, baisser textures/résolution, pas un gain de FPS) — guidé, calcul testé | 🟡 logique testée ; usage VRAM temps réel (Windows) 🔲 | 20, 53–62 |
+| Tests unitaires du moteur (**570, verts**) | ✅ | 103 |
 | NVIDIA (NVAPI), réglages OBS/streaming appliqués | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 75–80 |
 | **Décision de mise à jour** (version/manifeste : à jour / disponible / requise, pas de rétrogradation) **+ vérification d'intégrité SHA-256** (`UpdateIntegrityVerifier`, comparaison en temps constant, intégrité ≠ authenticité) **+ validation du manifeste** (`ReleaseManifestValidator` : min ≤ dernière, URL absolue HTTPS, SHA-256 bien formé) **+ orchestration** (`UpdatePlanner` : valider avant de faire confiance, proposer/exiger, jamais silencieux) | 🟡 décision + intégrité + manifeste + orchestration testés ; téléchargement + signature Authenticode + installateur 🔲 | 17 |
 | Installateur signé | 🔲 à faire | 16 |
