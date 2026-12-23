@@ -107,6 +107,32 @@ public class RegistryWriteTargetPolicyTests
             () => RegistryWriteTargetPolicy.Evaluate(@"HKCU\System\GameConfigStore\X", new[] { @"NOPE\Sub" }));
 
     [Fact]
+    public void A_value_name_after_a_bar_separator_confines_only_the_key()
+    {
+        // « clé|nom_de_valeur » : le nom de valeur (ici un chemin avec des « \ ») ne doit pas
+        // sortir la cible de la clé sanctionnée.
+        var allowed = new[] { @"HKCU\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers" };
+        var d = RegistryWriteTargetPolicy.Evaluate(
+            @"HKCU\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers|C:\Games\x.exe", allowed);
+        Assert.Equal(RegistryWriteVerdict.SafeToWrite, d.Verdict);
+    }
+
+    [Fact]
+    public void A_bar_separated_key_outside_the_allowlist_is_still_refused()
+    {
+        var allowed = new[] { @"HKCU\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers" };
+        var d = RegistryWriteTargetPolicy.Evaluate(@"HKCU\Software\Evil\Layers|C:\Games\x.exe", allowed);
+        Assert.Equal(RegistryWriteVerdict.OutsideAllowedKeys, d.Verdict);
+    }
+
+    [Fact]
+    public void A_target_beginning_with_a_bar_has_no_key()
+    {
+        var d = Eval(@"|C:\Games\x.exe");
+        Assert.Equal(RegistryWriteVerdict.UnknownHive, d.Verdict);
+    }
+
+    [Fact]
     public void Null_arguments_throw()
     {
         Assert.Throws<ArgumentNullException>(() => RegistryWriteTargetPolicy.Evaluate(null!, Allowed));

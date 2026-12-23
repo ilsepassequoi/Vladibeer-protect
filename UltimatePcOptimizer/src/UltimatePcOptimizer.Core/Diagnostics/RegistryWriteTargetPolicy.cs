@@ -33,6 +33,11 @@ public sealed record RegistryWriteDecision(RegistryWriteVerdict Verdict, string?
 /// ramenés à une forme courte, séparateurs « \ » et « / » unifiés, comparaison insensible à la casse. Une
 /// cible ÉGALE à une clé autorisée est permise (y écrire une valeur est légitime), tout comme un
 /// descendant ; une ruche seule, ou toute cible hors des préfixes, est refusée. En cas de doute, on refuse.</para>
+///
+/// <para>Convention de nom de valeur : certaines cibles utilisent « clé|nom_de_valeur » quand le nom de
+/// valeur contient lui-même des « \ » (ex. un chemin d'exécutable dans AppCompatFlags\Layers). Le
+/// confinement ne porte alors que sur la CLÉ, à gauche du premier « | » ; le nom de valeur, à droite,
+/// n'est pas soumis au confinement de clé.</para>
 /// </summary>
 public static class RegistryWriteTargetPolicy
 {
@@ -72,7 +77,12 @@ public static class RegistryWriteTargetPolicy
         segs = new List<string>();
         if (string.IsNullOrWhiteSpace(target)) return false;
 
-        var parts = target.Trim().Replace('/', '\\').Split('\\');
+        // Convention « clé|nom_de_valeur » : on ne confine que la clé (à gauche du premier « | »).
+        string keyPart = target.Trim();
+        int bar = keyPart.IndexOf('|');
+        if (bar >= 0) keyPart = keyPart.Substring(0, bar);
+
+        var parts = keyPart.Replace('/', '\\').Split('\\');
         var nonEmpty = parts.Where(s => s.Length > 0).ToList();
         if (nonEmpty.Count == 0) return false;
 
