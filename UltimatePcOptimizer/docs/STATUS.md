@@ -141,6 +141,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 97 | Alertes | ✅ (alertes CPU/mémoire soutenues, sans alarmisme) |
 | 98 | Export des rapports | ✅ |
 | 92/93/94 | Frametime / 1 % low / 0,1 % low, moyenne FPS, variabilité, comparaison avant/après | 🟡 (analyse et comparaison statistiques implémentées et testées — `FrametimeAnalyzer` + `FrametimeComparer`, verdict gain/recul/non concluant via l'erreur-type de la moyenne ; capture des frames via PresentMon/ETW 🔲, nécessite Windows) |
+| 92/93/94 | Détection de micro-saccades (stutter) | 🟡 (`StutterAnalyzer` : compte les pics isolés — images > facteur × médiane (×2 par défaut) — verdict Fluide / Occasionnel / Fréquent selon la proportion de pics ; mesure distincte des 1 % lows, calculée sur les frames réelles, prudente sous un minimum d'images, aucune promesse de FPS ; logique testée. Capture des frames côté Windows 🔲) |
 | 96 | Profils adaptatifs | 🟡 (`ProfileRecommender` : suggère le profil — Général / Compétition / Streaming / Mixte — à partir des jeux et outils de streaming détectés, avec les preuves nommées ; implémenté et testé. Honnête : **suggestion** seulement, l'utilisateur choisit, l'application ne change jamais de profil seule ; branchement dans l'UI 🔲) |
 
 ## K. Sauvegarde / restauration / tests / livraison (99–108)
@@ -153,7 +154,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 00/101 | Comparaison d'instantanés de réglages (avant → après) | ✅ (`TuningSnapshotComparer` : liste exactement les clés dont la valeur a changé — Modifiée / Apparue / Disparue, triées, avec « avant » et « après » ; sert à montrer précisément un lot d'optimisations et à vérifier qu'une restauration a bien remis les valeurs d'origine ; logique pure testée, ne lit ni n'écrit le système) |
 | 101 | Vérification d'une restauration | ✅ (`RestoreVerifier` : par sauvegarde, verdict Restaurée / Non restaurée / Inattendue / Non vérifiable en comparant la valeur relue à l'origine ET à la valeur appliquée — distingue « encore appliquée » d'« une valeur tierce » ; prudent sur les valeurs non lisibles (pas de faux positif) ; bilan chiffré ; logique pure testée) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (545 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (556 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |

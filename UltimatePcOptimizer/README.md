@@ -33,6 +33,7 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Détection des jeux installés** (Fortnite, Valorant, CS2, …) | ✅ | 63 |
 | **Profil par jeu** : désactivation réversible des optimisations plein écran + **restauration par jeu** (`GameProfileScope`) | 🟡 | 64, 66, 69 |
 | **Analyse frametime / 1 % low / 0,1 % low** + **comparaison avant/après** (gain/recul/non concluant via l'erreur-type de la moyenne) | 🟡 analyse et comparaison testées ; capture des frames (PresentMon/ETW, Windows) 🔲 | 92–94, 95, 03 |
+| **Détection de micro-saccades** (`StutterAnalyzer` : pics isolés > ×médiane → Fluide / Occasionnel / Fréquent ; distinct des 1 % lows) | 🟡 logique testée ; capture des frames (Windows) 🔲 | 92–94 |
 | **Nettoyage temporaire** : scan, exclusions (verrouillé/récent) + **plan de suppression confirmée** (jamais d'élément exclu) | 🟡 plan testé ; exécution de la suppression (Windows) 🔲 | 29 |
 | **Moindre privilège** : séparation des changements utilisateur / élevés / guidés, **une seule invite UAC** (`ElevationPlanner`) | 🟡 planification testée ; processus assistant élevé (Windows) 🔲 | 10 |
 | **Conseil de mode de rendu** (plein écran exclusif, V-Sync en jeu) — guidé, jamais automatisé | ✅ | 65 |
@@ -56,7 +57,7 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Conseil d'intervalle d'images clés streaming** (`StreamKeyframeAdvisor` : 2 s recommandé, signale « auto » et > 4 s) — guidé (OBS), calcul testé | 🟡 logique testée ; lecture de la config OBS 🔲 | 72, 74 |
 | **Rétention sûre des sauvegardes** (`BackupRetentionPlanner` : purge par clé, garde toujours le dernier point de restauration de chaque clé + un historique configurable) — logique pure testée | ✅ | 99, 101 |
 | **Vérification de restauration** (`RestoreVerifier` : par sauvegarde, Restaurée / Non restaurée / Inattendue / Non vérifiable ; distingue « encore appliquée » d'une valeur tierce, prudent sur le non lisible) — logique pure testée | ✅ | 101 |
-| Tests unitaires du moteur (**545, verts**) | ✅ | 103 |
+| Tests unitaires du moteur (**556, verts**) | ✅ | 103 |
 | NVIDIA (NVAPI), réglages OBS/streaming appliqués | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 75–80 |
 | **Décision de mise à jour** (version/manifeste : à jour / disponible / requise, pas de rétrogradation) **+ vérification d'intégrité SHA-256** (`UpdateIntegrityVerifier`, comparaison en temps constant, intégrité ≠ authenticité) **+ validation du manifeste** (`ReleaseManifestValidator` : min ≤ dernière, URL absolue HTTPS, SHA-256 bien formé) **+ orchestration** (`UpdatePlanner` : valider avant de faire confiance, proposer/exiger, jamais silencieux) | 🟡 décision + intégrité + manifeste + orchestration testés ; téléchargement + signature Authenticode + installateur 🔲 | 17 |
 | Installateur signé | 🔲 à faire | 16 |
