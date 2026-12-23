@@ -86,6 +86,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var band in new[] { WifiBand.TwoPointFourGhz, WifiBand.FiveGhz, WifiBand.SixGhz, WifiBand.Unknown })
                 foreach (var rssi in new[] { -40, -63, -72, -88 })
                     yield return WifiLinkAdvisor.Advise(rssi, band, s).Advice;
+
+        // Stream output downscale
+        foreach (var platform in new[] { StreamingPlatform.Twitch, StreamingPlatform.YouTube, StreamingPlatform.Generic })
+            foreach (var (h, f) in new[] { (1080, 60), (720, 30) })
+                foreach (var budget in new[] { 1500, 4000, 9000 })
+                    yield return StreamOutputDownscaleAdvisor.Advise(h, f, platform, budget).Advice;
     }
 
     [Fact]

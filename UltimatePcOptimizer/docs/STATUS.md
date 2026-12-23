@@ -133,6 +133,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 71 | Détection OBS + page Streaming dédiée (conseils regroupés) | ✅ (lecture seule) |
 | 73 | Choix de l'encodeur | 🟡 (conseil guidé encodeur matériel NVENC/AMF/QSV selon GPU) |
 | 72/74 | Conseil de débit de streaming | 🟡 (`StreamingBitrateAdvisor` : débit H.264 indicatif selon résolution/FPS, plafonné au plateau de la plateforme — Twitch/YouTube/générique — implémenté et testé ; réglage fait dans OBS) |
+| 76/78 | Sortie de streaming adaptée au débit disponible | 🟡 (`StreamOutputDownscaleAdvisor` : quand la sortie visée dépasse le budget — plafond plateforme ou débit montant réel — propose la meilleure sortie standard qui rentre (ex. 1080p60 → 1080p30 ou 720p30), verdict Tenable / Réduction conseillée / Trop faible pour diffuser ; cadré sur la qualité du flux diffusé, pas les FPS en jeu, exprimé en i/s ; guidé, calcul testé. Mesure réelle du débit montant côté Windows/réseau 🔲) |
 | 72/74 | Intervalle d'images clés (keyframe) | 🟡 (`StreamKeyframeAdvisor` : verdict Idéal / Acceptable / Auto / Trop élevé — recommande 2 s (convention Twitch/YouTube), signale « auto » et les intervalles > 4 s ; guidé (réglage OBS), concerne la compatibilité et la latence du direct, pas les FPS ; calcul testé) |
 | 75–80 | Sauvegarde profils/scènes, réglages NVENC appliqués, charge GPU, profil mixte | 🔲 |
 
@@ -170,7 +171,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 00/101 | Comparaison d'instantanés de réglages (avant → après) | ✅ (`TuningSnapshotComparer` : liste exactement les clés dont la valeur a changé — Modifiée / Apparue / Disparue, triées, avec « avant » et « après » ; sert à montrer précisément un lot d'optimisations et à vérifier qu'une restauration a bien remis les valeurs d'origine ; logique pure testée, ne lit ni n'écrit le système) |
 | 101 | Vérification d'une restauration | ✅ (`RestoreVerifier` : par sauvegarde, verdict Restaurée / Non restaurée / Inattendue / Non vérifiable en comparant la valeur relue à l'origine ET à la valeur appliquée — distingue « encore appliquée » d'« une valeur tierce » ; prudent sur les valeurs non lisibles (pas de faux positif) ; bilan chiffré ; logique pure testée) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (732 tests du moteur, verts, + invariants du catalogue de règles et d'honnêteté des conseillers) |
+| 103 | Tests unitaires et intégration | ✅ (742 tests du moteur, verts, + invariants du catalogue de règles et d'honnêteté des conseillers) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
