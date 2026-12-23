@@ -120,7 +120,7 @@ l'inventaire (fiche 20), l'usage en temps réel côté Windows 🔲)**.
 | 67 | Limitation FPS et régularité | ✅ (conseil guidé basé sur la fréquence écran) |
 | compl. | Latence d'entrée souris (taux de scrutation) | 🟡 (`MouseInputAdvisor` : à partir du taux en Hz, verdict Bas / Correct / Bon / Rendements décroissants — conseille 500–1000 Hz, marginal au-delà ; guidé (logiciel de la souris), cadré en latence d'entrée jamais en FPS ; calcul testé, lecture du taux côté Windows 🔲) |
 | compl. | Accélération souris (« Améliorer la précision du pointeur ») | 🟡 (`PointerPrecisionAdvisor` : déjà désactivée → rien à faire ; active en compétition/mixte → désactivation conseillée (déplacement 1:1, mémoire musculaire) ; active ailleurs → choix personnel. Guidé et réversible (paramètres de souris Windows), cadré en constance de visée jamais en FPS ; calcul testé, lecture de l'état côté Windows 🔲) |
-| 69 | Restauration par jeu | 🟡 (sélection par jeu `GameProfileScope` — sauvegardes/recommandations filtrées par identifiant de jeu avec frontière sur le point, liste des jeux restaurables ✅ et testée ; bouton dédié par jeu dans l'UI 🔲) |
+| 69 | Restauration par jeu | 🟡 (sélection par jeu `GameProfileScope` — sauvegardes/recommandations filtrées par identifiant de jeu avec frontière sur le point, liste des jeux restaurables ✅ et testée ; **plan de restauration par jeu** via `RestorePlanner` (sélection `GameProfileScope` → plan vers l'état d'origine) ✅ et testé ; bouton dédié par jeu dans l'UI 🔲) |
 | 65 | Modes de rendu | 🟡 (conseil guidé `GameRenderModeRule` : plein écran exclusif + V-Sync désactivée en jeu, sourcé sur les jeux détectés, jamais automatisé ni touchant les fichiers de jeu/anti-triche — fiche 68) |
 | 70 | Validation en conditions réelles | 🔲 |
 
@@ -167,11 +167,11 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 99 | Sauvegarde avant changement | ✅ |
 | 99/101 | Rétention sûre des sauvegardes | ✅ (`BackupRetentionPlanner` : purge par clé de sauvegarde, garde **toujours** la plus récente de chaque clé — le point de restauration de l'état appliqué — plus un historique configurable ; ne supprime rien soi-même, propose un plan Keep/Prune déterministe ; logique pure testée. Plus sûr qu'une purge « N plus récentes » à plat qui pourrait perdre le seul moyen d'annuler un changement encore appliqué) |
 | 100 | Point de restauration système | ✅ (WMI SystemRestore, avant chaque lot) |
-| 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) |
+| 101 | Restauration sélective | ✅ (moteur + bouton Restaurer par entrée sur la page Sauvegardes) ; **plan de restauration implémenté et testé** — `RestorePlanner` : à partir d'un ensemble de sauvegardes, produit une opération par clé distincte vers son **état d'origine** — la sauvegarde la plus ANCIENNE de la clé (jamais un état intermédiaire d'une réapplication), une « valeur absente » d'origine devenant une SUPPRESSION ; compte les sauvegardes plus récentes ignorées, sortie déterministe triée par clé ; se compose avec `GameProfileScope` pour « restaurer les réglages d'un jeu » (fiche 69). Écriture réelle puis confirmation par `RestoreVerifier` côté Windows 🔲 |
 | 00/101 | Comparaison d'instantanés de réglages (avant → après) | ✅ (`TuningSnapshotComparer` : liste exactement les clés dont la valeur a changé — Modifiée / Apparue / Disparue, triées, avec « avant » et « après » ; sert à montrer précisément un lot d'optimisations et à vérifier qu'une restauration a bien remis les valeurs d'origine ; logique pure testée, ne lit ni n'écrit le système) |
 | 101 | Vérification d'une restauration | ✅ (`RestoreVerifier` : par sauvegarde, verdict Restaurée / Non restaurée / Inattendue / Non vérifiable en comparant la valeur relue à l'origine ET à la valeur appliquée — distingue « encore appliquée » d'« une valeur tierce » ; prudent sur les valeurs non lisibles (pas de faux positif) ; bilan chiffré ; logique pure testée) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (776 tests du moteur, verts, + invariants du catalogue de règles et d'honnêteté des conseillers) |
+| 103 | Tests unitaires et intégration | ✅ (784 tests du moteur, verts, + invariants du catalogue de règles et d'honnêteté des conseillers) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
