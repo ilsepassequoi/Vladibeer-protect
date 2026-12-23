@@ -80,6 +80,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var laptop in new[] { true, false })
             foreach (var battery in new[] { true, false })
                 yield return PowerSourceAdvisor.Advise(laptop, battery).Advice;
+
+        // Wi-Fi link
+        foreach (var s in Scenarios)
+            foreach (var band in new[] { WifiBand.TwoPointFourGhz, WifiBand.FiveGhz, WifiBand.SixGhz, WifiBand.Unknown })
+                foreach (var rssi in new[] { -40, -63, -72, -88 })
+                    yield return WifiLinkAdvisor.Advise(rssi, band, s).Advice;
     }
 
     [Fact]
