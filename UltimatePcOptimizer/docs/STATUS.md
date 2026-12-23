@@ -13,7 +13,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 | 01 | Vision / lecture seule au 1er lancement | ✅ |
 | 02 | Public cible et scénarios (profils) | ✅ (sélecteur de profil) |
 | 03 | Principes de performance mesurable | 🟡 (séparation mesuré/estimé + statistiques de variabilité « trop variable pour conclure » ; analyse frametime/1 % low implémentée et testée, capture des frames 🔲) |
-| 04 | Parcours de première utilisation | 🟡 (audit lecture seule + plan ; onboarding à enrichir) |
+| 04 | Parcours de première utilisation | 🟡 (audit lecture seule + plan ; **bilan de redémarrage après application** `RebootRequirementSummarizer` ✅ et testé : après une tentative, classe chaque changement en Effet immédiat / En attente de redémarrage / Non appliqué / Indéterminé — un changement appliqué qui exige un redémarrage (ex. HAGS) n'est JAMAIS présenté comme actif tant que la machine n'a pas redémarré, un « déjà à la valeur voulue » n'attend aucun redémarrage, un non-appliqué non plus, et une règle inconnue est « indéterminée » plutôt que supposée sans redémarrage ; onboarding à enrichir) |
 | 05 | Design system / thème sombre accessible | ✅ |
 | 06 | Navigation du panneau | ✅ (toutes les pages de navigation sont réelles) |
 | 07 | Tableau de bord (sans score opaque) | ✅ |
@@ -171,7 +171,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 00/101 | Comparaison d'instantanés de réglages (avant → après) | ✅ (`TuningSnapshotComparer` : liste exactement les clés dont la valeur a changé — Modifiée / Apparue / Disparue, triées, avec « avant » et « après » ; sert à montrer précisément un lot d'optimisations et à vérifier qu'une restauration a bien remis les valeurs d'origine ; logique pure testée, ne lit ni n'écrit le système) |
 | 101 | Vérification d'une restauration | ✅ (`RestoreVerifier` : par sauvegarde, verdict Restaurée / Non restaurée / Inattendue / Non vérifiable en comparant la valeur relue à l'origine ET à la valeur appliquée — distingue « encore appliquée » d'« une valeur tierce » ; prudent sur les valeurs non lisibles (pas de faux positif) ; bilan chiffré ; logique pure testée) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (894 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers) |
+| 103 | Tests unitaires et intégration | ✅ (905 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
