@@ -52,7 +52,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 ## D. Windows : démarrage, services, maintenance (29–39)
 | Fiche | Sujet | État |
 |---|---|---|
-| 29 | Nettoyage temporaire sécurisé | 🟡 (scan + prévisualisation + exclusions ✅ ; plan de suppression confirmée implémenté et testé — `CleanupConfirmation`, garde-fou : jamais d'élément exclu, confirmation explicite obligatoire ; exécution de la suppression côté Windows 🔲) |
+| 29 | Nettoyage temporaire sécurisé | 🟡 (scan + prévisualisation + exclusions ✅ ; plan de suppression confirmée implémenté et testé — `CleanupConfirmation`, garde-fou : jamais d'élément exclu, confirmation explicite obligatoire ; **bilan honnête après suppression** `CleanupDeletionReconciler` : rapproche les issues réelles (supprimé / échec / ignoré) du plan — l'espace libéré ne compte QUE les éléments réellement supprimés, un échec n'est jamais présenté comme un gain, et une incohérence de rapport est signalée ; exécution de la suppression côté Windows 🔲) |
 | 30 | Nettoyage composants Windows (DISM/Storage Sense) | 🔲 |
 | 31 | Applications au démarrage | ✅ (inventaire + constat + recommandation guidée) |
 | 32 | Applications en arrière-plan | ✅ (règle réversible : désactive l'activité des apps du Store) |
@@ -166,7 +166,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 00/101 | Comparaison d'instantanés de réglages (avant → après) | ✅ (`TuningSnapshotComparer` : liste exactement les clés dont la valeur a changé — Modifiée / Apparue / Disparue, triées, avec « avant » et « après » ; sert à montrer précisément un lot d'optimisations et à vérifier qu'une restauration a bien remis les valeurs d'origine ; logique pure testée, ne lit ni n'écrit le système) |
 | 101 | Vérification d'une restauration | ✅ (`RestoreVerifier` : par sauvegarde, verdict Restaurée / Non restaurée / Inattendue / Non vérifiable en comparant la valeur relue à l'origine ET à la valeur appliquée — distingue « encore appliquée » d'« une valeur tierce » ; prudent sur les valeurs non lisibles (pas de faux positif) ; bilan chiffré ; logique pure testée) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (684 tests du moteur, verts, + invariants du catalogue de règles et d'honnêteté des conseillers) |
+| 103 | Tests unitaires et intégration | ✅ (690 tests du moteur, verts, + invariants du catalogue de règles et d'honnêteté des conseillers) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
