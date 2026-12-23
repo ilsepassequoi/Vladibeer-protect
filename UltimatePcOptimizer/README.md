@@ -68,7 +68,8 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Bilan de nettoyage honnête** (`CleanupDeletionReconciler` : espace libéré = seulement les éléments réellement supprimés, échec/ignoré jamais comptés comme gain ; suppression côté Windows 🔲) | 🟡 | 29 |
 | **Éligibilité d'une mise à jour** (`UpdateEligibilityGate`, intégrée à `UpdatePlanner` : ne propose pas un paquet que la machine ne peut pas exécuter — architecture incompatible ou build Windows trop ancienne, bloqué même si plus récent ; émulation x86/x64 reconnue et signalée ; détection machine côté Windows 🔲) | 🟡 | 15, 17 |
 | **Sortie de streaming adaptée au débit** (`StreamOutputDownscaleAdvisor` : si la sortie visée dépasse le plafond plateforme ou le débit montant, propose la meilleure sortie qui rentre — ex. 1080p60 → 720p30 ; qualité du flux, pas les FPS en jeu ; mesure réelle côté Windows 🔲) | 🟡 | 76, 78 |
-| Tests unitaires du moteur (**742, verts**) | ✅ | 103 |
+| **Conseil de nettoyage du magasin de composants** (`ComponentStoreAdvisor` : interprète les chiffres de DISM `/AnalyzeComponentStore` en verdict Inutile / Gain modéré / Pertinent ; énonce que l'opération est lente et non pleinement réversible ; guidé, exécution côté Windows 🔲) | 🟡 | 30 |
+| Tests unitaires du moteur (**752, verts**) | ✅ | 103 |
 | **Invariant d'honnêteté transversal** : un test vérifie qu'aucun conseiller guidé ne promet de FPS (via `FpsClaimDetector`) | ✅ | 00, 103 |
 | **Conseils NVIDIA guidés** : Reflex / mode faible latence (`NvidiaReflexAdvisorRule`) **+ mode d'alimentation « performance maximale »** (`NvidiaPowerModeRule`, compétition/mixte, coût conso/chaleur assumé, jamais de FPS promis) — réglés dans le panneau NVIDIA, pas par l'app | ✅ | 53, 55, 56 |
 | NVIDIA *appliqué* via NVAPI (profils par application, bascule auto), réglages OBS/streaming appliqués | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 75–80 |

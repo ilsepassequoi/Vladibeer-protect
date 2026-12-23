@@ -53,7 +53,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 | Fiche | Sujet | État |
 |---|---|---|
 | 29 | Nettoyage temporaire sécurisé | 🟡 (scan + prévisualisation + exclusions ✅ ; plan de suppression confirmée implémenté et testé — `CleanupConfirmation`, garde-fou : jamais d'élément exclu, confirmation explicite obligatoire ; **bilan honnête après suppression** `CleanupDeletionReconciler` : rapproche les issues réelles (supprimé / échec / ignoré) du plan — l'espace libéré ne compte QUE les éléments réellement supprimés, un échec n'est jamais présenté comme un gain, et une incohérence de rapport est signalée ; exécution de la suppression côté Windows 🔲) |
-| 30 | Nettoyage composants Windows (DISM/Storage Sense) | 🔲 |
+| 30 | Nettoyage composants Windows (DISM/Storage Sense) | 🟡 (`ComponentStoreAdvisor` : interprète les chiffres de `DISM /AnalyzeComponentStore` — taille réelle, espace récupérable, indicateur « nettoyage recommandé » — en verdict honnête Inutile / Gain modéré / Pertinent, seuils documentés (1 Gio / 5 Gio) ; énonce le vrai coût : opération lente et NON pleinement réversible — les mises à jour finalisées ne peuvent plus être désinstallées ; guidé, exécution sur confirmation seulement. Analyse DISM + `/StartComponentCleanup` côté Windows 🔲) |
 | 31 | Applications au démarrage | ✅ (inventaire + constat + recommandation guidée) |
 | 32 | Applications en arrière-plan | ✅ (règle réversible : désactive l'activité des apps du Store) |
 | 33 | Politique de gestion des services | 🟡 (inventaire + conseil guidé sur services tiers auto/arrêtés ✅ ; changement de type auto 🔲) |
@@ -171,7 +171,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 00/101 | Comparaison d'instantanés de réglages (avant → après) | ✅ (`TuningSnapshotComparer` : liste exactement les clés dont la valeur a changé — Modifiée / Apparue / Disparue, triées, avec « avant » et « après » ; sert à montrer précisément un lot d'optimisations et à vérifier qu'une restauration a bien remis les valeurs d'origine ; logique pure testée, ne lit ni n'écrit le système) |
 | 101 | Vérification d'une restauration | ✅ (`RestoreVerifier` : par sauvegarde, verdict Restaurée / Non restaurée / Inattendue / Non vérifiable en comparant la valeur relue à l'origine ET à la valeur appliquée — distingue « encore appliquée » d'« une valeur tierce » ; prudent sur les valeurs non lisibles (pas de faux positif) ; bilan chiffré ; logique pure testée) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (742 tests du moteur, verts, + invariants du catalogue de règles et d'honnêteté des conseillers) |
+| 103 | Tests unitaires et intégration | ✅ (752 tests du moteur, verts, + invariants du catalogue de règles et d'honnêteté des conseillers) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
