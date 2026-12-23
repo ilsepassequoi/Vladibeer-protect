@@ -28,7 +28,7 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | Sauvegarde avant changement + restauration sélective + **point de restauration système** | ✅ | 99, 100, 101 |
 | **Comparaison avant → après des réglages** (`TuningSnapshotComparer` : liste précise des clés modifiées / apparues / disparues ; vérifie qu'une restauration a bien remis les valeurs d'origine) — logique pure testée | ✅ | 00, 101 |
 | Exécuteur de changement **typé et réversible** (registre + plan d'alimentation) | ✅ | 09, 10 |
-| Journalisation sans secrets · rapport HTML sourcé | ✅ | 14, 18, 98 |
+| Journalisation sans secrets · rapport HTML sourcé · **export JSON machine** (`JsonReportWriter`, schéma versionné, pour archivage/diff/support) | ✅ | 14, 18, 98 |
 | Interface sombre, accessible, navigation, profils | ✅ | 02, 05–08 |
 | **Détection des jeux installés** (Fortnite, Valorant, CS2, …) | ✅ | 63 |
 | **Profil par jeu** : désactivation réversible des optimisations plein écran + **restauration par jeu** (`GameProfileScope`) | 🟡 | 64, 66, 69 |
@@ -62,7 +62,7 @@ intégral des 108 fiches. Ce qui fonctionne de bout en bout :
 | **Vérification de restauration** (`RestoreVerifier` : par sauvegarde, Restaurée / Non restaurée / Inattendue / Non vérifiable ; distingue « encore appliquée » d'une valeur tierce, prudent sur le non lisible) — logique pure testée | ✅ | 101 |
 | **Conseil de marge VRAM** (`VramHeadroomAdvisor` : Confortable / Faible / Saturée selon % utilisé ; VRAM saturée → pop-in de textures, baisser textures/résolution, pas un gain de FPS) — guidé, calcul testé | 🟡 logique testée ; usage VRAM temps réel (Windows) 🔲 | 20, 53–62 |
 | **Conseil de santé du lien réseau** (`NetworkLinkAdvisor` : Semi-duplex / Débit bas / Correct / Optimal — le semi-duplex est le vrai drapeau rouge ; 100 Mbps suffit pour la latence, pas un gain de FPS) — guidé, calcul testé | 🟡 logique testée ; lecture débit/duplex (Windows) 🔲 | 82, 83 |
-| Tests unitaires du moteur (**625, verts**) | ✅ | 103 |
+| Tests unitaires du moteur (**633, verts**) | ✅ | 103 |
 | **Invariant d'honnêteté transversal** : un test vérifie qu'aucun conseiller guidé ne promet de FPS (via `FpsClaimDetector`) | ✅ | 00, 103 |
 | NVIDIA (NVAPI), réglages OBS/streaming appliqués | 🔲 spécifiés, non implémentés (affichés honnêtement « à venir ») | 53–62, 75–80 |
 | **Décision de mise à jour** (version/manifeste : à jour / disponible / requise, pas de rétrogradation) **+ vérification d'intégrité SHA-256** (`UpdateIntegrityVerifier`, comparaison en temps constant, intégrité ≠ authenticité) **+ validation du manifeste** (`ReleaseManifestValidator` : min ≤ dernière, URL absolue HTTPS, SHA-256 bien formé) **+ orchestration** (`UpdatePlanner` : valider avant de faire confiance, proposer/exiger, jamais silencieux) | 🟡 décision + intégrité + manifeste + orchestration testés ; téléchargement + signature Authenticode + installateur 🔲 | 17 |
