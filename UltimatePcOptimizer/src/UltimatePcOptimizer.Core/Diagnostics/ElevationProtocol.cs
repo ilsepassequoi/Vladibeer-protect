@@ -136,4 +136,68 @@ public static class ElevationProtocol
 
         return new ElevationValidation(problems.Count == 0, problems);
     }
+
+    public static string SerializeResult(ElevatedBatchResult result)
+    {
+        ArgumentNullException.ThrowIfNull(result);
+        return JsonSerializer.Serialize(result, Options);
+    }
+
+    /// <summary>
+    /// Désérialise de façon DÉFENSIVE le résultat renvoyé par l'assistant élevé. Contrairement à
+    /// <see cref="Deserialize"/> (qui relit NOS propres données), ceci lit la sortie d'un processus
+    /// séparé et privilégié : une charge malformée (JSON invalide ou issue inconnue) ne doit jamais
+    /// faire planter l'application — on renvoie alors <c>null</c>, à traiter comme un échec.
+    /// </summary>
+    public static ElevatedBatchResult? DeserializeResult(string json)
+    {
+        ArgumentNullException.ThrowIfNull(json);
+        try
+        {
+            return JsonSerializer.Deserialize<ElevatedBatchResult>(json, Options);
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Contrôle STRUCTUREL d'un résultat avant de le réconcilier (<see cref="ElevatedResultReconciler"/>) :
+    /// schéma reconnu, au moins une issue, et pour chaque issue un identifiant de règle, une issue connue
+    /// et pas de doublon d'identifiant (qui rendrait la correspondance ambiguë). Cela ne juge pas si les
+    /// issues correspondent aux opérations demandées — c'est le rôle de la réconciliation.
+    /// </summary>
+    public static ElevationValidation ValidateResult(ElevatedBatchResult result)
+    {
+        ArgumentNullException.ThrowIfNull(result);
+
+        var problems = new List<string>();
+
+        if (result.Schema != ElevatedBatchRequest.CurrentSchema)
+            problems.Add($"Schéma inattendu : « {result.Schema} » (attendu « {ElevatedBatchRequest.CurrentSchema} »).");
+
+        if (result.Results is null || result.Results.Count == 0)
+        {
+            problems.Add("Résultat vide : aucune issue rapportée.");
+        }
+        else
+        {
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            var flaggedDuplicates = new HashSet<string>(StringComparer.Ordinal);
+            for (int i = 0; i < result.Results.Count; i++)
+            {
+                var r = result.Results[i];
+                if (string.IsNullOrWhiteSpace(r.RuleId))
+                    problems.Add($"Issue {i} : identifiant de règle manquant.");
+                else if (!seen.Add(r.RuleId) && flaggedDuplicates.Add(r.RuleId))
+                    problems.Add($"Identifiant de règle en double : « {r.RuleId} » (correspondance ambiguë).");
+
+                if (!Enum.IsDefined(r.Outcome))
+                    problems.Add($"Issue {i} : issue inconnue ({(int)r.Outcome}).");
+            }
+        }
+
+        return new ElevationValidation(problems.Count == 0, problems);
+    }
 }
