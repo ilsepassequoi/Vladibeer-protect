@@ -108,6 +108,7 @@ l'inventaire (fiche 20), l'usage en temps réel côté Windows 🔲)**.
 | 64/66 | Profil par jeu : désactivation des optimisations plein écran (réversible) | 🟡 (1ʳᵉ règle livrée) |
 | 67 | Limitation FPS et régularité | ✅ (conseil guidé basé sur la fréquence écran) |
 | compl. | Latence d'entrée souris (taux de scrutation) | 🟡 (`MouseInputAdvisor` : à partir du taux en Hz, verdict Bas / Correct / Bon / Rendements décroissants — conseille 500–1000 Hz, marginal au-delà ; guidé (logiciel de la souris), cadré en latence d'entrée jamais en FPS ; calcul testé, lecture du taux côté Windows 🔲) |
+| compl. | Accélération souris (« Améliorer la précision du pointeur ») | 🟡 (`PointerPrecisionAdvisor` : déjà désactivée → rien à faire ; active en compétition/mixte → désactivation conseillée (déplacement 1:1, mémoire musculaire) ; active ailleurs → choix personnel. Guidé et réversible (paramètres de souris Windows), cadré en constance de visée jamais en FPS ; calcul testé, lecture de l'état côté Windows 🔲) |
 | 69 | Restauration par jeu | 🟡 (sélection par jeu `GameProfileScope` — sauvegardes/recommandations filtrées par identifiant de jeu avec frontière sur le point, liste des jeux restaurables ✅ et testée ; bouton dédié par jeu dans l'UI 🔲) |
 | 65 | Modes de rendu | 🟡 (conseil guidé `GameRenderModeRule` : plein écran exclusif + V-Sync désactivée en jeu, sourcé sur les jeux détectés, jamais automatisé ni touchant les fichiers de jeu/anti-triche — fiche 68) |
 | 70 | Validation en conditions réelles | 🔲 |
@@ -158,7 +159,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 00/101 | Comparaison d'instantanés de réglages (avant → après) | ✅ (`TuningSnapshotComparer` : liste exactement les clés dont la valeur a changé — Modifiée / Apparue / Disparue, triées, avec « avant » et « après » ; sert à montrer précisément un lot d'optimisations et à vérifier qu'une restauration a bien remis les valeurs d'origine ; logique pure testée, ne lit ni n'écrit le système) |
 | 101 | Vérification d'une restauration | ✅ (`RestoreVerifier` : par sauvegarde, verdict Restaurée / Non restaurée / Inattendue / Non vérifiable en comparant la valeur relue à l'origine ET à la valeur appliquée — distingue « encore appliquée » d'« une valeur tierce » ; prudent sur les valeurs non lisibles (pas de faux positif) ; bilan chiffré ; logique pure testée) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (570 tests du moteur, verts, + invariants du catalogue de règles) |
+| 103 | Tests unitaires et intégration | ✅ (582 tests du moteur, verts, + invariants du catalogue de règles) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
