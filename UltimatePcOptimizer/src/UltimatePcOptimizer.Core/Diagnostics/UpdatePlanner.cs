@@ -15,7 +15,10 @@ public enum UpdatePlanAction
     RequireUpdate,
 
     /// <summary>Le manifeste est invalide : on ne propose aucune mise à jour (sécurité).</summary>
-    BlockedInvalidManifest
+    BlockedInvalidManifest,
+
+    /// <summary>La machine ne peut pas exécuter le paquet (architecture ou build Windows) : non proposé.</summary>
+    BlockedIncompatible
 }
 
 /// <summary>
@@ -72,10 +75,43 @@ public static class UpdatePlanner
 
         return new UpdatePlan(action, decision, manifestValidation, summary);
     }
+
+    /// <summary>
+    /// Même décision, en tenant compte de l'éligibilité de la machine (fiches 15/17) : un paquet que
+    /// la machine ne peut pas exécuter (architecture ou build Windows) n'est JAMAIS proposé, même si
+    /// une version plus récente existe. Si le paquet est éligible mais s'exécutera en émulation, le
+    /// résumé le signale. Les faits machine et les exigences du paquet viennent de Windows 🔲.
+    /// </summary>
+    public static UpdatePlan Plan(
+        AppVersion current, ReleaseManifest manifest, MachineTarget machine, PackageRequirements requirements)
+    {
+        if (machine is null) throw new ArgumentNullException(nameof(machine));
+        if (requirements is null) throw new ArgumentNullException(nameof(requirements));
+
+        var basePlan = Plan(current, manifest);
+
+        // L'éligibilité n'entre en jeu que si, par ailleurs, une mise à jour serait proposée.
+        if (!basePlan.ShouldProceed)
+            return basePlan;
+
+        var eligibility = UpdateEligibilityGate.Evaluate(machine, requirements);
+        if (!eligibility.Eligible)
+        {
+            return new UpdatePlan(
+                UpdatePlanAction.BlockedIncompatible,
+                basePlan.Decision,
+                basePlan.ManifestValidation,
+                "Mise à jour non proposée pour cette machine. " + eligibility.Summary + " Rien n'est téléchargé.");
+        }
+
+        return eligibility.RunsEmulated
+            ? basePlan with { Summary = basePlan.Summary + " Note : ce paquet s'exécutera en émulation sur cette machine." }
+            : basePlan;
+    }
 }
 
-/// <summary>Résultat de <see cref="UpdatePlanner.Plan"/>.</summary>
-/// <param name="Action">None / OfferOptional / RequireUpdate / BlockedInvalidManifest.</param>
+/// <summary>Résultat de <c>UpdatePlanner.Plan</c>.</summary>
+/// <param name="Action">None / OfferOptional / RequireUpdate / BlockedInvalidManifest / BlockedIncompatible.</param>
 /// <param name="Decision">La décision de version sous-jacente (pour information).</param>
 /// <param name="ManifestValidation">Le résultat de validation du manifeste.</param>
 /// <param name="Summary">Phrase honnête prête à afficher.</param>
