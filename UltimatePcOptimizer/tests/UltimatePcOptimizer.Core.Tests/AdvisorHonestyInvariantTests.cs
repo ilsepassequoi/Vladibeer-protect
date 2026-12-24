@@ -154,6 +154,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var media in new[] { "NVMe", "SSD", "HDD", "unspecified" })
             yield return GameDriveMediaAdvisor.Assess(media).Guidance;
 
+        // Goulot GPU/CPU (note)
+        foreach (var cap in new[] { true, false })
+            foreach (var (cpu, gpu) in new[] { (50.0, 99.0), (90.0, 70.0), (40.0, 60.0), (95.0, 95.0) })
+                yield return GpuCpuBoundAnalyzer.Assess(cpu, gpu, cap).Note;
+
         // Fraîcheur du point de restauration
         var now = new DateTimeOffset(2026, 12, 24, 12, 0, 0, TimeSpan.Zero);
         foreach (var applying in new[] { true, false })
