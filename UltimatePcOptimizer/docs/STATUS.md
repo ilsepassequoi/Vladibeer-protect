@@ -143,6 +143,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 |---|---|---|
 | 81 | Audit réseau initial | ✅ (service de mesure + constats) |
 | 84 | Ping / gigue / pertes | ✅ (méthode documentée, serveurs identifiés ; + verdict global compétitif `ConnectionQualityGrader` : note Excellente→Médiocre = pire des trois dimensions, seuils alignés sur les constats) |
+| 84/85 | Préparation réseau (synthèse) | ✅ (`NetworkReadinessReport` ✅ et testé : compose la qualité de connexion (fiche 84) ET le bufferbloat (fiche 85) en UN verdict Prête / Utilisable / Limite / Pas prête + UNE action prioritaire ; le verdict suit le PIRE des deux axes — une latence à vide excellente mais un bufferbloat catastrophique n'est pas « prête » ; l'étape vise le problème dominant (bufferbloat → SQM routeur ; sinon pire sous-axe qualité : pertes > gigue > latence) ; le scénario oriente la formulation (compétition → régularité, streaming → débit montant), jamais le verdict ; cadré en latence/gigue/pertes, jamais en FPS, n'applique rien) |
 | 85 | Bufferbloat et saturation de ligne | ✅ (latence à vide vs sous charge, note A→F) |
 | 86 | DNS et résolution | ✅ (temps + échec) |
 | 87/88 | Débit montant pour le streaming | 🟡 (`UploadHeadroomAdvisor` : à partir du débit montant **mesuré** et du débit choisi, verdict Confortable / Juste / Insuffisant + débit vidéo max confortable sur la ligne — audio et surcoût réseau comptés, formulation honnête : débit partagé, test = instantané, filaire conseillé ; calcul testé. La mesure réelle du débit montant reste côté Windows 🔲) |
@@ -172,7 +173,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 00/101 | Comparaison d'instantanés de réglages (avant → après) | ✅ (`TuningSnapshotComparer` : liste exactement les clés dont la valeur a changé — Modifiée / Apparue / Disparue, triées, avec « avant » et « après » ; sert à montrer précisément un lot d'optimisations et à vérifier qu'une restauration a bien remis les valeurs d'origine ; logique pure testée, ne lit ni n'écrit le système) |
 | 101 | Vérification d'une restauration | ✅ (`RestoreVerifier` : par sauvegarde, verdict Restaurée / Non restaurée / Inattendue / Non vérifiable en comparant la valeur relue à l'origine ET à la valeur appliquée — distingue « encore appliquée » d'« une valeur tierce » ; prudent sur les valeurs non lisibles (pas de faux positif) ; bilan chiffré ; logique pure testée) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (1014 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers) |
+| 103 | Tests unitaires et intégration | ✅ (1028 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
