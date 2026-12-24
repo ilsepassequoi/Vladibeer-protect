@@ -159,6 +159,15 @@ public class AdvisorHonestyInvariantTests
             foreach (var (cpu, gpu) in new[] { (50.0, 99.0), (90.0, 70.0), (40.0, 60.0), (95.0, 95.0) })
                 yield return GpuCpuBoundAnalyzer.Assess(cpu, gpu, cap).Note;
 
+        // Conflits d'overlays en jeu
+        foreach (var procs in new[]
+        {
+            new[] { "valorant.exe" },
+            new[] { "Discord.exe" },
+            new[] { "RTSS.exe", "Discord.exe", "MSIAfterburner.exe" }
+        })
+            yield return OverlayConflictAdvisor.Assess(procs).Guidance;
+
         // Fraîcheur du point de restauration
         var now = new DateTimeOffset(2026, 12, 24, 12, 0, 0, TimeSpan.Zero);
         foreach (var applying in new[] { true, false })
