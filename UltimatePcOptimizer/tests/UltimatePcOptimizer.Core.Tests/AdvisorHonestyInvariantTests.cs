@@ -168,6 +168,10 @@ public class AdvisorHonestyInvariantTests
         })
             yield return OverlayConflictAdvisor.Assess(procs).Guidance;
 
+        // Latence DPC
+        foreach (var us in new[] { 120.0, 700.0, 1500.0, 5000.0, 0.0 })
+            yield return DpcLatencyAdvisor.Assess(us).Advice;
+
         // Fraîcheur du point de restauration
         var now = new DateTimeOffset(2026, 12, 24, 12, 0, 0, TimeSpan.Zero);
         foreach (var applying in new[] { true, false })
