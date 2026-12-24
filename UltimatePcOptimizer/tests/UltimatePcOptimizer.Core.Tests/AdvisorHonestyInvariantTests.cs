@@ -172,6 +172,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var us in new[] { 120.0, 700.0, 1500.0, 5000.0, 0.0 })
             yield return DpcLatencyAdvisor.Assess(us).Advice;
 
+        // Résolution du minuteur / horloge de plateforme
+        foreach (var forced in new[] { true, false })
+            foreach (var ms in new[] { 15.6, 1.0, 0.0 })
+                yield return TimerResolutionAdvisor.Assess(ms, forced, UsageScenario.Competitive).Advice;
+
         // Fraîcheur du point de restauration
         var now = new DateTimeOffset(2026, 12, 24, 12, 0, 0, TimeSpan.Zero);
         foreach (var applying in new[] { true, false })
