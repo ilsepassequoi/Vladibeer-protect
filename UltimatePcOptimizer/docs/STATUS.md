@@ -68,6 +68,12 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 ## E. CPU/GPU/mémoire/stockage/refroidissement (40–52)
 Majoritairement 🔲. Socle présent : détection matérielle (fiches 19–22), règle de
 pression mémoire (44, ✅), constat mémoire simple canal (21, ✅ constat + conseil guidé),
+**conseil de capacité mémoire (21/44, ✅ `MemoryCapacityAdvisor` : d'après la RAM installée et le scénario,
+verdict Juste / Suffisante / Confortable / Large / Inconnue — seuils dépendants du scénario (base 16 Gio
+pour le jeu, 32 Gio pour le streaming car jeu + OBS + navigateur + chat) ; distinct de la pression mémoire
+temps réel ; honnête — cadré en PAGINATION et à-coups quand la RAM est pleine, jamais en gain de FPS,
+purement informatif (l'app n'ajoute pas de RAM), capacité inconnue → inconnue ; arrondi au Gio nominal,
+calcul testé)**,
 règle SMART (46, ✅ constat ; **interprétation du statut `SmartStatusInterpreter`** ✅ et testée : traduit la chaîne de statut SMART brute — « OK », « Pred Fail », « Degraded », booléen de prédiction — en état Sain / Avertissement / Échec / Inconnu + conseil ; normalise les orthographes courantes, priorité au plus grave ; honnête — un échec dit « SAUVEGARDER IMMÉDIATEMENT », l'app ne touche jamais au disque, un statut vide/non reconnu → inconnu, jamais un faux « sain », aucun FPS), **état TRIM (47, ✅ constat + réactivation guidée)** et
 **conseil SSD pour les jeux (✅ `StorageMediaRule` : quand un HDD mécanique héberge des jeux,
 recommandation guidée de les placer sur SSD/NVMe — formulation honnête : gain sur les temps de
@@ -180,7 +186,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 00/101 | Comparaison d'instantanés de réglages (avant → après) | ✅ (`TuningSnapshotComparer` : liste exactement les clés dont la valeur a changé — Modifiée / Apparue / Disparue, triées, avec « avant » et « après » ; sert à montrer précisément un lot d'optimisations et à vérifier qu'une restauration a bien remis les valeurs d'origine ; logique pure testée, ne lit ni n'écrit le système) |
 | 101 | Vérification d'une restauration | ✅ (`RestoreVerifier` : par sauvegarde, verdict Restaurée / Non restaurée / Inattendue / Non vérifiable en comparant la valeur relue à l'origine ET à la valeur appliquée — distingue « encore appliquée » d'« une valeur tierce » ; prudent sur les valeurs non lisibles (pas de faux positif) ; bilan chiffré ; logique pure testée) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (1081 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers) |
+| 103 | Tests unitaires et intégration | ✅ (1099 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
