@@ -78,6 +78,13 @@ règle SMART (46, ✅ constat ; **interprétation du statut `SmartStatusInterpre
 **conseil SSD pour les jeux (✅ `StorageMediaRule` : quand un HDD mécanique héberge des jeux,
 recommandation guidée de les placer sur SSD/NVMe — formulation honnête : gain sur les temps de
 chargement et le micro-saccadage de streaming d'assets, pas sur le FPS soutenu ; jamais imposé)**.
+Complément en LECTURE : **`GameDriveMediaAdvisor`** ✅ et testé — classe le type de média (NVMe / SSD /
+HDD / Inconnu, à partir des chaînes constructeur OU des codes numériques MSFT_PhysicalDisk 3/4/5) et rend
+un VERDICT pour tout disque de jeu : Idéal (NVMe) / Bon (SSD) / Amélioration conseillée (HDD) / Inconnu —
+là où `StorageMediaRule` ne déclenche une recommandation que pour le HDD, l'advisor donne aussi la lecture
+positive « SSD très bon » / « NVMe idéal » et expose un `Classify` réutilisable ; honnête — passer sur SSD
+améliore le CONFORT (chargements, saccades de streaming) pas le FPS soutenu, le gain NVMe vs SSD SATA est
+marginal, déplacement guidé, média inconnu → inconnu.
 Côté thermique, **évaluation de la marge (✅ `ThermalHeadroomAssessor` : à partir d'une
 température mesurée et du point de throttling du composant, verdict Frais / Tiède / Chaud /
 Throttling + marge en °C ; actions de refroidissement guidées, jamais automatisées ; calcul
@@ -206,7 +213,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 00/101 | Comparaison d'instantanés de réglages (avant → après) | ✅ (`TuningSnapshotComparer` : liste exactement les clés dont la valeur a changé — Modifiée / Apparue / Disparue, triées, avec « avant » et « après » ; sert à montrer précisément un lot d'optimisations et à vérifier qu'une restauration a bien remis les valeurs d'origine ; logique pure testée, ne lit ni n'écrit le système) |
 | 101 | Vérification d'une restauration | ✅ (`RestoreVerifier` : par sauvegarde, verdict Restaurée / Non restaurée / Inattendue / Non vérifiable en comparant la valeur relue à l'origine ET à la valeur appliquée — distingue « encore appliquée » d'« une valeur tierce » ; prudent sur les valeurs non lisibles (pas de faux positif) ; bilan chiffré ; logique pure testée) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (1276 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers) |
+| 103 | Tests unitaires et intégration | ✅ (1300 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |

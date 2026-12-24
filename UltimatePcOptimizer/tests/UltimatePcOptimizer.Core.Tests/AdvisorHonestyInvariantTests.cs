@@ -150,6 +150,10 @@ public class AdvisorHonestyInvariantTests
             foreach (var kbps in new[] { 48, 96, 128, 160, 256, 384 })
                 yield return StreamAudioBitrateAdvisor.Assess(kbps, content).Guidance;
 
+        // Support de stockage des jeux
+        foreach (var media in new[] { "NVMe", "SSD", "HDD", "unspecified" })
+            yield return GameDriveMediaAdvisor.Assess(media).Guidance;
+
         // Fraîcheur du point de restauration
         var now = new DateTimeOffset(2026, 12, 24, 12, 0, 0, TimeSpan.Zero);
         foreach (var applying in new[] { true, false })
