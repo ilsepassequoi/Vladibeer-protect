@@ -210,6 +210,11 @@ public class AdvisorHonestyInvariantTests
                 foreach (var sc in new[] { UsageScenario.Competitive, UsageScenario.Mixed, UsageScenario.Streaming, UsageScenario.General })
                     yield return BacklightStrobingAdvisor.Advise(sup, vrr, sc).Advice;
 
+        // Interruption Windows Update (heures d'activité)
+        foreach (var active in new[] { true, false })
+            foreach (var sc in new[] { UsageScenario.Competitive, UsageScenario.Streaming, UsageScenario.Mixed, UsageScenario.General })
+                yield return WindowsUpdateInterruptionAdvisor.Advise(active, sc).Advice;
+
         // Bande passante du lien écran
         foreach (var link in new[] { DisplayLinkStandard.Hdmi14, DisplayLinkStandard.Hdmi20, DisplayLinkStandard.Hdmi21, DisplayLinkStandard.DisplayPort14, DisplayLinkStandard.Unknown })
             foreach (var (w, h, hz) in new[] { (3840, 2160, 144.0), (2560, 1440, 144.0), (1920, 1080, 240.0) })

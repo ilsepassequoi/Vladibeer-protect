@@ -59,6 +59,7 @@ public class AdvisorCatalogGuardTests
         "TimerResolutionAdvisor",
         "UploadHeadroomAdvisor",
         "VramCapacityAdvisor",
+        "WindowsUpdateInterruptionAdvisor",
         "VramHeadroomAdvisor",
         "WifiLinkAdvisor"
     };
