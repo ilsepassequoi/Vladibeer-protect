@@ -35,6 +35,7 @@ public class AdvisorCatalogGuardTests
         "GameDriveMediaAdvisor",
         "IntegrityCheckAdvisor",
         "MemoryCapacityAdvisor",
+        "MonitorOverdriveAdvisor",
         "MouseInputAdvisor",
         "NagleAdvisor",
         "NetworkAdapterTuningAdvisor",
