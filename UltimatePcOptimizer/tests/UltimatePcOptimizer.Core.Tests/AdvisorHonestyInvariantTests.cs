@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UltimatePcOptimizer.Core.Diagnostics;
 using UltimatePcOptimizer.Core.Rules;
@@ -92,7 +93,69 @@ public class AdvisorHonestyInvariantTests
             foreach (var (h, f) in new[] { (1080, 60), (720, 30) })
                 foreach (var budget in new[] { 1500, 4000, 9000 })
                     yield return StreamOutputDownscaleAdvisor.Advise(h, f, platform, budget).Advice;
+
+        // Capacité mémoire
+        foreach (var s in Scenarios)
+            foreach (var bytes in new[] { 0L, Gib(4), Gib(8), Gib(16), Gib(32), Gib(64) })
+                yield return MemoryCapacityAdvisor.Assess(bytes, s).Guidance;
+
+        // Adéquation des cœurs CPU
+        foreach (var s in Scenarios)
+            foreach (var cores in new[] { 0, 2, 4, 6, 8, 16 })
+                yield return CpuCoreAdvisor.Assess(cores, cores * 2, s).Guidance;
+
+        // Capacité VRAM
+        foreach (var res in new[] { TargetResolution.P1080, TargetResolution.P1440, TargetResolution.P2160, TargetResolution.Unknown })
+            foreach (var bytes in new[] { 0L, Gib(2), Gib(4), Gib(8), Gib(12), Gib(16) })
+                yield return VramCapacityAdvisor.Assess(bytes, res).Guidance;
+
+        // Projection du bénéfice d'un nettoyage
+        foreach (var (free, total, recl) in new[] { (5.0, 500.0, 80.0), (5.0, 500.0, 40.0), (5.0, 500.0, 3.0), (100.0, 500.0, 10.0), (50.0, 500.0, 40.0) })
+            yield return CleanupBenefitProjector.Project(free, total, recl).Summary;
+
+        // Synthèse de capacité matérielle
+        foreach (var s in Scenarios)
+        {
+            var mem = MemoryCapacityAdvisor.Assess(Gib(8), s);
+            var cpu = CpuCoreAdvisor.Assess(6, 12, s);
+            var vram = VramCapacityAdvisor.Assess(Gib(8), TargetResolution.P1440);
+            yield return HardwareCapacityReport.Evaluate(mem, cpu, vram).Summary;
+        }
+
+        // Adéquation de la fréquence d'écran
+        foreach (var s in Scenarios)
+            foreach (var hz in new[] { 0, 60, 75, 120, 144, 165, 240, 360 })
+                yield return RefreshRateAdvisor.Assess(hz, s).Guidance;
+
+        // Plan d'alimentation
+        foreach (var s in Scenarios)
+            foreach (var plan in new[] { PowerPlanKind.PowerSaver, PowerPlanKind.Balanced, PowerPlanKind.HighPerformance, PowerPlanKind.Ultimate, PowerPlanKind.Unknown })
+                foreach (var battery in new[] { true, false })
+                    yield return PowerPlanAdvisor.Assess(plan, s, battery).Guidance;
+
+        // Synthèse de la chaîne d'entrée (résumé + actions)
+        foreach (var poll in new[] { MousePollingVerdict.TooLow, MousePollingVerdict.Acceptable, MousePollingVerdict.Good, MousePollingVerdict.DiminishingReturns })
+            foreach (var ptr in new[] { PointerPrecisionVerdict.AlreadyDisabled, PointerPrecisionVerdict.DisableRecommended, PointerPrecisionVerdict.OptionalPreference })
+            {
+                var report = InputLatencyReport.Evaluate(
+                    new MouseInputAdvice(poll, 500, false, "x"),
+                    new PointerPrecisionAdvice(ptr, false, "x"));
+                yield return report.Summary;
+                foreach (var action in report.Actions)
+                    yield return action;
+            }
+
+        // Fraîcheur du point de restauration
+        var now = new DateTimeOffset(2026, 12, 24, 12, 0, 0, TimeSpan.Zero);
+        foreach (var applying in new[] { true, false })
+            foreach (var hoursAgo in new int?[] { null, 2, 48, 240 })
+            {
+                var last = hoursAgo is null ? (DateTimeOffset?)null : now.AddHours(-hoursAgo.Value);
+                yield return RestorePointAdvisor.Assess(last, now, applying).Guidance;
+            }
     }
+
+    private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
 
     [Fact]
     public void No_guided_advisor_promises_an_fps_figure()
