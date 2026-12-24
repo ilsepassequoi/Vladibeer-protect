@@ -23,6 +23,7 @@ public class AdvisorCatalogGuardTests
         "AccessibilityShortcutAdvisor",
         "AdaptiveSyncAdvisor",
         "AudioExclusiveModeAdvisor",
+        "BacklightStrobingAdvisor",
         "ComponentStoreAdvisor",
         "ConnectionMediumAdvisor",
         "ColorRangeAdvisor",
