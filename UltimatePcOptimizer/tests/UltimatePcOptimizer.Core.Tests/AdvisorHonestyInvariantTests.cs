@@ -182,6 +182,10 @@ public class AdvisorHonestyInvariantTests
             foreach (var sc in new[] { UsageScenario.Streaming, UsageScenario.Competitive, UsageScenario.General })
                 yield return AudioExclusiveModeAdvisor.Advise(allowed, sc).Advice;
 
+        // Raccourcis d'accessibilité interruptifs
+        foreach (var (s, f, t) in new[] { (false, false, false), (true, false, false), (true, true, true) })
+            yield return AccessibilityShortcutAdvisor.Assess(s, f, t).Advice;
+
         // Bande passante du lien écran
         foreach (var link in new[] { DisplayLinkStandard.Hdmi14, DisplayLinkStandard.Hdmi20, DisplayLinkStandard.Hdmi21, DisplayLinkStandard.DisplayPort14, DisplayLinkStandard.Unknown })
             foreach (var (w, h, hz) in new[] { (3840, 2160, 144.0), (2560, 1440, 144.0), (1920, 1080, 240.0) })
