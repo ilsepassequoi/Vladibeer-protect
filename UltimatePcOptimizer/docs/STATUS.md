@@ -75,7 +75,14 @@ chargement et le micro-saccadage de streaming d'assets, pas sur le FPS soutenu ;
 Côté thermique, **évaluation de la marge (✅ `ThermalHeadroomAssessor` : à partir d'une
 température mesurée et du point de throttling du composant, verdict Frais / Tiède / Chaud /
 Throttling + marge en °C ; actions de refroidissement guidées, jamais automatisées ; calcul
-testé — la mesure réelle du capteur reste côté Windows 🔲)**. Côté alimentation portable,
+testé — la mesure réelle du capteur reste côté Windows 🔲)** ; **tendance thermique dans le temps
+(✅ `ThermalTrendAnalyzer` : là où l'évaluation de marge juge un instantané, celui-ci analyse une
+FENÊTRE de mesures — pic passager vs chaleur SOUTENUE — verdict Données insuffisantes / Stable frais /
+Pics occasionnels / Chaleur soutenue / Throttling ; compte les mesures chaudes et au throttling, repère
+une tendance à la hausse (médiane 1ʳᵉ vs 2ᵉ moitié), rapporte pic et marge minimale ; seuils documentés
+(soutenu ≥ 20 % de la fenêtre, hausse ≥ 5 °C) ; honnête : la fenêtre décrit la période mesurée, aucune
+cause certaine, aucun FPS, refroidissement guidé ; calcul testé, mesure du capteur côté Windows 🔲)**.
+Côté alimentation portable,
 **conseil de source d'alimentation (✅ `PowerSourceAdvisor` : PC fixe → sans objet ; portable sur
 secteur → idéal ; portable sur batterie → branchement conseillé car Windows/firmware brident la
 puissance CPU/GPU sur batterie, d'où des fréquences soutenues plus basses — honnête : pas un gain
@@ -173,7 +180,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 00/101 | Comparaison d'instantanés de réglages (avant → après) | ✅ (`TuningSnapshotComparer` : liste exactement les clés dont la valeur a changé — Modifiée / Apparue / Disparue, triées, avec « avant » et « après » ; sert à montrer précisément un lot d'optimisations et à vérifier qu'une restauration a bien remis les valeurs d'origine ; logique pure testée, ne lit ni n'écrit le système) |
 | 101 | Vérification d'une restauration | ✅ (`RestoreVerifier` : par sauvegarde, verdict Restaurée / Non restaurée / Inattendue / Non vérifiable en comparant la valeur relue à l'origine ET à la valeur appliquée — distingue « encore appliquée » d'« une valeur tierce » ; prudent sur les valeurs non lisibles (pas de faux positif) ; bilan chiffré ; logique pure testée) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (1042 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers) |
+| 103 | Tests unitaires et intégration | ✅ (1055 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
