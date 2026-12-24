@@ -25,6 +25,7 @@ public class AdvisorCatalogGuardTests
         "AudioExclusiveModeAdvisor",
         "ComponentStoreAdvisor",
         "ConnectionMediumAdvisor",
+        "ColorRangeAdvisor",
         "CpuCoreAdvisor",
         "DiskSpaceAdvisor",
         "DisplayLinkBandwidthAdvisor",
