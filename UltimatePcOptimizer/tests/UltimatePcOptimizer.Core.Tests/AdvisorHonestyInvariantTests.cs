@@ -145,6 +145,11 @@ public class AdvisorHonestyInvariantTests
                     yield return action;
             }
 
+        // Débit audio de streaming
+        foreach (var content in new[] { AudioContentType.VoiceOnly, AudioContentType.GameAndVoice, AudioContentType.MusicFocused })
+            foreach (var kbps in new[] { 48, 96, 128, 160, 256, 384 })
+                yield return StreamAudioBitrateAdvisor.Assess(kbps, content).Guidance;
+
         // Fraîcheur du point de restauration
         var now = new DateTimeOffset(2026, 12, 24, 12, 0, 0, TimeSpan.Zero);
         foreach (var applying in new[] { true, false })
