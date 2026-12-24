@@ -108,7 +108,11 @@ que d'afficher un volume brut : Franchit vers confortable / Améliore le verdict
 honnête — si le gain ne change pas le verdict, le dit franchement et oriente vers la désinstallation ou le
 déplacement de jeux, ne survend pas, jamais de FPS ; volume récupérable réel et suppression côté Windows 🔲,
 calcul testé)**. Les analyses en charge, VRAM,
-pilotes chipset/USB restent à implémenter.
+pilotes chipset/USB restent à implémenter. **Synthèse de capacité matérielle (✅ `HardwareCapacityReport`,
+section E : compose PUREMENT les trois conseils de capacité — mémoire, cœurs CPU, VRAM — en un verdict global
+par « maillon faible » : Prêt / Convenable / Juste / Indéterminé, avec l'axe le plus juste nommé ; honnête —
+le verdict global est celui de l'axe le plus juste (pas de compensation), un axe non situé est signalé plutôt
+que supposé bon, aucun axe connu → indéterminé, aucun gain de FPS ; calcul testé).**
 
 ## F. NVIDIA, affichage, pilotes (53–62)
 🔲 sauf page NVIDIA honnête (53, ✅ GPU détecté + disponibilité expliquée), **détection d'un pilote ancien
@@ -192,7 +196,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 00/101 | Comparaison d'instantanés de réglages (avant → après) | ✅ (`TuningSnapshotComparer` : liste exactement les clés dont la valeur a changé — Modifiée / Apparue / Disparue, triées, avec « avant » et « après » ; sert à montrer précisément un lot d'optimisations et à vérifier qu'une restauration a bien remis les valeurs d'origine ; logique pure testée, ne lit ni n'écrit le système) |
 | 101 | Vérification d'une restauration | ✅ (`RestoreVerifier` : par sauvegarde, verdict Restaurée / Non restaurée / Inattendue / Non vérifiable en comparant la valeur relue à l'origine ET à la valeur appliquée — distingue « encore appliquée » d'« une valeur tierce » ; prudent sur les valeurs non lisibles (pas de faux positif) ; bilan chiffré ; logique pure testée) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (1159 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers) |
+| 103 | Tests unitaires et intégration | ✅ (1170 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
