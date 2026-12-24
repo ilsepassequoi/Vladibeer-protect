@@ -133,7 +133,15 @@ Windows/pilote 🔲)**. Également, **conseil de marge VRAM (✅ `VramHeadroomAd
 Faible / Saturée selon le pourcentage de VRAM utilisé (faible ≥ 85 %, saturée ≥ 95 %) — honnête : une
 VRAM saturée force le streaming des textures par la RAM (pop-in, micro-saccades) et le levier est de
 baisser la qualité des textures/résolution, pas un gain de FPS ; guidé, calcul testé. Le total vient de
-l'inventaire (fiche 20), l'usage en temps réel côté Windows 🔲)**.
+l'inventaire (fiche 20), l'usage en temps réel côté Windows 🔲)**. Également, **conseil d'adéquation de la
+fréquence d'écran (✅ `RefreshRateAdvisor`, fiches 23/67 : d'après la fréquence MAXIMALE de la dalle et le
+scénario, verdict Basse / Convenable / Bonne / Très élevée / Inconnue — seuils dépendants du scénario (jeu
+rapide : 144 Hz bons, 240+ très élevés ; usage général : 60 Hz convenables), le mixte rangé avec le
+compétitif ; distinct de `DisplayRefreshRule` (dalle bloquée sous sa propre fréquence) et de
+`FpsCapAdvisorRule` (limite de FPS) ; honnête — une fréquence plus élevée affiche davantage des images que
+le GPU produit déjà et baisse la latence perçue mais seulement si le GPU suit, c'est une caractéristique
+MATÉRIELLE de l'écran (non modifiable par l'app) et pas un gain de FPS en soi, fréquence ≤ 0 → inconnue ;
+calcul testé)**.
 
 ## G. Profils compétitifs Fortnite / Valorant (63–70)
 | Fiche | Sujet | État |
@@ -196,7 +204,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 00/101 | Comparaison d'instantanés de réglages (avant → après) | ✅ (`TuningSnapshotComparer` : liste exactement les clés dont la valeur a changé — Modifiée / Apparue / Disparue, triées, avec « avant » et « après » ; sert à montrer précisément un lot d'optimisations et à vérifier qu'une restauration a bien remis les valeurs d'origine ; logique pure testée, ne lit ni n'écrit le système) |
 | 101 | Vérification d'une restauration | ✅ (`RestoreVerifier` : par sauvegarde, verdict Restaurée / Non restaurée / Inattendue / Non vérifiable en comparant la valeur relue à l'origine ET à la valeur appliquée — distingue « encore appliquée » d'« une valeur tierce » ; prudent sur les valeurs non lisibles (pas de faux positif) ; bilan chiffré ; logique pure testée) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (1170 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers) |
+| 103 | Tests unitaires et intégration | ✅ (1191 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
