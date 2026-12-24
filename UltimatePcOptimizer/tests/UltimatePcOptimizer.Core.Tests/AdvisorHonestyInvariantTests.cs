@@ -182,6 +182,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var sc in new[] { UsageScenario.Streaming, UsageScenario.Competitive, UsageScenario.General })
                 yield return AudioExclusiveModeAdvisor.Advise(allowed, sc).Advice;
 
+        // Bande passante du lien écran
+        foreach (var link in new[] { DisplayLinkStandard.Hdmi14, DisplayLinkStandard.Hdmi20, DisplayLinkStandard.Hdmi21, DisplayLinkStandard.DisplayPort14, DisplayLinkStandard.Unknown })
+            foreach (var (w, h, hz) in new[] { (3840, 2160, 144.0), (2560, 1440, 144.0), (1920, 1080, 240.0) })
+                yield return DisplayLinkBandwidthAdvisor.Assess(w, h, hz, link).Advice;
+
         // Chaîne de latence locale (synthèse + actions)
         foreach (var input in new[] { InputReadiness.Ready, InputReadiness.NeedsAttention })
             foreach (var dpc in new[] { DpcLatencyVerdict.Good, DpcLatencyVerdict.Problematic, DpcLatencyVerdict.Unknown })
