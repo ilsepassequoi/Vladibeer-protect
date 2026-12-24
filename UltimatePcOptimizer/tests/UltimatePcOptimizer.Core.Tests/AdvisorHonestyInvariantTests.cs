@@ -182,6 +182,17 @@ public class AdvisorHonestyInvariantTests
             foreach (var sc in new[] { UsageScenario.Streaming, UsageScenario.Competitive, UsageScenario.General })
                 yield return AudioExclusiveModeAdvisor.Advise(allowed, sc).Advice;
 
+        // Chaîne de latence locale (synthèse + actions)
+        foreach (var input in new[] { InputReadiness.Ready, InputReadiness.NeedsAttention })
+            foreach (var dpc in new[] { DpcLatencyVerdict.Good, DpcLatencyVerdict.Problematic, DpcLatencyVerdict.Unknown })
+                foreach (var disp in new[] { RefreshAdequacy.Good, RefreshAdequacy.Low, RefreshAdequacy.Unknown })
+                {
+                    var chain = LocalLatencyChainReport.Compose(input, dpc, disp);
+                    yield return chain.Summary;
+                    foreach (var action in chain.Actions)
+                        yield return action;
+                }
+
         // Fraîcheur du point de restauration
         var now = new DateTimeOffset(2026, 12, 24, 12, 0, 0, TimeSpan.Zero);
         foreach (var applying in new[] { true, false })
