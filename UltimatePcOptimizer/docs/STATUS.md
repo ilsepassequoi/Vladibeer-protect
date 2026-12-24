@@ -38,7 +38,7 @@ seul point d'extension (une règle + une page), sans refondre l'architecture.
 | Fiche | Sujet | État |
 |---|---|---|
 | 18 | Audit initial en lecture seule | ✅ |
-| 19 | Identification CPU | ✅ (WMI Win32_Processor) |
+| 19 | Identification CPU | ✅ (WMI Win32_Processor ; **conseil d'adéquation des cœurs `CpuCoreAdvisor`** ✅ et testé : d'après les cœurs physiques et le scénario, verdict Juste / Convenable / Confortable / Large / Inconnu — seuils dépendants du scénario (base 6 cœurs pour le jeu, 8 pour le streaming car jeu + OBS + navigateur), note SMT/Hyper-Threading ; honnête — cadré en « le CPU peut devenir le goulot », jamais en gain de FPS garanti (beaucoup de jeux sont limités par le GPU), informatif, cœurs inconnus → inconnu) |
 | 20 | Identification GPU | ✅ (WMI ; VRAM/puissance via API constructeur 🔲) |
 | 21 | Identification RAM | ✅ (capacité/modules/vitesse ; + constat simple canal `MemoryChannelRule` : un seul module → conseil guidé de passage en double canal ; + conseil anti-placebo sur le fichier d'échange `PagefileAdvisor` : « géré par le système » recommandé, désactivation déconseillée) |
 | 22 | Carte mère / BIOS / Secure Boot / TPM | ✅ (lecture seule, aucun flash) |
@@ -192,7 +192,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 00/101 | Comparaison d'instantanés de réglages (avant → après) | ✅ (`TuningSnapshotComparer` : liste exactement les clés dont la valeur a changé — Modifiée / Apparue / Disparue, triées, avec « avant » et « après » ; sert à montrer précisément un lot d'optimisations et à vérifier qu'une restauration a bien remis les valeurs d'origine ; logique pure testée, ne lit ni n'écrit le système) |
 | 101 | Vérification d'une restauration | ✅ (`RestoreVerifier` : par sauvegarde, verdict Restaurée / Non restaurée / Inattendue / Non vérifiable en comparant la valeur relue à l'origine ET à la valeur appliquée — distingue « encore appliquée » d'« une valeur tierce » ; prudent sur les valeurs non lisibles (pas de faux positif) ; bilan chiffré ; logique pure testée) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) |
-| 103 | Tests unitaires et intégration | ✅ (1112 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers) |
+| 103 | Tests unitaires et intégration | ✅ (1131 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
