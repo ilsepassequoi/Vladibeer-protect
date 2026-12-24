@@ -177,6 +177,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var ms in new[] { 15.6, 1.0, 0.0 })
                 yield return TimerResolutionAdvisor.Assess(ms, forced, UsageScenario.Competitive).Advice;
 
+        // Mode audio exclusif / partagé
+        foreach (var allowed in new[] { true, false })
+            foreach (var sc in new[] { UsageScenario.Streaming, UsageScenario.Competitive, UsageScenario.General })
+                yield return AudioExclusiveModeAdvisor.Advise(allowed, sc).Advice;
+
         // Fraîcheur du point de restauration
         var now = new DateTimeOffset(2026, 12, 24, 12, 0, 0, TimeSpan.Zero);
         foreach (var applying in new[] { true, false })
