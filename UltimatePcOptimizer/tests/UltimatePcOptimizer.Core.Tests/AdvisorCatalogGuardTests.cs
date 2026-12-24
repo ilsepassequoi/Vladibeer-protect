@@ -45,6 +45,7 @@ public class AdvisorCatalogGuardTests
         "PowerSourceAdvisor",
         "ProcessPriorityAdvisor",
         "RefreshRateAdvisor",
+        "ResizableBarAdvisor",
         "RestorePointAdvisor",
         "SqmShaperAdvisor",
         "StreamAudioBitrateAdvisor",

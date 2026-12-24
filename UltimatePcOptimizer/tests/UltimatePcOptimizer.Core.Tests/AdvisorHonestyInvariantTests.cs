@@ -191,6 +191,10 @@ public class AdvisorHonestyInvariantTests
             foreach (var sc in new[] { UsageScenario.Competitive, UsageScenario.Streaming, UsageScenario.General })
                 yield return FocusAssistAdvisor.Advise(on, sc).Advice;
 
+        // Resizable BAR / Smart Access Memory
+        foreach (var (gpu, en, ready) in new[] { (false, false, false), (true, true, true), (true, false, true), (true, false, false) })
+            yield return ResizableBarAdvisor.Advise(gpu, en, ready).Advice;
+
         // Bande passante du lien écran
         foreach (var link in new[] { DisplayLinkStandard.Hdmi14, DisplayLinkStandard.Hdmi20, DisplayLinkStandard.Hdmi21, DisplayLinkStandard.DisplayPort14, DisplayLinkStandard.Unknown })
             foreach (var (w, h, hz) in new[] { (3840, 2160, 144.0), (2560, 1440, 144.0), (1920, 1080, 240.0) })
