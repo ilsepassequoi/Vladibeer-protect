@@ -268,6 +268,12 @@ public class AdvisorHonestyInvariantTests
                     foreach (var downloads in new[] { 0, 30 })
                         yield return StorageSenseAdvisor.Advise(
                             new StorageSenseConfig(enabled, cadence, temp, 30, downloads)).Advice;
+
+        // Branche de pilote graphique (Game Ready / Studio)
+        foreach (var nvidia in new[] { true, false })
+            foreach (var driverBranch in new[] { DriverBranch.Unknown, DriverBranch.GameReady, DriverBranch.Studio })
+                foreach (var s in Scenarios)
+                    yield return DriverBranchAdvisor.Advise(nvidia, driverBranch, s).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

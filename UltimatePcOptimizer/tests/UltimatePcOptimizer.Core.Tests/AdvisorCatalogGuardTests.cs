@@ -33,6 +33,7 @@ public class AdvisorCatalogGuardTests
         "DisplayLinkBandwidthAdvisor",
         "DnsResolverAdvisor",
         "DpcLatencyAdvisor",
+        "DriverBranchAdvisor",
         "FocusAssistAdvisor",
         "GameDriveMediaAdvisor",
         "IntegrityCheckAdvisor",
