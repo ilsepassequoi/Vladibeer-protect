@@ -387,6 +387,12 @@ public class AdvisorHonestyInvariantTests
                 foreach (var capped in new[] { true, false })
                     foreach (var scenario in Scenarios)
                         yield return VSyncAdvisor.Advise(vrr, vsync, capped, scenario).Advice;
+
+        // Optimisations pour les jeux fenêtrés — latence/VRR/confort, par scénario
+        foreach (var available in new[] { true, false })
+            foreach (var enabled in new[] { true, false })
+                foreach (var scenario in Scenarios)
+                    yield return WindowedGameOptimizationsAdvisor.Advise(available, enabled, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
