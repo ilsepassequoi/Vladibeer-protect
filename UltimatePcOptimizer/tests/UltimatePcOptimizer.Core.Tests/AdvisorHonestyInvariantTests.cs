@@ -399,6 +399,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var assigned in new[] { true, false })
                 foreach (var scenario in Scenarios)
                     yield return GpuPreferenceAdvisor.Advise(hybrid, assigned, scenario).Advice;
+
+        // Atténuation audio de communication — mixage, pas perf, par scénario
+        foreach (var mode in new[] { CommunicationsDuckingMode.ReduceBy80, CommunicationsDuckingMode.ReduceBy50,
+                     CommunicationsDuckingMode.MuteOthers, CommunicationsDuckingMode.DoNothing })
+            foreach (var scenario in Scenarios)
+                yield return CommunicationsDuckingAdvisor.Advise(mode, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
