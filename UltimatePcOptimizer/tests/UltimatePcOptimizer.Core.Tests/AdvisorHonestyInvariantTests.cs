@@ -375,6 +375,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var disabled in new[] { true, false })
             foreach (var onBattery in new[] { true, false })
                 yield return CoreParkingAdvisor.Advise(disabled, onBattery).Advice;
+
+        // Résolution de rendu / mise à l'échelle — arbitrage netteté/cadence
+        foreach (var below in new[] { true, false })
+            foreach (var integer in new[] { true, false })
+                yield return ResolutionScalingAdvisor.Advise(below, integer).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

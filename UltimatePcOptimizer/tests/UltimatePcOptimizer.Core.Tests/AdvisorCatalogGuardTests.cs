@@ -62,6 +62,7 @@ public class AdvisorCatalogGuardTests
         "ProcessPriorityAdvisor",
         "RefreshRateAdvisor",
         "ResizableBarAdvisor",
+        "ResolutionScalingAdvisor",
         "RestorePointAdvisor",
         "SearchIndexingAdvisor",
         "ShaderCacheAdvisor",
