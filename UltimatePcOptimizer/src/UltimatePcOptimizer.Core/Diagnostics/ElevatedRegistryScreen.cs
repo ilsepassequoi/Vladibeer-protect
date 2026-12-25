@@ -8,7 +8,9 @@ public enum ElevatedScreenDecision
     /// <summary>Opération autorisée (cible de registre sanctionnée, ou opération hors périmètre registre).</summary>
     Accept,
     /// <summary>Écriture de registre visant une clé non sanctionnée : écartée avant application.</summary>
-    RefuseUnsanctionedRegistryKey
+    RefuseUnsanctionedRegistryKey,
+    /// <summary>Opération de service visant un service non sanctionné : écartée avant application (voir <see cref="ElevatedServiceScreen"/>).</summary>
+    RefuseUnsanctionedService
 }
 
 /// <summary>Filtrage d'une opération élevée.</summary>
