@@ -364,6 +364,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var running in new[] { true, false })
             foreach (var privacy in new[] { true, false })
                 yield return TelemetryServiceAdvisor.Advise(running, privacy).Advice;
+
+        // Suspension sélective USB — piloté par le symptôme, sans scénario
+        foreach (var enabled in new[] { true, false })
+            foreach (var onBattery in new[] { true, false })
+                foreach (var hiccups in new[] { true, false })
+                    yield return UsbSelectiveSuspendAdvisor.Advise(enabled, onBattery, hiccups).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
