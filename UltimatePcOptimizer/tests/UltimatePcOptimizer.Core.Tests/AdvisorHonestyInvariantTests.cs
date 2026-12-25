@@ -405,6 +405,10 @@ public class AdvisorHonestyInvariantTests
                      CommunicationsDuckingMode.MuteOthers, CommunicationsDuckingMode.DoNothing })
             foreach (var scenario in Scenarios)
                 yield return CommunicationsDuckingAdvisor.Advise(mode, scenario).Advice;
+
+        // Win32PrioritySeparation — anti-placebo, sans scénario, sur valeurs représentatives
+        foreach (var value in new[] { -1, 0, 21, 24, 38, 41, 63, 64, 255 })
+            yield return Win32PrioritySeparationAdvisor.Advise(value).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

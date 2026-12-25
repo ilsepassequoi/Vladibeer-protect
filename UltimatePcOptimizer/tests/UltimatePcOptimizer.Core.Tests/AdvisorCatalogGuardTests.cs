@@ -87,7 +87,8 @@ public class AdvisorCatalogGuardTests
         "VramHeadroomAdvisor",
         "VSyncAdvisor",
         "WifiLinkAdvisor",
-        "WindowedGameOptimizationsAdvisor"
+        "WindowedGameOptimizationsAdvisor",
+        "Win32PrioritySeparationAdvisor"
     };
 
     private static IReadOnlyCollection<string> DiscoverAdvisorNames()
