@@ -239,6 +239,27 @@ public class AdvisorHonestyInvariantTests
                 var last = hoursAgo is null ? (DateTimeOffset?)null : now.AddHours(-hoursAgo.Value);
                 yield return RestorePointAdvisor.Assess(last, now, applying).Guidance;
             }
+
+        // Fréquence d'échantillonnage audio
+        var rateSets = new[]
+        {
+            Array.Empty<AudioEndpointFormat>(),
+            new[] { new AudioEndpointFormat("S", AudioEndpointRole.Output, 48_000) },
+            new[] { new AudioEndpointFormat("S", AudioEndpointRole.Output, 44_100) },
+            new[]
+            {
+                new AudioEndpointFormat("S", AudioEndpointRole.Output, 44_100),
+                new AudioEndpointFormat("M", AudioEndpointRole.CaptureMicrophone, 48_000)
+            },
+            new[]
+            {
+                new AudioEndpointFormat("S", AudioEndpointRole.Output, 44_100),
+                new AudioEndpointFormat("M", AudioEndpointRole.CaptureMicrophone, 44_100)
+            }
+        };
+        foreach (var s in Scenarios)
+            foreach (var set in rateSets)
+                yield return AudioSampleRateAdvisor.Advise(set, s).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
