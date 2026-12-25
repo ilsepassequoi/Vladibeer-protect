@@ -16,7 +16,9 @@ public enum ElevatedScreenDecision
     /// <summary>Opération d'élément de démarrage visant un élément non sanctionné : écartée avant application (voir <see cref="ElevatedStartupItemScreen"/>).</summary>
     RefuseUnsanctionedStartupItem,
     /// <summary>Opération de plan d'alimentation visant un plan non sanctionné : écartée avant application (voir <see cref="ElevatedPowerPlanScreen"/>).</summary>
-    RefuseUnsanctionedPowerPlan
+    RefuseUnsanctionedPowerPlan,
+    /// <summary>Type de changement non reconnu (aucune garde de confinement ne le couvre) : écarté par sécurité (voir <see cref="ElevatedBatchConfinement"/>).</summary>
+    RefuseUnknownChangeKind
 }
 
 /// <summary>Filtrage d'une opération élevée.</summary>
