@@ -288,6 +288,12 @@ public class AdvisorHonestyInvariantTests
                  })
             foreach (var s in Scenarios)
                 yield return DeliveryOptimizationAdvisor.Advise(peering, s).Advice;
+
+        // HDR Windows
+        foreach (var supports in new[] { true, false })
+            foreach (var enabled in new[] { true, false })
+                foreach (var s in Scenarios)
+                    yield return HdrAdvisor.Advise(supports, enabled, s).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

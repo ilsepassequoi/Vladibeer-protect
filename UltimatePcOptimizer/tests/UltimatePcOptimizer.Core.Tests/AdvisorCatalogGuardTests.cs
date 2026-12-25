@@ -38,6 +38,7 @@ public class AdvisorCatalogGuardTests
         "DriverBranchAdvisor",
         "FocusAssistAdvisor",
         "GameDriveMediaAdvisor",
+        "HdrAdvisor",
         "IntegrityCheckAdvisor",
         "MemoryCapacityAdvisor",
         "MonitorOverdriveAdvisor",
