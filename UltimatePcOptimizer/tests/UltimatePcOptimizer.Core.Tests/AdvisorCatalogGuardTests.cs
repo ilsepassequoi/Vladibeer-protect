@@ -30,6 +30,7 @@ public class AdvisorCatalogGuardTests
         "ColorRangeAdvisor",
         "CpuAffinityAdvisor",
         "CpuCoreAdvisor",
+        "DeliveryOptimizationAdvisor",
         "DiskSpaceAdvisor",
         "DisplayLinkBandwidthAdvisor",
         "DnsResolverAdvisor",
