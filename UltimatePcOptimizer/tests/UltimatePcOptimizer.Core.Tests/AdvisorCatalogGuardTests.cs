@@ -63,6 +63,7 @@ public class AdvisorCatalogGuardTests
         "ResizableBarAdvisor",
         "RestorePointAdvisor",
         "SearchIndexingAdvisor",
+        "ShaderCacheAdvisor",
         "SpatialAudioAdvisor",
         "SqmShaperAdvisor",
         "StorageOptimizeAdvisor",

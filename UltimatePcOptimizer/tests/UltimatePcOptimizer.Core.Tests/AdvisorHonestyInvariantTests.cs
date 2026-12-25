@@ -354,6 +354,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var ssd in new[] { true, false })
             foreach (var scheduled in new[] { true, false })
                 yield return StorageOptimizeAdvisor.Advise(ssd, scheduled).Advice;
+
+        // Cache de shaders — dépannage honnête, sans scénario
+        foreach (var stutter in new[] { true, false })
+            foreach (var driverChange in new[] { true, false })
+                yield return ShaderCacheAdvisor.Advise(stutter, driverChange).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
