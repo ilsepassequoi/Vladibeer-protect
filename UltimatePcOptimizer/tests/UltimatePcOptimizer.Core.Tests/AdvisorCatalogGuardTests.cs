@@ -83,6 +83,7 @@ public class AdvisorCatalogGuardTests
         "VramCapacityAdvisor",
         "WindowsUpdateInterruptionAdvisor",
         "VramHeadroomAdvisor",
+        "VSyncAdvisor",
         "WifiLinkAdvisor"
     };
 

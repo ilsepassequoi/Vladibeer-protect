@@ -380,6 +380,13 @@ public class AdvisorHonestyInvariantTests
         foreach (var below in new[] { true, false })
             foreach (var integer in new[] { true, false })
                 yield return ResolutionScalingAdvisor.Advise(below, integer).Advice;
+
+        // V-Sync (pilote) selon VRR + plafond — déchirure/latence, par scénario
+        foreach (var vrr in new[] { true, false })
+            foreach (var vsync in new[] { true, false })
+                foreach (var capped in new[] { true, false })
+                    foreach (var scenario in Scenarios)
+                        yield return VSyncAdvisor.Advise(vrr, vsync, capped, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
