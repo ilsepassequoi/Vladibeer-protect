@@ -260,6 +260,14 @@ public class AdvisorHonestyInvariantTests
         foreach (var s in Scenarios)
             foreach (var set in rateSets)
                 yield return AudioSampleRateAdvisor.Advise(set, s).Advice;
+
+        // Assistant Stockage (Storage Sense)
+        foreach (var enabled in new[] { true, false })
+            foreach (var cadence in new[] { StorageSenseCadence.Off, StorageSenseCadence.WhenLowOnDisk, StorageSenseCadence.Monthly })
+                foreach (var temp in new[] { true, false })
+                    foreach (var downloads in new[] { 0, 30 })
+                        yield return StorageSenseAdvisor.Advise(
+                            new StorageSenseConfig(enabled, cadence, temp, 30, downloads)).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

@@ -57,6 +57,7 @@ public class AdvisorCatalogGuardTests
         "StreamKeyframeAdvisor",
         "StreamOutputDownscaleAdvisor",
         "StreamingBitrateAdvisor",
+        "StorageSenseAdvisor",
         "TimerResolutionAdvisor",
         "UploadHeadroomAdvisor",
         "VramCapacityAdvisor",
