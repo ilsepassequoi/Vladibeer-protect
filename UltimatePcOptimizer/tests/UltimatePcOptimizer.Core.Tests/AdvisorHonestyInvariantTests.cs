@@ -310,6 +310,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var enabled in new[] { true, false })
                 foreach (var s in Scenarios)
                     yield return MemoryIntegrityAdvisor.Advise(supports, enabled, s).Advice;
+
+        // Démarrage rapide (fermeture hybride) — sans dépendance au scénario
+        foreach (var enabled in new[] { true, false })
+            foreach (var dualBoot in new[] { true, false })
+                yield return FastStartupAdvisor.Advise(enabled, dualBoot).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
