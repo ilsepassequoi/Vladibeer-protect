@@ -331,6 +331,10 @@ public class AdvisorHonestyInvariantTests
         foreach (var disabled in new[] { true, false })
             foreach (var onBattery in new[] { true, false })
                 yield return PowerThrottlingAdvisor.Advise(disabled, onBattery).Advice;
+
+        // MMCSS SystemResponsiveness — anti-placebo, plage de valeurs
+        foreach (var value in new[] { -5, 0, 10, 20, 50, 100, 200 })
+            yield return MmcssResponsivenessAdvisor.Advise(value).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

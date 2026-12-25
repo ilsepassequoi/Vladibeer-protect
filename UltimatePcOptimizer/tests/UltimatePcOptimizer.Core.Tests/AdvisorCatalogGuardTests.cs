@@ -43,6 +43,7 @@ public class AdvisorCatalogGuardTests
         "IntegrityCheckAdvisor",
         "MemoryCapacityAdvisor",
         "MemoryIntegrityAdvisor",
+        "MmcssResponsivenessAdvisor",
         "MonitorOverdriveAdvisor",
         "MouseInputAdvisor",
         "MultiPlaneOverlayAdvisor",
