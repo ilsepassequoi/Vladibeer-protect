@@ -14,7 +14,9 @@ public enum ElevatedScreenDecision
     /// <summary>Opération de tâche planifiée visant une tâche non sanctionnée : écartée avant application (voir <see cref="ElevatedScheduledTaskScreen"/>).</summary>
     RefuseUnsanctionedScheduledTask,
     /// <summary>Opération d'élément de démarrage visant un élément non sanctionné : écartée avant application (voir <see cref="ElevatedStartupItemScreen"/>).</summary>
-    RefuseUnsanctionedStartupItem
+    RefuseUnsanctionedStartupItem,
+    /// <summary>Opération de plan d'alimentation visant un plan non sanctionné : écartée avant application (voir <see cref="ElevatedPowerPlanScreen"/>).</summary>
+    RefuseUnsanctionedPowerPlan
 }
 
 /// <summary>Filtrage d'une opération élevée.</summary>
