@@ -54,6 +54,7 @@ public class AdvisorCatalogGuardTests
         "PointerPrecisionAdvisor",
         "PowerPlanAdvisor",
         "PowerSourceAdvisor",
+        "PowerThrottlingAdvisor",
         "ProcessPriorityAdvisor",
         "RefreshRateAdvisor",
         "ResizableBarAdvisor",

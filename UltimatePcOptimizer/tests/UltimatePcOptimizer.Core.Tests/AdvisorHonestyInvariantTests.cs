@@ -326,6 +326,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var ssd in new[] { true, false })
                 foreach (var thrashing in new[] { true, false })
                     yield return SysMainAdvisor.Advise(running, ssd, thrashing).Advice;
+
+        // Power Throttling (EcoQoS) — anti-placebo, sans scénario
+        foreach (var disabled in new[] { true, false })
+            foreach (var onBattery in new[] { true, false })
+                yield return PowerThrottlingAdvisor.Advise(disabled, onBattery).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
