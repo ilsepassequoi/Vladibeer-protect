@@ -65,6 +65,7 @@ public class AdvisorCatalogGuardTests
         "SearchIndexingAdvisor",
         "SpatialAudioAdvisor",
         "SqmShaperAdvisor",
+        "StorageOptimizeAdvisor",
         "StreamAudioBitrateAdvisor",
         "StreamHealthAdvisor",
         "StreamKeyframeAdvisor",

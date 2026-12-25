@@ -349,6 +349,11 @@ public class AdvisorHonestyInvariantTests
         // NetworkThrottlingIndex (MMCSS, défaut 10, désactivé 0xFFFFFFFF) — anti-placebo
         foreach (var value in new[] { -1L, 0L, 9L, 10L, 11L, 70L, 0xFFFFFFFEL, 0xFFFFFFFFL, 0x100000000L })
             yield return NetworkThrottlingIndexAdvisor.Advise(value).Advice;
+
+        // Optimisation planifiée des lecteurs (TRIM/défrag) — anti-mythe, sans scénario
+        foreach (var ssd in new[] { true, false })
+            foreach (var scheduled in new[] { true, false })
+                yield return StorageOptimizeAdvisor.Advise(ssd, scheduled).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
