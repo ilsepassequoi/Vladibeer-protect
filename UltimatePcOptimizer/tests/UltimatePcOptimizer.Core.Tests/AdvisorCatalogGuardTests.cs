@@ -45,6 +45,7 @@ public class AdvisorCatalogGuardTests
         "HdrAdvisor",
         "IntegrityCheckAdvisor",
         "MemoryCapacityAdvisor",
+        "MemoryCompressionAdvisor",
         "MemoryIntegrityAdvisor",
         "MmcssResponsivenessAdvisor",
         "MonitorOverdriveAdvisor",

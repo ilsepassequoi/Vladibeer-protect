@@ -409,6 +409,11 @@ public class AdvisorHonestyInvariantTests
         // Win32PrioritySeparation — anti-placebo, sans scénario, sur valeurs représentatives
         foreach (var value in new[] { -1, 0, 21, 24, 38, 41, 63, 64, 255 })
             yield return Win32PrioritySeparationAdvisor.Advise(value).Advice;
+
+        // Compression de la mémoire — anti-placebo, sans scénario
+        foreach (var enabled in new[] { true, false })
+            foreach (var ample in new[] { true, false })
+                yield return MemoryCompressionAdvisor.Advise(enabled, ample).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
