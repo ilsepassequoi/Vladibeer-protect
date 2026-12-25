@@ -370,6 +370,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var onBattery in new[] { true, false })
                 foreach (var hiccups in new[] { true, false })
                     yield return UsbSelectiveSuspendAdvisor.Advise(enabled, onBattery, hiccups).Advice;
+
+        // Parking des cœurs CPU — anti-placebo, sans scénario
+        foreach (var disabled in new[] { true, false })
+            foreach (var onBattery in new[] { true, false })
+                yield return CoreParkingAdvisor.Advise(disabled, onBattery).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
