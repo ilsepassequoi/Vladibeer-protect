@@ -320,6 +320,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var symptoms in new[] { true, false })
             foreach (var applied in new[] { true, false })
                 yield return MultiPlaneOverlayAdvisor.Advise(symptoms, applied).Advice;
+
+        // SysMain (ex-Superfetch) — anti-placebo, sans scénario
+        foreach (var running in new[] { true, false })
+            foreach (var ssd in new[] { true, false })
+                foreach (var thrashing in new[] { true, false })
+                    yield return SysMainAdvisor.Advise(running, ssd, thrashing).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
