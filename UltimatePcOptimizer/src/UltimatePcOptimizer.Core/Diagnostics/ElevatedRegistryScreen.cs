@@ -10,7 +10,9 @@ public enum ElevatedScreenDecision
     /// <summary>Écriture de registre visant une clé non sanctionnée : écartée avant application.</summary>
     RefuseUnsanctionedRegistryKey,
     /// <summary>Opération de service visant un service non sanctionné : écartée avant application (voir <see cref="ElevatedServiceScreen"/>).</summary>
-    RefuseUnsanctionedService
+    RefuseUnsanctionedService,
+    /// <summary>Opération de tâche planifiée visant une tâche non sanctionnée : écartée avant application (voir <see cref="ElevatedScheduledTaskScreen"/>).</summary>
+    RefuseUnsanctionedScheduledTask
 }
 
 /// <summary>Filtrage d'une opération élevée.</summary>
