@@ -45,6 +45,7 @@ public class AdvisorCatalogGuardTests
         "MemoryIntegrityAdvisor",
         "MonitorOverdriveAdvisor",
         "MouseInputAdvisor",
+        "MultiPlaneOverlayAdvisor",
         "NagleAdvisor",
         "NetworkAdapterTuningAdvisor",
         "NetworkLinkAdvisor",

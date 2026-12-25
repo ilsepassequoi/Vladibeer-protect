@@ -315,6 +315,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var enabled in new[] { true, false })
             foreach (var dualBoot in new[] { true, false })
                 yield return FastStartupAdvisor.Advise(enabled, dualBoot).Advice;
+
+        // Multi-Plane Overlay (MPO) — piloté par le symptôme, sans scénario
+        foreach (var symptoms in new[] { true, false })
+            foreach (var applied in new[] { true, false })
+                yield return MultiPlaneOverlayAdvisor.Advise(symptoms, applied).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
