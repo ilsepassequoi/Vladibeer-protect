@@ -55,6 +55,7 @@ public class AdvisorCatalogGuardTests
         "RefreshRateAdvisor",
         "ResizableBarAdvisor",
         "RestorePointAdvisor",
+        "SpatialAudioAdvisor",
         "SqmShaperAdvisor",
         "StreamAudioBitrateAdvisor",
         "StreamHealthAdvisor",

@@ -294,6 +294,16 @@ public class AdvisorHonestyInvariantTests
             foreach (var enabled in new[] { true, false })
                 foreach (var s in Scenarios)
                     yield return HdrAdvisor.Advise(supports, enabled, s).Advice;
+
+        // Son spatial (Windows Sonic / virtualiseur tiers)
+        foreach (var headphones in new[] { true, false })
+            foreach (var mode in new[]
+                     {
+                         SpatialAudioMode.Off, SpatialAudioMode.WindowsSonic,
+                         SpatialAudioMode.ThirdPartyVirtualizer
+                     })
+                foreach (var s in Scenarios)
+                    yield return SpatialAudioAdvisor.Advise(headphones, mode, s).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
