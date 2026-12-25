@@ -53,6 +53,7 @@ public class AdvisorCatalogGuardTests
         "OverlayConflictAdvisor",
         "PagefileAdvisor",
         "PointerPrecisionAdvisor",
+        "PointerSpeedAdvisor",
         "PowerPlanAdvisor",
         "PowerSourceAdvisor",
         "PowerThrottlingAdvisor",

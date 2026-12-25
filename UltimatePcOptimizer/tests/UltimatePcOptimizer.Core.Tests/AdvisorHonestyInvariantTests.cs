@@ -341,6 +341,10 @@ public class AdvisorHonestyInvariantTests
             foreach (var ssd in new[] { true, false })
                 foreach (var thrashing in new[] { true, false })
                     yield return SearchIndexingAdvisor.Advise(running, ssd, thrashing).Advice;
+
+        // Vitesse du pointeur (MouseSensitivity 1..20, 10 = 1:1) — plage + hors plage
+        foreach (var value in new[] { -3, 0, 1, 5, 9, 10, 11, 15, 20, 21, 100 })
+            yield return PointerSpeedAdvisor.Advise(value).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
