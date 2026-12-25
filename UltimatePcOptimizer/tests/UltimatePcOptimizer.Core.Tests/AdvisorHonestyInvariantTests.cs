@@ -393,6 +393,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var enabled in new[] { true, false })
                 foreach (var scenario in Scenarios)
                     yield return WindowedGameOptimizationsAdvisor.Advise(available, enabled, scenario).Advice;
+
+        // Préférence de GPU par application (double GPU) — vrai correctif, par scénario
+        foreach (var hybrid in new[] { true, false })
+            foreach (var assigned in new[] { true, false })
+                foreach (var scenario in Scenarios)
+                    yield return GpuPreferenceAdvisor.Advise(hybrid, assigned, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

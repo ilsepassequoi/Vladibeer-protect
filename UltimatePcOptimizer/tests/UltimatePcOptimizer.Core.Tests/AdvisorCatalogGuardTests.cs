@@ -40,6 +40,7 @@ public class AdvisorCatalogGuardTests
         "FastStartupAdvisor",
         "FocusAssistAdvisor",
         "GameDriveMediaAdvisor",
+        "GpuPreferenceAdvisor",
         "HdrAdvisor",
         "IntegrityCheckAdvisor",
         "MemoryCapacityAdvisor",
