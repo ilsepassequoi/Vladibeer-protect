@@ -359,6 +359,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var stutter in new[] { true, false })
             foreach (var driverChange in new[] { true, false })
                 yield return ShaderCacheAdvisor.Advise(stutter, driverChange).Advice;
+
+        // Service de télémétrie (DiagTrack) — confidentialité, pas de perf
+        foreach (var running in new[] { true, false })
+            foreach (var privacy in new[] { true, false })
+                yield return TelemetryServiceAdvisor.Advise(running, privacy).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

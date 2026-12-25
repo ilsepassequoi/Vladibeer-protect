@@ -74,6 +74,7 @@ public class AdvisorCatalogGuardTests
         "StreamingBitrateAdvisor",
         "StorageSenseAdvisor",
         "SysMainAdvisor",
+        "TelemetryServiceAdvisor",
         "TimerResolutionAdvisor",
         "UploadHeadroomAdvisor",
         "VramCapacityAdvisor",
