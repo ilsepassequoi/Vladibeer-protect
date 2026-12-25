@@ -274,6 +274,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var driverBranch in new[] { DriverBranch.Unknown, DriverBranch.GameReady, DriverBranch.Studio })
                 foreach (var s in Scenarios)
                     yield return DriverBranchAdvisor.Advise(nvidia, driverBranch, s).Advice;
+
+        // Affinité CPU / cœurs hétérogènes
+        foreach (var hybrid in new[] { true, false })
+            foreach (var manual in new[] { true, false })
+                yield return CpuAffinityAdvisor.Advise(hybrid, manual).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
