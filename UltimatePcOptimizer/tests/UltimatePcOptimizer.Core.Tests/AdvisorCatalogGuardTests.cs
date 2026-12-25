@@ -41,6 +41,7 @@ public class AdvisorCatalogGuardTests
         "HdrAdvisor",
         "IntegrityCheckAdvisor",
         "MemoryCapacityAdvisor",
+        "MemoryIntegrityAdvisor",
         "MonitorOverdriveAdvisor",
         "MouseInputAdvisor",
         "NagleAdvisor",

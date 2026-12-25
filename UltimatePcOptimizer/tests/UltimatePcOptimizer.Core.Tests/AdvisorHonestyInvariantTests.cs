@@ -304,6 +304,12 @@ public class AdvisorHonestyInvariantTests
                      })
                 foreach (var s in Scenarios)
                     yield return SpatialAudioAdvisor.Advise(headphones, mode, s).Advice;
+
+        // Intégrité de la mémoire (HVCI / VBS)
+        foreach (var supports in new[] { true, false })
+            foreach (var enabled in new[] { true, false })
+                foreach (var s in Scenarios)
+                    yield return MemoryIntegrityAdvisor.Advise(supports, enabled, s).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
