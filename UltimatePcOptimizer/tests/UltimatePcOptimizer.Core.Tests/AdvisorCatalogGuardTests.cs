@@ -50,6 +50,7 @@ public class AdvisorCatalogGuardTests
         "NagleAdvisor",
         "NetworkAdapterTuningAdvisor",
         "NetworkLinkAdvisor",
+        "NetworkThrottlingIndexAdvisor",
         "OverlayConflictAdvisor",
         "PagefileAdvisor",
         "PointerPrecisionAdvisor",

@@ -345,6 +345,10 @@ public class AdvisorHonestyInvariantTests
         // Vitesse du pointeur (MouseSensitivity 1..20, 10 = 1:1) — plage + hors plage
         foreach (var value in new[] { -3, 0, 1, 5, 9, 10, 11, 15, 20, 21, 100 })
             yield return PointerSpeedAdvisor.Advise(value).Advice;
+
+        // NetworkThrottlingIndex (MMCSS, défaut 10, désactivé 0xFFFFFFFF) — anti-placebo
+        foreach (var value in new[] { -1L, 0L, 9L, 10L, 11L, 70L, 0xFFFFFFFEL, 0xFFFFFFFFL, 0x100000000L })
+            yield return NetworkThrottlingIndexAdvisor.Advise(value).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
