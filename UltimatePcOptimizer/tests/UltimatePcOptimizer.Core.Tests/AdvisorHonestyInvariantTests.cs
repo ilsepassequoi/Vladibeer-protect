@@ -335,6 +335,12 @@ public class AdvisorHonestyInvariantTests
         // MMCSS SystemResponsiveness — anti-placebo, plage de valeurs
         foreach (var value in new[] { -5, 0, 10, 20, 50, 100, 200 })
             yield return MmcssResponsivenessAdvisor.Advise(value).Advice;
+
+        // Indexation Windows Search — anti-placebo, sans scénario
+        foreach (var running in new[] { true, false })
+            foreach (var ssd in new[] { true, false })
+                foreach (var thrashing in new[] { true, false })
+                    yield return SearchIndexingAdvisor.Advise(running, ssd, thrashing).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
