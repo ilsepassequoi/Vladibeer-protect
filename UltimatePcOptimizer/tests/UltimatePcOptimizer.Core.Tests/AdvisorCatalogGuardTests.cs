@@ -30,6 +30,7 @@ public class AdvisorCatalogGuardTests
         "CommunicationsDuckingAdvisor",
         "ComponentStoreAdvisor",
         "ConnectionMediumAdvisor",
+        "ControllerConnectionAdvisor",
         "ColorRangeAdvisor",
         "CoreParkingAdvisor",
         "CpuAffinityAdvisor",

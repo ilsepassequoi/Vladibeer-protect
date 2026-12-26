@@ -482,6 +482,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var enabled in new[] { true, false })
                 foreach (var scenario in Scenarios)
                     yield return MonitorInputLagModeAdvisor.Advise(available, enabled, scenario).Advice;
+
+        // Connexion manette — latence d'entrée, par scénario
+        foreach (var connection in new[] { ControllerConnection.Wired, ControllerConnection.Dongle24Ghz,
+                     ControllerConnection.Bluetooth })
+            foreach (var scenario in Scenarios)
+                yield return ControllerConnectionAdvisor.Advise(connection, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
