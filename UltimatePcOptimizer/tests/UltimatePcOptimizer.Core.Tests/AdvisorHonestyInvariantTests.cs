@@ -526,6 +526,13 @@ public class AdvisorHonestyInvariantTests
             foreach (var anticheat in new[] { true, false })
                 foreach (var supported in new[] { true, false })
                     yield return SecureBootGamingAdvisor.Advise(enabled, anticheat, supported).Advice;
+
+        // Commutateur MUX portable — latence/fonctions vs autonomie, par scénario
+        foreach (var hasMux in new[] { true, false })
+            foreach (var mode in new[] { MuxMode.Hybrid, MuxMode.Discrete })
+                foreach (var ac in new[] { true, false })
+                    foreach (var scenario in Scenarios)
+                        yield return MuxSwitchAdvisor.Advise(hasMux, mode, ac, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
