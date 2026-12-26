@@ -553,6 +553,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var count in new[] { -1, 0, 1, 2, 3, 4 })
             foreach (var scenario in Scenarios)
                 yield return VisualClarityEffectsAdvisor.Advise(count, scenario).Advice;
+
+        // Préréglage d'encodage — qualité vs coût d'encodage, pas la cadence du jeu
+        foreach (var kind in new[] { EncoderKind.Software, EncoderKind.Hardware })
+            foreach (var preset in new[] { EncoderPresetSpeed.Fast, EncoderPresetSpeed.Balanced, EncoderPresetSpeed.Slow })
+                foreach (var tight in new[] { true, false })
+                    yield return EncoderPresetAdvisor.Advise(kind, preset, tight).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
