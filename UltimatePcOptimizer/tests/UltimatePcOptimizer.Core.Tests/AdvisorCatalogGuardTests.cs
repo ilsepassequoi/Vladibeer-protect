@@ -75,6 +75,7 @@ public class AdvisorCatalogGuardTests
         "RestorePointAdvisor",
         "SearchIndexingAdvisor",
         "ShaderCacheAdvisor",
+        "SimultaneousMultithreadingAdvisor",
         "SpatialAudioAdvisor",
         "SqmShaperAdvisor",
         "StorageOptimizeAdvisor",

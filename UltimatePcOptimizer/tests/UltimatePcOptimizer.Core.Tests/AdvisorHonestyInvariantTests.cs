@@ -460,6 +460,10 @@ public class AdvisorHonestyInvariantTests
         foreach (var available in new[] { true, false })
             foreach (var enabled in new[] { true, false })
                 yield return MemoryProfileAdvisor.Advise(available, enabled).Advice;
+
+        // SMT / Hyper-Threading — anti-placebo, sans scénario
+        foreach (var smt in new[] { true, false })
+            yield return SimultaneousMultithreadingAdvisor.Advise(smt).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
