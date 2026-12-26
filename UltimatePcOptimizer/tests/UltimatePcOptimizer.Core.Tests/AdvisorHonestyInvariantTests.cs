@@ -565,6 +565,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var tight in new[] { true, false })
                 foreach (var scenario in Scenarios)
                     yield return MicNoiseSuppressionAdvisor.Advise(method, tight, scenario).Advice;
+
+        // Images B de l'encodeur — compression vs latence d'encodage, pas la cadence
+        foreach (var b in new[] { -1, 0, 1, 2, 3, 4, 5, 8, 16 })
+            foreach (var live in new[] { true, false })
+                yield return BFramesAdvisor.Advise(b, live).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

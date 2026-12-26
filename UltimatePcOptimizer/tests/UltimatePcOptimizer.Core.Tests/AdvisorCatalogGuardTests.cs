@@ -26,6 +26,7 @@ public class AdvisorCatalogGuardTests
         "AudioEnhancementsAdvisor",
         "AudioExclusiveModeAdvisor",
         "AudioSampleRateAdvisor",
+        "BFramesAdvisor",
         "BacklightStrobingAdvisor",
         "CommunicationsDuckingAdvisor",
         "ComponentStoreAdvisor",
