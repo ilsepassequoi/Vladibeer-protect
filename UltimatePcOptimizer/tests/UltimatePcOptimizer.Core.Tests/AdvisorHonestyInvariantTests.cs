@@ -586,6 +586,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var honors in new[] { true, false })
                 foreach (var congested in new[] { true, false })
                     yield return QosDscpAdvisor.Advise(configured, honors, congested).Advice;
+
+        // Entrée brute (raw input) en jeu — cohérence de la visée, pas la cadence
+        foreach (var available in new[] { true, false })
+            foreach (var enabled in new[] { true, false })
+                foreach (var scenario in Scenarios)
+                    yield return RawInputAdvisor.Advise(available, enabled, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
