@@ -503,6 +503,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var spikes in new[] { true, false })
                 foreach (var scenario in Scenarios)
                     yield return CpuCStatesAdvisor.Advise(enabled, spikes, scenario).Advice;
+
+        // Trames géantes / MTU — débit LAN vs fiabilité
+        foreach (var mtu in new[] { -1, 0, 1492, 1500, 4000, 9000 })
+            foreach (var bulk in new[] { true, false })
+                yield return JumboFramesAdvisor.Advise(mtu, bulk).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
