@@ -82,6 +82,7 @@ public class AdvisorCatalogGuardTests
         "TelemetryServiceAdvisor",
         "TimerResolutionAdvisor",
         "UploadHeadroomAdvisor",
+        "UpscalingAdvisor",
         "UsbSelectiveSuspendAdvisor",
         "VramCapacityAdvisor",
         "WindowsUpdateInterruptionAdvisor",

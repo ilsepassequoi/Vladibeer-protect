@@ -414,6 +414,15 @@ public class AdvisorHonestyInvariantTests
         foreach (var enabled in new[] { true, false })
             foreach (var ample in new[] { true, false })
                 yield return MemoryCompressionAdvisor.Advise(enabled, ample).Advice;
+
+        // Mise à l'échelle par reconstruction (DLSS/FSR/XeSS) — levier conditionnel, par scénario
+        foreach (var supported in new[] { true, false })
+            foreach (var gpuBound in new[] { true, false })
+                foreach (var mode in new[] { UpscalingQualityMode.Off, UpscalingQualityMode.Quality,
+                             UpscalingQualityMode.Balanced, UpscalingQualityMode.Performance,
+                             UpscalingQualityMode.UltraPerformance })
+                    foreach (var scenario in Scenarios)
+                        yield return UpscalingAdvisor.Advise(supported, gpuBound, mode, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
