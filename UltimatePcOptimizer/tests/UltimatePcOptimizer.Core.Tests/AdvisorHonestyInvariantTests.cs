@@ -559,6 +559,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var preset in new[] { EncoderPresetSpeed.Fast, EncoderPresetSpeed.Balanced, EncoderPresetSpeed.Slow })
                 foreach (var tight in new[] { true, false })
                     yield return EncoderPresetAdvisor.Advise(kind, preset, tight).Advice;
+
+        // Suppression du bruit du micro — qualité de la voix vs coût, pas la cadence
+        foreach (var method in new[] { NoiseSuppressionMethod.Off, NoiseSuppressionMethod.Light, NoiseSuppressionMethod.Heavy })
+            foreach (var tight in new[] { true, false })
+                foreach (var scenario in Scenarios)
+                    yield return MicNoiseSuppressionAdvisor.Advise(method, tight, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

@@ -63,6 +63,7 @@ public class AdvisorCatalogGuardTests
         "MemoryCompressionAdvisor",
         "MemoryIntegrityAdvisor",
         "MemoryProfileAdvisor",
+        "MicNoiseSuppressionAdvisor",
         "MmcssResponsivenessAdvisor",
         "MonitorInputLagModeAdvisor",
         "MonitorOverdriveAdvisor",
