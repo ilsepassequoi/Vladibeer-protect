@@ -110,6 +110,7 @@ public class AdvisorCatalogGuardTests
         "VramCapacityAdvisor",
         "WindowsUpdateInterruptionAdvisor",
         "VramHeadroomAdvisor",
+        "VisualClarityEffectsAdvisor",
         "VSyncAdvisor",
         "WifiLinkAdvisor",
         "WindowedGameOptimizationsAdvisor",

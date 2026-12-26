@@ -548,6 +548,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var headroom in new[] { true, false })
                 foreach (var scenario in Scenarios)
                     yield return DownsamplingAdvisor.Advise(active, headroom, scenario).Advice;
+
+        // Effets cosmétiques (flou, DoF, grain, aberration) — lisibilité et goût, pas la cadence
+        foreach (var count in new[] { -1, 0, 1, 2, 3, 4 })
+            foreach (var scenario in Scenarios)
+                yield return VisualClarityEffectsAdvisor.Advise(count, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
