@@ -464,6 +464,11 @@ public class AdvisorHonestyInvariantTests
         // SMT / Hyper-Threading — anti-placebo, sans scénario
         foreach (var smt in new[] { true, false })
             yield return SimultaneousMultithreadingAdvisor.Advise(smt).Advice;
+
+        // Égaliseur de noirs — arbitrage de perception, par scénario
+        foreach (var active in new[] { true, false })
+            foreach (var scenario in Scenarios)
+                yield return ShadowBoostAdvisor.Advise(active, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
