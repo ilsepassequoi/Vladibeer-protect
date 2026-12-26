@@ -570,6 +570,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var b in new[] { -1, 0, 1, 2, 3, 4, 5, 8, 16 })
             foreach (var live in new[] { true, false })
                 yield return BFramesAdvisor.Advise(b, live).Advice;
+
+        // Effets visuels Windows — réactivité du bureau, pas la cadence en jeu
+        foreach (var setting in new[] { VisualEffectsSetting.BestAppearance, VisualEffectsSetting.Balanced, VisualEffectsSetting.BestPerformance })
+            foreach (var lowEnd in new[] { true, false })
+                yield return WindowsVisualEffectsAdvisor.Advise(setting, lowEnd).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

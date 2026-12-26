@@ -112,6 +112,7 @@ public class AdvisorCatalogGuardTests
         "UsbSelectiveSuspendAdvisor",
         "VramCapacityAdvisor",
         "WindowsUpdateInterruptionAdvisor",
+        "WindowsVisualEffectsAdvisor",
         "VramHeadroomAdvisor",
         "VisualClarityEffectsAdvisor",
         "VSyncAdvisor",
