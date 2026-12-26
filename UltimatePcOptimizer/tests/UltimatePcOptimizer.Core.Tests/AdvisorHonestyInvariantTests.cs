@@ -455,6 +455,11 @@ public class AdvisorHonestyInvariantTests
                 foreach (var enabled in new[] { true, false })
                     foreach (var scenario in Scenarios)
                         yield return FastSyncAdvisor.Advise(vrr, headroom, enabled, scenario).Advice;
+
+        // Profil mémoire XMP/EXPO — vrai levier, sans scénario
+        foreach (var available in new[] { true, false })
+            foreach (var enabled in new[] { true, false })
+                yield return MemoryProfileAdvisor.Advise(available, enabled).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

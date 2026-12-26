@@ -52,6 +52,7 @@ public class AdvisorCatalogGuardTests
         "MemoryCapacityAdvisor",
         "MemoryCompressionAdvisor",
         "MemoryIntegrityAdvisor",
+        "MemoryProfileAdvisor",
         "MmcssResponsivenessAdvisor",
         "MonitorOverdriveAdvisor",
         "MouseInputAdvisor",
