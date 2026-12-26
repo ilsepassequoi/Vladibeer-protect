@@ -438,6 +438,11 @@ public class AdvisorHonestyInvariantTests
         // Taux de scrutation clavier — anti-surcote, sans scénario
         foreach (var hz in new[] { -1, 0, 100, 125, 250, 500, 1000, 4000, 8000 })
             yield return KeyboardPollingAdvisor.Advise(hz).Advice;
+
+        // Effets audio — préférence, par scénario
+        foreach (var enabled in new[] { true, false })
+            foreach (var scenario in Scenarios)
+                yield return AudioEnhancementsAdvisor.Advise(enabled, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
