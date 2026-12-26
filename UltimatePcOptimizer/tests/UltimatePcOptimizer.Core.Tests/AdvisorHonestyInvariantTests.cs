@@ -434,6 +434,10 @@ public class AdvisorHonestyInvariantTests
         // IPv6 — anti-placebo, sans scénario
         foreach (var ipv6 in new[] { true, false })
             yield return Ipv6Advisor.Advise(ipv6).Advice;
+
+        // Taux de scrutation clavier — anti-surcote, sans scénario
+        foreach (var hz in new[] { -1, 0, 100, 125, 250, 500, 1000, 4000, 8000 })
+            yield return KeyboardPollingAdvisor.Advise(hz).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

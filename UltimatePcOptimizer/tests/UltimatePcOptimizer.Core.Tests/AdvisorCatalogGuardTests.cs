@@ -46,6 +46,7 @@ public class AdvisorCatalogGuardTests
         "HdrAdvisor",
         "IntegrityCheckAdvisor",
         "Ipv6Advisor",
+        "KeyboardPollingAdvisor",
         "MemoryCapacityAdvisor",
         "MemoryCompressionAdvisor",
         "MemoryIntegrityAdvisor",
