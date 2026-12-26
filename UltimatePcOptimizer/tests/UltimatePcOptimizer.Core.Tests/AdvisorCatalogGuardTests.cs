@@ -91,6 +91,7 @@ public class AdvisorCatalogGuardTests
         "StreamHealthAdvisor",
         "StreamKeyframeAdvisor",
         "StreamOutputDownscaleAdvisor",
+        "StreamRateControlAdvisor",
         "StreamingBitrateAdvisor",
         "StorageSenseAdvisor",
         "SysMainAdvisor",

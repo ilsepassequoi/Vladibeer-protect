@@ -508,6 +508,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var mtu in new[] { -1, 0, 1492, 1500, 4000, 9000 })
             foreach (var bulk in new[] { true, false })
                 yield return JumboFramesAdvisor.Advise(mtu, bulk).Advice;
+
+        // Contrôle du débit du flux — stabilité vs taille de fichier
+        foreach (var mode in new[] { RateControlMode.Unknown, RateControlMode.Cbr, RateControlMode.Vbr,
+                     RateControlMode.Cqp })
+            foreach (var live in new[] { true, false })
+                yield return StreamRateControlAdvisor.Advise(mode, live).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
