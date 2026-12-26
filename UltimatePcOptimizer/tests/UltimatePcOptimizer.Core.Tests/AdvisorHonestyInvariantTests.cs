@@ -575,6 +575,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var setting in new[] { VisualEffectsSetting.BestAppearance, VisualEffectsSetting.Balanced, VisualEffectsSetting.BestPerformance })
             foreach (var lowEnd in new[] { true, false })
                 yield return WindowsVisualEffectsAdvisor.Advise(setting, lowEnd).Advice;
+
+        // ASPM PCIe — compromis micro-latence / consommation, pas la cadence
+        foreach (var setting in new[] { AspmSetting.Off, AspmSetting.Moderate, AspmSetting.Maximum })
+            foreach (var ac in new[] { true, false })
+                yield return PcieAspmAdvisor.Advise(setting, ac).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
