@@ -84,6 +84,7 @@ public class AdvisorCatalogGuardTests
         "StorageSenseAdvisor",
         "SysMainAdvisor",
         "TelemetryServiceAdvisor",
+        "TextureFilteringAdvisor",
         "TimerResolutionAdvisor",
         "UploadHeadroomAdvisor",
         "UpscalingAdvisor",

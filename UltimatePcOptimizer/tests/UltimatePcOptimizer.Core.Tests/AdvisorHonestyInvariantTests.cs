@@ -443,6 +443,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var enabled in new[] { true, false })
             foreach (var scenario in Scenarios)
                 yield return AudioEnhancementsAdvisor.Advise(enabled, scenario).Advice;
+
+        // Filtrage de texture — anti-surcote, sans scénario
+        foreach (var q in new[] { TextureFilteringQuality.HighQuality, TextureFilteringQuality.Quality,
+                     TextureFilteringQuality.Performance, TextureFilteringQuality.HighPerformance })
+            yield return TextureFilteringAdvisor.Advise(q).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
