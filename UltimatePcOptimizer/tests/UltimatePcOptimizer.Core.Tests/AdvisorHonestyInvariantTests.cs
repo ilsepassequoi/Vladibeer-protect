@@ -497,6 +497,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var bits in new[] { -1, 0, 6, 8, 10, 12 })
             foreach (var hdr in new[] { true, false })
                 yield return ColorBitDepthAdvisor.Advise(bits, hdr).Advice;
+
+        // C-States CPU — latence de réveil, par scénario
+        foreach (var enabled in new[] { true, false })
+            foreach (var spikes in new[] { true, false })
+                foreach (var scenario in Scenarios)
+                    yield return CpuCStatesAdvisor.Advise(enabled, spikes, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
