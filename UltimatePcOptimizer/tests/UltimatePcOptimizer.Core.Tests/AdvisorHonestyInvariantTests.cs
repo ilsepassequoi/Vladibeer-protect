@@ -533,6 +533,10 @@ public class AdvisorHonestyInvariantTests
                 foreach (var ac in new[] { true, false })
                     foreach (var scenario in Scenarios)
                         yield return MuxSwitchAdvisor.Advise(hasMux, mode, ac, scenario).Advice;
+
+        // Mise à l'échelle du bureau (DPI) — lisibilité, pas la cadence
+        foreach (var scale in new[] { -1, 0, 50, 75, 100, 125, 150, 200, 300 })
+            yield return DisplayScalingAdvisor.Advise(scale).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
