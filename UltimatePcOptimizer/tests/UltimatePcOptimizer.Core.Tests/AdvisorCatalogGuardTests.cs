@@ -73,6 +73,7 @@ public class AdvisorCatalogGuardTests
         "NetworkThrottlingIndexAdvisor",
         "OverlayConflictAdvisor",
         "PagefileAdvisor",
+        "PcieLinkAdvisor",
         "PointerPrecisionAdvisor",
         "PointerSpeedAdvisor",
         "PowerPlanAdvisor",

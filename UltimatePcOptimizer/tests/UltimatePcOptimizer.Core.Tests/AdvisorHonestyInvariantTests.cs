@@ -537,6 +537,11 @@ public class AdvisorHonestyInvariantTests
         // Mise à l'échelle du bureau (DPI) — lisibilité, pas la cadence
         foreach (var scale in new[] { -1, 0, 50, 75, 100, 125, 150, 200, 300 })
             yield return DisplayScalingAdvisor.Advise(scale).Advice;
+
+        // Lien PCIe du GPU — diagnostic de lien, pas une course à la génération
+        foreach (var gen in new[] { -1, 0, 1, 2, 3, 4, 5 })
+            foreach (var lanes in new[] { -1, 0, 1, 4, 8, 16 })
+                yield return PcieLinkAdvisor.Advise(gen, lanes).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
