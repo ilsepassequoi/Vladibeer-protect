@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Windows-only: uses WMI/CIM, the registry and Windows APIs. Builds on a
+         Windows host (or cross-build with the Windows Desktop pack). -->
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- System.Management provides WMI/CIM access on Windows. -->
+    <PackageReference Include="System.Management" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\UltimatePcOptimizer.Core\UltimatePcOptimizer.Core.csproj" />
+  </ItemGroup>
+
+</Project>

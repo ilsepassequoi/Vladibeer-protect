@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>UltimatePcOptimizer</AssemblyName>
+    <RootNamespace>UltimatePcOptimizer.App</RootNamespace>
+    <Version>0.1.0</Version>
+    <Company>Ultimate PC Optimizer</Company>
+    <Product>Ultimate PC Optimizer</Product>
+    <!-- Release publish uses: dotnet publish -c Release -r win-x64 (see docs/BUILD.md) -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <!-- Allows building this Windows-targeted project from a non-Windows CI host.
+         Running the produced binary still requires Windows (see docs/BUILD.md). -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\UltimatePcOptimizer.Core\UltimatePcOptimizer.Core.csproj" />
+    <ProjectReference Include="..\UltimatePcOptimizer.SystemInsight.Windows\UltimatePcOptimizer.SystemInsight.Windows.csproj" />
+  </ItemGroup>
+
+</Project>
