@@ -43,6 +43,7 @@ public class AdvisorCatalogGuardTests
         "DisplayLinkBandwidthAdvisor",
         "DisplayScalingAdvisor",
         "DnsResolverAdvisor",
+        "DownsamplingAdvisor",
         "DpcLatencyAdvisor",
         "DriverBranchAdvisor",
         "FastStartupAdvisor",
