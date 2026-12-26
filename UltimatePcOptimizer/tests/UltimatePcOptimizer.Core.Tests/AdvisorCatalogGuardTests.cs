@@ -45,6 +45,7 @@ public class AdvisorCatalogGuardTests
         "GpuPreferenceAdvisor",
         "HdrAdvisor",
         "IntegrityCheckAdvisor",
+        "Ipv6Advisor",
         "MemoryCapacityAdvisor",
         "MemoryCompressionAdvisor",
         "MemoryIntegrityAdvisor",

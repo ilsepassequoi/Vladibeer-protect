@@ -430,6 +430,10 @@ public class AdvisorHonestyInvariantTests
                 foreach (var enabled in new[] { true, false })
                     foreach (var scenario in Scenarios)
                         yield return FrameGenerationAdvisor.Advise(supported, baseOk, enabled, scenario).Advice;
+
+        // IPv6 — anti-placebo, sans scénario
+        foreach (var ipv6 in new[] { true, false })
+            yield return Ipv6Advisor.Advise(ipv6).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
