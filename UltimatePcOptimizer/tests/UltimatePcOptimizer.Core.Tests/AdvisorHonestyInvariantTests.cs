@@ -580,6 +580,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var setting in new[] { AspmSetting.Off, AspmSetting.Moderate, AspmSetting.Maximum })
             foreach (var ac in new[] { true, false })
                 yield return PcieAspmAdvisor.Advise(setting, ac).Advice;
+
+        // QoS/DSCP côté PC — latence/priorité de trafic, pas la cadence
+        foreach (var configured in new[] { true, false })
+            foreach (var honors in new[] { true, false })
+                foreach (var congested in new[] { true, false })
+                    yield return QosDscpAdvisor.Advise(configured, honors, congested).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
