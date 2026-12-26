@@ -476,6 +476,12 @@ public class AdvisorHonestyInvariantTests
                 foreach (var enabled in new[] { true, false })
                     foreach (var scenario in Scenarios)
                         yield return AmdAntiLagAdvisor.Advise(amd, gpuBound, enabled, scenario).Advice;
+
+        // Mode faible latence de l'écran — latence d'affichage, par scénario
+        foreach (var available in new[] { true, false })
+            foreach (var enabled in new[] { true, false })
+                foreach (var scenario in Scenarios)
+                    yield return MonitorInputLagModeAdvisor.Advise(available, enabled, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
