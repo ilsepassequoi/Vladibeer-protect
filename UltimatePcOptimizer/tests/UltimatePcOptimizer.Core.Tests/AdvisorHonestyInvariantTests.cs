@@ -488,6 +488,10 @@ public class AdvisorHonestyInvariantTests
                      ControllerConnection.Bluetooth })
             foreach (var scenario in Scenarios)
                 yield return ControllerConnectionAdvisor.Advise(connection, scenario).Advice;
+
+        // Sous-échantillonnage chroma — fidélité couleur / netteté du texte
+        foreach (var format in new[] { ChromaFormat.Full444, ChromaFormat.Reduced422, ChromaFormat.Reduced420 })
+            yield return ChromaSubsamplingAdvisor.Advise(format).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

@@ -31,6 +31,7 @@ public class AdvisorCatalogGuardTests
         "ComponentStoreAdvisor",
         "ConnectionMediumAdvisor",
         "ControllerConnectionAdvisor",
+        "ChromaSubsamplingAdvisor",
         "ColorRangeAdvisor",
         "CoreParkingAdvisor",
         "CpuAffinityAdvisor",
