@@ -423,6 +423,13 @@ public class AdvisorHonestyInvariantTests
                              UpscalingQualityMode.UltraPerformance })
                     foreach (var scenario in Scenarios)
                         yield return UpscalingAdvisor.Advise(supported, gpuBound, mode, scenario).Advice;
+
+        // Génération d'images — levier avec contrepartie de latence, par scénario
+        foreach (var supported in new[] { true, false })
+            foreach (var baseOk in new[] { true, false })
+                foreach (var enabled in new[] { true, false })
+                    foreach (var scenario in Scenarios)
+                        yield return FrameGenerationAdvisor.Advise(supported, baseOk, enabled, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

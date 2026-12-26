@@ -40,6 +40,7 @@ public class AdvisorCatalogGuardTests
         "DriverBranchAdvisor",
         "FastStartupAdvisor",
         "FocusAssistAdvisor",
+        "FrameGenerationAdvisor",
         "GameDriveMediaAdvisor",
         "GpuPreferenceAdvisor",
         "HdrAdvisor",
