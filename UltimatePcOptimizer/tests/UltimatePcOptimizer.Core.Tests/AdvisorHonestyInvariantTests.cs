@@ -448,6 +448,13 @@ public class AdvisorHonestyInvariantTests
         foreach (var q in new[] { TextureFilteringQuality.HighQuality, TextureFilteringQuality.Quality,
                      TextureFilteringQuality.Performance, TextureFilteringQuality.HighPerformance })
             yield return TextureFilteringAdvisor.Advise(q).Advice;
+
+        // Fast Sync / Enhanced Sync — déchirure/latence, par scénario
+        foreach (var vrr in new[] { true, false })
+            foreach (var headroom in new[] { true, false })
+                foreach (var enabled in new[] { true, false })
+                    foreach (var scenario in Scenarios)
+                        yield return FastSyncAdvisor.Advise(vrr, headroom, enabled, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

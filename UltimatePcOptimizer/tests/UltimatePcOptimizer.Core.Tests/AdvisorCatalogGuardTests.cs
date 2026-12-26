@@ -40,6 +40,7 @@ public class AdvisorCatalogGuardTests
         "DpcLatencyAdvisor",
         "DriverBranchAdvisor",
         "FastStartupAdvisor",
+        "FastSyncAdvisor",
         "FocusAssistAdvisor",
         "FrameGenerationAdvisor",
         "GameDriveMediaAdvisor",
