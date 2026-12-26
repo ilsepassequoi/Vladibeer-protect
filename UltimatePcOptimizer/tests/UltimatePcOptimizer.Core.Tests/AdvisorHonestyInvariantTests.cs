@@ -469,6 +469,13 @@ public class AdvisorHonestyInvariantTests
         foreach (var active in new[] { true, false })
             foreach (var scenario in Scenarios)
                 yield return ShadowBoostAdvisor.Advise(active, scenario).Advice;
+
+        // AMD Radeon Anti-Lag — latence, par scénario
+        foreach (var amd in new[] { true, false })
+            foreach (var gpuBound in new[] { true, false })
+                foreach (var enabled in new[] { true, false })
+                    foreach (var scenario in Scenarios)
+                        yield return AmdAntiLagAdvisor.Advise(amd, gpuBound, enabled, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
