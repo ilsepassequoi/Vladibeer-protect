@@ -492,6 +492,11 @@ public class AdvisorHonestyInvariantTests
         // Sous-échantillonnage chroma — fidélité couleur / netteté du texte
         foreach (var format in new[] { ChromaFormat.Full444, ChromaFormat.Reduced422, ChromaFormat.Reduced420 })
             yield return ChromaSubsamplingAdvisor.Advise(format).Advice;
+
+        // Profondeur de couleur — finesse des dégradés
+        foreach (var bits in new[] { -1, 0, 6, 8, 10, 12 })
+            foreach (var hdr in new[] { true, false })
+                yield return ColorBitDepthAdvisor.Advise(bits, hdr).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
