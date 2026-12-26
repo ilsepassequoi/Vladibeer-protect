@@ -82,6 +82,7 @@ public class AdvisorCatalogGuardTests
         "ResolutionScalingAdvisor",
         "RestorePointAdvisor",
         "SearchIndexingAdvisor",
+        "SecureBootGamingAdvisor",
         "ShaderCacheAdvisor",
         "ShadowBoostAdvisor",
         "SimultaneousMultithreadingAdvisor",

@@ -520,6 +520,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var used in new[] { true, false })
                 foreach (var scenario in Scenarios)
                     yield return InstantReplayAdvisor.Advise(enabled, used, scenario).Advice;
+
+        // Secure Boot côté jeu — compatibilité anti-triche, pas la cadence
+        foreach (var enabled in new[] { true, false })
+            foreach (var anticheat in new[] { true, false })
+                foreach (var supported in new[] { true, false })
+                    yield return SecureBootGamingAdvisor.Advise(enabled, anticheat, supported).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
