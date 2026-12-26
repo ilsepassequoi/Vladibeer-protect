@@ -514,6 +514,12 @@ public class AdvisorHonestyInvariantTests
                      RateControlMode.Cqp })
             foreach (var live in new[] { true, false })
                 yield return StreamRateControlAdvisor.Advise(mode, live).Advice;
+
+        // Relecture instantanée du pilote GPU — tâche de fond, par scénario
+        foreach (var enabled in new[] { true, false })
+            foreach (var used in new[] { true, false })
+                foreach (var scenario in Scenarios)
+                    yield return InstantReplayAdvisor.Advise(enabled, used, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

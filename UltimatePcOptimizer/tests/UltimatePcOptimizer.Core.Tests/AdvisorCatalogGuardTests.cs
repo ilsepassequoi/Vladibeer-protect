@@ -51,6 +51,7 @@ public class AdvisorCatalogGuardTests
         "GameDriveMediaAdvisor",
         "GpuPreferenceAdvisor",
         "HdrAdvisor",
+        "InstantReplayAdvisor",
         "IntegrityCheckAdvisor",
         "Ipv6Advisor",
         "JumboFramesAdvisor",
