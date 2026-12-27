@@ -641,6 +641,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var enabled in new[] { true, false })
                 foreach (var ghosting in new[] { true, false })
                     yield return KeyboardRolloverAdvisor.Advise(cap, enabled, ghosting).Advice;
+
+        // Port d'affichage (poste fixe, câble sur la carte mère) — câblage, pas de FPS chiffré
+        foreach (var laptop in new[] { true, false })
+            foreach (var dgpu in new[] { true, false })
+                foreach (var integrated in new[] { true, false })
+                    yield return DisplayOutputPortAdvisor.Advise(laptop, dgpu, integrated).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
