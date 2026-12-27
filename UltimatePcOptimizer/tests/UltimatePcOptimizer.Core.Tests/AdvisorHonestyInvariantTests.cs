@@ -673,6 +673,11 @@ public class AdvisorHonestyInvariantTests
         // État minimal du processeur — gestion des fréquences, pas la cadence
         for (int pct = -5; pct <= 105; pct += 5)
             yield return MinimumProcessorStateAdvisor.Advise(pct).Advice;
+
+        // État maximal du processeur — compromis performance/chaleur, pas de FPS chiffré
+        foreach (var battery in new[] { true, false })
+            for (int pct = -5; pct <= 105; pct += 5)
+                yield return MaximumProcessorStateAdvisor.Advise(pct, battery).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
