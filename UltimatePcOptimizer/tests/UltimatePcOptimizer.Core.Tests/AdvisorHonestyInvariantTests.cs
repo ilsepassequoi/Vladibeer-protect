@@ -754,6 +754,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var applied in new[] { true, false })
             foreach (var tested in new[] { true, false })
                 yield return GpuOverclockAdvisor.Advise(applied, tested).Advice;
+
+        // Pâte thermique — maintenance, restaure le refroidissement, jamais de cadence
+        foreach (var throttling in new[] { true, false })
+            foreach (var old in new[] { true, false })
+                foreach (var ruledOut in new[] { true, false })
+                    yield return ThermalPasteAdvisor.Advise(throttling, old, ruledOut).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
