@@ -723,6 +723,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var applied in new[] { true, false })
                 foreach (var tested in new[] { true, false })
                     yield return UndervoltAdvisor.Advise(throttling, applied, tested).Advice;
+
+        // Courbe de ventilation — arbitrage refroidissement/bruit, jamais une promesse de FPS
+        foreach (var throttling in new[] { true, false })
+            foreach (var loud in new[] { true, false })
+                yield return FanCurveAdvisor.Advise(throttling, loud).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

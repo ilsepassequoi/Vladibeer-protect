@@ -53,6 +53,7 @@ public class AdvisorCatalogGuardTests
         "DpcLatencyAdvisor",
         "DriverBranchAdvisor",
         "EncoderPresetAdvisor",
+        "FanCurveAdvisor",
         "FastStartupAdvisor",
         "FastSyncAdvisor",
         "FocusAssistAdvisor",
