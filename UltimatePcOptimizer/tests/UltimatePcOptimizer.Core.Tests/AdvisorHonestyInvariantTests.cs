@@ -684,6 +684,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var enabled in new[] { true, false })
                 foreach (var frameGen in new[] { true, false })
                     yield return GpuSchedulingAdvisor.Advise(supported, enabled, frameGen).Advice;
+
+        // Surcadencement du taux de rafraîchissement — bénéfice marginal, dépend du test de saut d'image
+        foreach (var applied in new[] { true, false })
+            foreach (FrameSkipTestStatus status in Enum.GetValues(typeof(FrameSkipTestStatus)))
+                yield return MonitorRefreshOverclockAdvisor.Advise(applied, status).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
