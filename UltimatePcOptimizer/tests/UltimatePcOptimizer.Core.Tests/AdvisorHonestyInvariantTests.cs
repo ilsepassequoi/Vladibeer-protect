@@ -663,6 +663,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var mic in new[] { true, false })
                 foreach (var scenario in Scenarios)
                     yield return HeadsetAudioConnectionAdvisor.Advise(conn, mic, scenario).Advice;
+
+        // Fond d'écran animé — usage GPU/CPU de fond, pas la cadence
+        foreach (var active in new[] { true, false })
+            foreach (var pauses in new[] { true, false })
+                foreach (var secondMonitor in new[] { true, false })
+                    yield return LiveWallpaperAdvisor.Advise(active, pauses, secondMonitor).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
