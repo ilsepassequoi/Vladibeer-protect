@@ -598,6 +598,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var clamp in new[] { true, false })
                 foreach (var hdr in new[] { true, false })
                     yield return SrgbClampAdvisor.Advise(wide, clamp, hdr).Advice;
+
+        // DirectStorage — temps de chargement / saccades de streaming, pas la cadence
+        foreach (var nvme in new[] { true, false })
+            foreach (var supported in new[] { true, false })
+                foreach (var drivers in new[] { true, false })
+                    yield return DirectStorageAdvisor.Advise(nvme, supported, drivers).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

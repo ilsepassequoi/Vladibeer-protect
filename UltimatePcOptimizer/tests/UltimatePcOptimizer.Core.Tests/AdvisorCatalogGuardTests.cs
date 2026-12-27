@@ -42,6 +42,7 @@ public class AdvisorCatalogGuardTests
         "DeliveryOptimizationAdvisor",
         "DiskSpaceAdvisor",
         "DisplayLinkBandwidthAdvisor",
+        "DirectStorageAdvisor",
         "DisplayScalingAdvisor",
         "DnsResolverAdvisor",
         "DownsamplingAdvisor",
