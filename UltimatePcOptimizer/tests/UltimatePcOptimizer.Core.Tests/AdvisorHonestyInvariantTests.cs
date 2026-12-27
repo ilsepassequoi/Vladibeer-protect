@@ -711,6 +711,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var enabled in new[] { true, false })
             foreach (SocdGamePolicy policy in Enum.GetValues(typeof(SocdGamePolicy)))
                 yield return SnapTapSocdAdvisor.Advise(enabled, policy).Advice;
+
+        // Verrouillage de la touche Windows — confort/anti-interruption, pas de cadence
+        foreach (var accidental in new[] { true, false })
+            foreach (var gameMode in new[] { true, false })
+                foreach (var locked in new[] { true, false })
+                    yield return WindowsKeyLockAdvisor.Advise(accidental, gameMode, locked).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
