@@ -678,6 +678,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var battery in new[] { true, false })
             for (int pct = -5; pct <= 105; pct += 5)
                 yield return MaximumProcessorStateAdvisor.Advise(pct, battery).Advice;
+
+        // Planification GPU accélérée (HAGS) — effet faible test-driven, pas de FPS garanti
+        foreach (var supported in new[] { true, false })
+            foreach (var enabled in new[] { true, false })
+                foreach (var frameGen in new[] { true, false })
+                    yield return GpuSchedulingAdvisor.Advise(supported, enabled, frameGen).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

@@ -59,6 +59,7 @@ public class AdvisorCatalogGuardTests
         "FullscreenOptimizationsAdvisor",
         "GameDriveMediaAdvisor",
         "GpuPreferenceAdvisor",
+        "GpuSchedulingAdvisor",
         "HdrAdvisor",
         "HeadsetAudioConnectionAdvisor",
         "InstantReplayAdvisor",
