@@ -689,6 +689,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var applied in new[] { true, false })
             foreach (FrameSkipTestStatus status in Enum.GetValues(typeof(FrameSkipTestStatus)))
                 yield return MonitorRefreshOverclockAdvisor.Advise(applied, status).Advice;
+
+        // Entretien anti-marquage OLED — longévité de la dalle, pas de performance
+        foreach (var oled in new[] { true, false })
+            foreach (var maint in new[] { true, false })
+                foreach (var min in new[] { true, false })
+                    yield return OledBurnInCareAdvisor.Advise(oled, maint, min).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
