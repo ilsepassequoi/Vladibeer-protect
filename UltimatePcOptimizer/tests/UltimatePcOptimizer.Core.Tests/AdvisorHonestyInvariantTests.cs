@@ -604,6 +604,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var supported in new[] { true, false })
                 foreach (var drivers in new[] { true, false })
                     yield return DirectStorageAdvisor.Advise(nvme, supported, drivers).Advice;
+
+        // Optimisations plein écran (FSO) — chemin de présentation, pas la cadence
+        foreach (var disabled in new[] { true, false })
+            foreach (var symptom in new[] { true, false })
+                yield return FullscreenOptimizationsAdvisor.Advise(disabled, symptom).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

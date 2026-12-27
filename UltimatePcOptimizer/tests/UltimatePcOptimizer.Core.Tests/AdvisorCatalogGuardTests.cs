@@ -53,6 +53,7 @@ public class AdvisorCatalogGuardTests
         "FastSyncAdvisor",
         "FocusAssistAdvisor",
         "FrameGenerationAdvisor",
+        "FullscreenOptimizationsAdvisor",
         "GameDriveMediaAdvisor",
         "GpuPreferenceAdvisor",
         "HdrAdvisor",
