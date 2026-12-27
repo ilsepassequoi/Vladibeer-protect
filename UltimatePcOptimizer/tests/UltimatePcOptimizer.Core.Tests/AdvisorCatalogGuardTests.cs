@@ -68,6 +68,7 @@ public class AdvisorCatalogGuardTests
         "IntegrityCheckAdvisor",
         "Ipv6Advisor",
         "JumboFramesAdvisor",
+        "KeyboardActuationAdvisor",
         "KeyboardPollingAdvisor",
         "KeyboardRolloverAdvisor",
         "LiveWallpaperAdvisor",

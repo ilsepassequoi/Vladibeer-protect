@@ -738,6 +738,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var jumps in new[] { true, false })
             foreach (var cutsout in new[] { true, false })
                 yield return MouseLiftOffDistanceAdvisor.Advise(jumps, cutsout).Advice;
+
+        // Point d'actionnement / Rapid Trigger — ressenti d'entrée, pas de cadence
+        foreach (var hall in new[] { true, false })
+            foreach (var accidental in new[] { true, false })
+                foreach (var rapid in new[] { true, false })
+                    yield return KeyboardActuationAdvisor.Advise(hall, accidental, rapid).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
