@@ -64,6 +64,7 @@ public class AdvisorCatalogGuardTests
         "Ipv6Advisor",
         "JumboFramesAdvisor",
         "KeyboardPollingAdvisor",
+        "KeyboardRolloverAdvisor",
         "MemoryCapacityAdvisor",
         "MemoryCompressionAdvisor",
         "MemoryIntegrityAdvisor",

@@ -634,6 +634,13 @@ public class AdvisorHonestyInvariantTests
                 foreach (var heavy in new[] { true, false })
                     foreach (var stutter in new[] { true, false })
                         yield return SecondaryMonitorAdvisor.Advise(present, mismatch, heavy, stutter).Advice;
+
+        // Rollover clavier (anti-ghosting) — correction des appuis simultanés, pas la cadence
+        foreach (var cap in new[] { KeyboardRolloverCapability.Nkro, KeyboardRolloverCapability.SixKeyRollover,
+                     KeyboardRolloverCapability.Limited })
+            foreach (var enabled in new[] { true, false })
+                foreach (var ghosting in new[] { true, false })
+                    yield return KeyboardRolloverAdvisor.Advise(cap, enabled, ghosting).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
