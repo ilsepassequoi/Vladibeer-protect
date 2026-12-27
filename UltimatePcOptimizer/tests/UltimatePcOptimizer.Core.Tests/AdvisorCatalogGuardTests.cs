@@ -121,6 +121,7 @@ public class AdvisorCatalogGuardTests
         "TimerResolutionAdvisor",
         "UploadHeadroomAdvisor",
         "UpscalingAdvisor",
+        "UsbControllerSharingAdvisor",
         "UsbSelectiveSuspendAdvisor",
         "VramCapacityAdvisor",
         "WindowsUpdateInterruptionAdvisor",

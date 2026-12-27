@@ -647,6 +647,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var dgpu in new[] { true, false })
                 foreach (var integrated in new[] { true, false })
                     yield return DisplayOutputPortAdvisor.Advise(laptop, dgpu, integrated).Advice;
+
+        // Partage de contrôleur USB — fiabilité entrée/audio/capture, pas la cadence
+        foreach (var sharing in new[] { true, false })
+            foreach (var symptom in new[] { true, false })
+                yield return UsbControllerSharingAdvisor.Advise(sharing, symptom).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
