@@ -609,6 +609,13 @@ public class AdvisorHonestyInvariantTests
         foreach (var disabled in new[] { true, false })
             foreach (var symptom in new[] { true, false })
                 yield return FullscreenOptimizationsAdvisor.Advise(disabled, symptom).Advice;
+
+        // Mode de mise à l'échelle de l'affichage — géométrie/netteté/latence, pas la cadence
+        foreach (var native in new[] { true, false })
+            foreach (var mode in new[] { DisplayScalingMode.AspectRatio, DisplayScalingMode.FullScreenStretch,
+                         DisplayScalingMode.NoScalingCentered })
+                foreach (var scenario in Scenarios)
+                    yield return DisplayScalingModeAdvisor.Advise(native, mode, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

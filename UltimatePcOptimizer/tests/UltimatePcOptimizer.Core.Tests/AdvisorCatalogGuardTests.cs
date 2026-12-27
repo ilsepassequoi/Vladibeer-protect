@@ -44,6 +44,7 @@ public class AdvisorCatalogGuardTests
         "DisplayLinkBandwidthAdvisor",
         "DirectStorageAdvisor",
         "DisplayScalingAdvisor",
+        "DisplayScalingModeAdvisor",
         "DnsResolverAdvisor",
         "DownsamplingAdvisor",
         "DpcLatencyAdvisor",
