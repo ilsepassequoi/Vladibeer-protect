@@ -657,6 +657,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var suitable in new[] { true, false })
             foreach (var symptom in new[] { true, false })
                 yield return MouseSurfaceAdvisor.Advise(suitable, symptom).Advice;
+
+        // Connexion audio du casque — latence/qualité audio, pas la cadence
+        foreach (var conn in new[] { AudioConnectionType.Wired, AudioConnectionType.Wireless24Ghz, AudioConnectionType.Bluetooth })
+            foreach (var mic in new[] { true, false })
+                foreach (var scenario in Scenarios)
+                    yield return HeadsetAudioConnectionAdvisor.Advise(conn, mic, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

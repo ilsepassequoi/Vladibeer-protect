@@ -60,6 +60,7 @@ public class AdvisorCatalogGuardTests
         "GameDriveMediaAdvisor",
         "GpuPreferenceAdvisor",
         "HdrAdvisor",
+        "HeadsetAudioConnectionAdvisor",
         "InstantReplayAdvisor",
         "IntegrityCheckAdvisor",
         "Ipv6Advisor",
