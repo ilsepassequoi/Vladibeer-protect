@@ -627,6 +627,13 @@ public class AdvisorHonestyInvariantTests
         foreach (var max in new[] { 0, 60, 144, 240 })
             foreach (var selected in new[] { 0, 60, 144, 240 })
                 yield return RefreshRateSelectionAdvisor.Advise(max, selected).Advice;
+
+        // Second écran pendant le jeu — micro-saccades / usage GPU de fond, pas la cadence
+        foreach (var present in new[] { true, false })
+            foreach (var mismatch in new[] { true, false })
+                foreach (var heavy in new[] { true, false })
+                    foreach (var stutter in new[] { true, false })
+                        yield return SecondaryMonitorAdvisor.Advise(present, mismatch, heavy, stutter).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
