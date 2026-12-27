@@ -100,6 +100,15 @@ soutenu, et ça ne s'active pas globalement (c'est le moteur du jeu qui l'implé
 depuis Windows) ; distinct de `GameDriveMediaAdvisor` (type de support) et `ShaderCacheAdvisor` ;
 changement suggéré seulement pour mettre à jour les pilotes GPU quand NVMe + jeu compatible sont en
 place ; guidé, l'app ne modifie rien.
+En synthèse, **`StorageReadinessReport`** ✅ et testé — COMPOSE sans recalcul le support de jeu
+(`GameDriveMediaAdvisor`) et l'espace libre (`DiskSpaceAdvisor`) en UN niveau Prêt / Un point à améliorer /
+Action nécessaire + UNE étape prioritaire ; ordre honnête : espace CRITIQUE d'abord (peut bloquer mises à
+jour et cache de shaders), puis support HDD→SSD (confort chargements/streaming), puis espace BAS ; l'étape
+reprend mot pour mot le conseil dominant vérifié, le résumé n'énumère que verdicts + priorité ; si le support
+reste « inconnu » le résumé le signale au lieu de prétendre que tout est en ordre ; distinct de
+`HardwareCapacityReport` (CPU/RAM/VRAM) et `DirectStorageAdvisor` (API) — ici le SUBSTRAT de stockage ;
+jamais de FPS (chargements/streaming/évitement de blocages, pas la cadence) ; pas un conseiller (hors
+garde-fou) mais test anti-FPS dédié ; rejette les entrées nulles ; l'app ne déplace ni ne supprime rien.
 Côté thermique, **évaluation de la marge (✅ `ThermalHeadroomAssessor` : à partir d'une
 température mesurée et du point de throttling du composant, verdict Frais / Tiède / Chaud /
 Throttling + marge en °C ; actions de refroidissement guidées, jamais automatisées ; calcul
@@ -237,7 +246,7 @@ Contrainte respectée par conception : **ne jamais toucher à l'intégrité anti
 | 00/101 | Comparaison d'instantanés de réglages (avant → après) | ✅ (`TuningSnapshotComparer` : liste exactement les clés dont la valeur a changé — Modifiée / Apparue / Disparue, triées, avec « avant » et « après » ; sert à montrer précisément un lot d'optimisations et à vérifier qu'une restauration a bien remis les valeurs d'origine ; logique pure testée, ne lit ni n'écrit le système) |
 | 101 | Vérification d'une restauration | ✅ (`RestoreVerifier` : par sauvegarde, verdict Restaurée / Non restaurée / Inattendue / Non vérifiable en comparant la valeur relue à l'origine ET à la valeur appliquée — distingue « encore appliquée » d'« une valeur tierce » ; prudent sur les valeurs non lisibles (pas de faux positif) ; bilan chiffré ; logique pure testée) |
 | 102 | Sécurité applicative | ✅ (invariants + garanties de sécurité explicites dans le rapport) ; **conseil Intégrité de la mémoire `MemoryIntegrityAdvisor`** ✅ et testé : d'après la prise en charge VBS + l'état de l'Intégrité de la mémoire (Core Isolation / HVCI) + le scénario → verdict Non compatible / Activée (sécurité d'abord) / Désactivée (envisager de l'activer) ; VRAI compromis exposé honnêtement — la VBS protège le noyau contre des logiciels malveillants de bas niveau mais a parfois un coût processeur mesurable (creux de débit d'images sur machine ancienne/CPU-bound) ; l'app ne pousse JAMAIS à désactiver une protection par principe — quand c'est désactivé le conseil va dans le sens SÛR (l'activer), et quand c'est activé on ne suggère de l'arbitrer que sur une régression MESURÉE et un risque sciemment accepté ; désactiver n'« ajoute pas de FPS » (au mieux retire un surcoût, à mesurer) ; guidé (Sécurité Windows → Isolation du cœur), l'app ne modifie rien ; plateforme non compatible → verdict dédié) |
-| 103 | Tests unitaires et intégration | ✅ (2174 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers, + garde-fou de catalogue des conseillers par réflexion) |
+| 103 | Tests unitaires et intégration | ✅ (2181 tests du moteur, verts, + invariants du catalogue de règles, de sanction des cibles de registre et d'honnêteté des conseillers, + garde-fou de catalogue des conseillers par réflexion) |
 | 104 | Tests de compatibilité | 🔲 |
 | 105 | Tests de performance de l'outil | 🔲 |
 | 106 | Gestion des erreurs et récupération | ✅ (résultats typés + journal + classification des erreurs fiche 14) |
