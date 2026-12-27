@@ -728,6 +728,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var throttling in new[] { true, false })
             foreach (var loud in new[] { true, false })
                 yield return FanCurveAdvisor.Advise(throttling, loud).Advice;
+
+        // Palier DPI de la souris — anti-placebo, précision de visée, pas de cadence
+        foreach (var modern in new[] { true, false })
+            foreach (var nativeStep in new[] { true, false })
+                yield return MouseDpiStepAdvisor.Advise(modern, nativeStep).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
