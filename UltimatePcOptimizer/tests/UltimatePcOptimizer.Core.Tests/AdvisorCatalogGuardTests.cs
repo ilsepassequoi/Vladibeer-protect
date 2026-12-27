@@ -137,6 +137,7 @@ public class AdvisorCatalogGuardTests
         "VramHeadroomAdvisor",
         "VisualClarityEffectsAdvisor",
         "VSyncAdvisor",
+        "VrrFlickerAdvisor",
         "WifiLinkAdvisor",
         "WindowedGameOptimizationsAdvisor",
         "Win32PrioritySeparationAdvisor"

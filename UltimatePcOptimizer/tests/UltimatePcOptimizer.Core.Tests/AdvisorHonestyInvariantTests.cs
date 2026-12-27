@@ -695,6 +695,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var maint in new[] { true, false })
                 foreach (var min in new[] { true, false })
                     yield return OledBurnInCareAdvisor.Advise(oled, maint, min).Advice;
+
+        // Scintillement VRR — la parade plafonne la fréquence d'images, aucune promesse de FPS
+        foreach (var vrr in new[] { true, false })
+            foreach (var flicker in new[] { true, false })
+                foreach (var capped in new[] { true, false })
+                    yield return VrrFlickerAdvisor.Advise(vrr, flicker, capped).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
