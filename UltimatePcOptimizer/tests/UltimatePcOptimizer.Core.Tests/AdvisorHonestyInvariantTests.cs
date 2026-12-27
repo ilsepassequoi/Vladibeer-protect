@@ -616,6 +616,12 @@ public class AdvisorHonestyInvariantTests
                          DisplayScalingMode.NoScalingCentered })
                 foreach (var scenario in Scenarios)
                     yield return DisplayScalingModeAdvisor.Advise(native, mode, scenario).Advice;
+
+        // Exclusion antivirus d'un dossier de jeu — chargement / E-S de fond, pas la cadence
+        foreach (var av in new[] { true, false })
+            foreach (var excluded in new[] { true, false })
+                foreach (var stutter in new[] { true, false })
+                    yield return AntivirusExclusionAdvisor.Advise(av, excluded, stutter).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
