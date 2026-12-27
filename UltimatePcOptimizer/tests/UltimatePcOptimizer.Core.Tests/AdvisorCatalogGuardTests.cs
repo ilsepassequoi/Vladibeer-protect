@@ -71,6 +71,7 @@ public class AdvisorCatalogGuardTests
         "KeyboardActuationAdvisor",
         "KeyboardPollingAdvisor",
         "KeyboardRolloverAdvisor",
+        "LaunchOptionsAdvisor",
         "LiveWallpaperAdvisor",
         "MaximumProcessorStateAdvisor",
         "MemoryCapacityAdvisor",
