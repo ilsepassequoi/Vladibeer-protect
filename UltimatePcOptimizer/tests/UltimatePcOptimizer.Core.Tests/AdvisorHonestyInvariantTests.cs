@@ -733,6 +733,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var modern in new[] { true, false })
             foreach (var nativeStep in new[] { true, false })
                 yield return MouseDpiStepAdvisor.Advise(modern, nativeStep).Advice;
+
+        // Distance de décollement (LOD) — constance du suivi, pas de cadence
+        foreach (var jumps in new[] { true, false })
+            foreach (var cutsout in new[] { true, false })
+                yield return MouseLiftOffDistanceAdvisor.Advise(jumps, cutsout).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
