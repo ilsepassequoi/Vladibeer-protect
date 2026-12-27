@@ -29,6 +29,7 @@ public class AdvisorCatalogGuardTests
         "AudioSampleRateAdvisor",
         "BFramesAdvisor",
         "BacklightStrobingAdvisor",
+        "CaseAirflowAdvisor",
         "CommunicationsDuckingAdvisor",
         "ComponentStoreAdvisor",
         "ConnectionMediumAdvisor",

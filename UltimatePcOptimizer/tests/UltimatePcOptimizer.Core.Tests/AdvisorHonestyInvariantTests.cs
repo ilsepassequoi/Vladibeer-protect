@@ -760,6 +760,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var old in new[] { true, false })
                 foreach (var ruledOut in new[] { true, false })
                     yield return ThermalPasteAdvisor.Advise(throttling, old, ruledOut).Advice;
+
+        // Flux d'air / poussière — cause la moins chère, jamais de cadence
+        foreach (var throttling in new[] { true, false })
+            foreach (var dust in new[] { true, false })
+                foreach (var obstructed in new[] { true, false })
+                    yield return CaseAirflowAdvisor.Advise(throttling, dust, obstructed).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
