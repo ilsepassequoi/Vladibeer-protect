@@ -33,6 +33,7 @@ public class AdvisorCatalogGuardTests
         "ComponentStoreAdvisor",
         "ConnectionMediumAdvisor",
         "ControllerConnectionAdvisor",
+        "ControllerDeadzoneAdvisor",
         "ChromaSubsamplingAdvisor",
         "ColorBitDepthAdvisor",
         "ColorRangeAdvisor",

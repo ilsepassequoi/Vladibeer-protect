@@ -701,6 +701,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var flicker in new[] { true, false })
                 foreach (var capped in new[] { true, false })
                     yield return VrrFlickerAdvisor.Advise(vrr, flicker, capped).Advice;
+
+        // Zone morte de la manette — précision d'entrée, pas de cadence
+        foreach (var drift in new[] { true, false })
+            foreach (var sluggish in new[] { true, false })
+                yield return ControllerDeadzoneAdvisor.Advise(drift, sluggish).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
