@@ -766,6 +766,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var dust in new[] { true, false })
                 foreach (var obstructed in new[] { true, false })
                     yield return CaseAirflowAdvisor.Advise(throttling, dust, obstructed).Advice;
+
+        // Adéquation de l'alimentation (PSU) — jamais de cadence
+        foreach (var instability in new[] { true, false })
+            foreach (var meets in new[] { true, false })
+                yield return PsuAdequacyAdvisor.Advise(instability, meets).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

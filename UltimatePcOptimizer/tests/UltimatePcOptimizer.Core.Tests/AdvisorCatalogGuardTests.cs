@@ -107,6 +107,7 @@ public class AdvisorCatalogGuardTests
         "PowerSourceAdvisor",
         "PowerThrottlingAdvisor",
         "ProcessPriorityAdvisor",
+        "PsuAdequacyAdvisor",
         "QosDscpAdvisor",
         "RawInputAdvisor",
         "RefreshRateAdvisor",
