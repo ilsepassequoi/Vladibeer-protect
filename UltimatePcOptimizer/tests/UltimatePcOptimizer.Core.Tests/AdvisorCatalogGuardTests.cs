@@ -129,6 +129,7 @@ public class AdvisorCatalogGuardTests
         "TelemetryServiceAdvisor",
         "TextureFilteringAdvisor",
         "TimerResolutionAdvisor",
+        "UndervoltAdvisor",
         "UploadHeadroomAdvisor",
         "UpscalingAdvisor",
         "UsbControllerSharingAdvisor",

@@ -717,6 +717,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var gameMode in new[] { true, false })
                 foreach (var locked in new[] { true, false })
                     yield return WindowsKeyLockAdvisor.Advise(accidental, gameMode, locked).Advice;
+
+        // Undervolting — aide seulement si limité thermiquement, jamais une promesse de FPS
+        foreach (var throttling in new[] { true, false })
+            foreach (var applied in new[] { true, false })
+                foreach (var tested in new[] { true, false })
+                    yield return UndervoltAdvisor.Advise(throttling, applied, tested).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
