@@ -669,6 +669,10 @@ public class AdvisorHonestyInvariantTests
             foreach (var pauses in new[] { true, false })
                 foreach (var secondMonitor in new[] { true, false })
                     yield return LiveWallpaperAdvisor.Advise(active, pauses, secondMonitor).Advice;
+
+        // État minimal du processeur — gestion des fréquences, pas la cadence
+        for (int pct = -5; pct <= 105; pct += 5)
+            yield return MinimumProcessorStateAdvisor.Advise(pct).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
