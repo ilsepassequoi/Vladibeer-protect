@@ -652,6 +652,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var sharing in new[] { true, false })
             foreach (var symptom in new[] { true, false })
                 yield return UsbControllerSharingAdvisor.Advise(sharing, symptom).Advice;
+
+        // Surface de souris — précision de suivi de l'entrée, pas la cadence
+        foreach (var suitable in new[] { true, false })
+            foreach (var symptom in new[] { true, false })
+                yield return MouseSurfaceAdvisor.Advise(suitable, symptom).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
