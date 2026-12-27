@@ -92,6 +92,7 @@ public class AdvisorCatalogGuardTests
         "QosDscpAdvisor",
         "RawInputAdvisor",
         "RefreshRateAdvisor",
+        "RefreshRateSelectionAdvisor",
         "ResizableBarAdvisor",
         "ResolutionScalingAdvisor",
         "RestorePointAdvisor",

@@ -622,6 +622,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var excluded in new[] { true, false })
                 foreach (var stutter in new[] { true, false })
                     yield return AntivirusExclusionAdvisor.Advise(av, excluded, stutter).Advice;
+
+        // Fréquence d'affichage sélectionnée vs max — fréquence d'affichage, pas la cadence rendue
+        foreach (var max in new[] { 0, 60, 144, 240 })
+            foreach (var selected in new[] { 0, 60, 144, 240 })
+                yield return RefreshRateSelectionAdvisor.Advise(max, selected).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
