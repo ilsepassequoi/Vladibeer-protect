@@ -98,6 +98,7 @@ public class AdvisorCatalogGuardTests
         "SimultaneousMultithreadingAdvisor",
         "SpatialAudioAdvisor",
         "SqmShaperAdvisor",
+        "SrgbClampAdvisor",
         "StorageOptimizeAdvisor",
         "StreamAudioBitrateAdvisor",
         "StreamHealthAdvisor",

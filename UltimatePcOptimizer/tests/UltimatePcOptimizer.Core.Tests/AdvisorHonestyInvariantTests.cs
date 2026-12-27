@@ -592,6 +592,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var enabled in new[] { true, false })
                 foreach (var scenario in Scenarios)
                     yield return RawInputAdvisor.Advise(available, enabled, scenario).Advice;
+
+        // Bridage sRGB (gamme étendue) — fidélité des couleurs, pas la cadence
+        foreach (var wide in new[] { true, false })
+            foreach (var clamp in new[] { true, false })
+                foreach (var hdr in new[] { true, false })
+                    yield return SrgbClampAdvisor.Advise(wide, clamp, hdr).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
