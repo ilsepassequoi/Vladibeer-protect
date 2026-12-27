@@ -706,6 +706,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var drift in new[] { true, false })
             foreach (var sluggish in new[] { true, false })
                 yield return ControllerDeadzoneAdvisor.Advise(drift, sluggish).Advice;
+
+        // SOCD / « Snap Tap » — intégrité (risque de bannissement), jamais une promesse de FPS
+        foreach (var enabled in new[] { true, false })
+            foreach (SocdGamePolicy policy in Enum.GetValues(typeof(SocdGamePolicy)))
+                yield return SnapTapSocdAdvisor.Advise(enabled, policy).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

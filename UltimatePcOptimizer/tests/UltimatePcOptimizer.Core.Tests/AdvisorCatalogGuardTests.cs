@@ -113,6 +113,7 @@ public class AdvisorCatalogGuardTests
         "ShaderCacheAdvisor",
         "ShadowBoostAdvisor",
         "SimultaneousMultithreadingAdvisor",
+        "SnapTapSocdAdvisor",
         "SpatialAudioAdvisor",
         "SqmShaperAdvisor",
         "SrgbClampAdvisor",
