@@ -749,6 +749,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var priority in new[] { true, false })
             foreach (var behavior in new[] { true, false })
                 yield return LaunchOptionsAdvisor.Advise(priority, behavior).Advice;
+
+        // Overclock GPU — anti-overhype, jamais de cadence
+        foreach (var applied in new[] { true, false })
+            foreach (var tested in new[] { true, false })
+                yield return GpuOverclockAdvisor.Advise(applied, tested).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
