@@ -121,6 +121,7 @@ public class AdvisorCatalogGuardTests
         "SearchIndexingAdvisor",
         "SecondaryMonitorAdvisor",
         "SecureBootGamingAdvisor",
+        "ServerRegionAdvisor",
         "ShaderCacheAdvisor",
         "ShadowBoostAdvisor",
         "SimultaneousMultithreadingAdvisor",

@@ -787,6 +787,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var nat in new[] { NatType.Open, NatType.Moderate, NatType.Strict, NatType.Unknown })
             foreach (var issues in new[] { true, false })
                 yield return NatTypeAdvisor.Advise(nat, issues).Advice;
+
+        // Choix de la région / du serveur — ping, jamais de cadence
+        foreach (var highPing in new[] { true, false })
+            foreach (var nearest in new[] { true, false })
+                yield return ServerRegionAdvisor.Advise(highPing, nearest).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
