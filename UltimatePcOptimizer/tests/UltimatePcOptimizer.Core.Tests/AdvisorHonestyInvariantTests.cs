@@ -907,6 +907,12 @@ public class AdvisorHonestyInvariantTests
                 foreach (var ac in new[] { true, false })
                     foreach (var laptop in new[] { true, false })
                         yield return PowerModeSliderAdvisor.Advise(slider, setting, ac, laptop).Advice;
+
+        // Renforcement de netteté — piqué perçu, jamais de cadence
+        foreach (var enabled in new[] { true, false })
+            foreach (var upscale in new[] { true, false })
+                foreach (var over in new[] { true, false })
+                    yield return ImageSharpeningAdvisor.Advise(enabled, upscale, over).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

@@ -76,6 +76,7 @@ public class AdvisorCatalogGuardTests
         "GpuSchedulingAdvisor",
         "HdrAdvisor",
         "HeadsetAudioConnectionAdvisor",
+        "ImageSharpeningAdvisor",
         "InstantReplayAdvisor",
         "IntegerScalingAdvisor",
         "IntegrityCheckAdvisor",
