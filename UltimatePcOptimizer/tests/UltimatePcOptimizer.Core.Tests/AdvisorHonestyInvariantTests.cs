@@ -934,6 +934,12 @@ public class AdvisorHonestyInvariantTests
         foreach (AudioBitDepth depth in System.Enum.GetValues(typeof(AudioBitDepth)))
             foreach (var glitches in new[] { true, false })
                 yield return AudioBitDepthAdvisor.Advise(depth, glitches).Advice;
+
+        // Champ de vision (FOV) — préférence au coût mineur, jamais de cadence
+        foreach (UsageScenario scenario in System.Enum.GetValues(typeof(UsageScenario)))
+            foreach (var bothers in new[] { true, false })
+                foreach (var limited in new[] { true, false })
+                    yield return FieldOfViewAdvisor.Advise(scenario, bothers, limited).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

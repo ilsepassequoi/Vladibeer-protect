@@ -68,6 +68,7 @@ public class AdvisorCatalogGuardTests
         "FanCurveAdvisor",
         "FastStartupAdvisor",
         "FastSyncAdvisor",
+        "FieldOfViewAdvisor",
         "FocusAssistAdvisor",
         "FrameGenerationAdvisor",
         "FullscreenOptimizationsAdvisor",
