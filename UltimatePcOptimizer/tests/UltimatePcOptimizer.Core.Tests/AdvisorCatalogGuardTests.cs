@@ -44,6 +44,7 @@ public class AdvisorCatalogGuardTests
         "CpuCoreAdvisor",
         "DeliveryOptimizationAdvisor",
         "DiskSpaceAdvisor",
+        "DisplayCableAdvisor",
         "DisplayLinkBandwidthAdvisor",
         "DisplayOutputPortAdvisor",
         "DirectStorageAdvisor",

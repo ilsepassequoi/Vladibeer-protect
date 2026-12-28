@@ -771,6 +771,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var instability in new[] { true, false })
             foreach (var meets in new[] { true, false })
                 yield return PsuAdequacyAdvisor.Advise(instability, meets).Advice;
+
+        // Qualité du câble d'affichage — restaure le signal, jamais de cadence
+        foreach (var issues in new[] { true, false })
+            foreach (var certified in new[] { true, false })
+                yield return DisplayCableAdvisor.Advise(issues, certified).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
