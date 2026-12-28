@@ -111,6 +111,7 @@ public class AdvisorCatalogGuardTests
         "NetworkAdapterTuningAdvisor",
         "NetworkLinkAdvisor",
         "NetworkThrottlingIndexAdvisor",
+        "NightLightAdvisor",
         "OledBurnInCareAdvisor",
         "OverlayConflictAdvisor",
         "PagefileAdvisor",

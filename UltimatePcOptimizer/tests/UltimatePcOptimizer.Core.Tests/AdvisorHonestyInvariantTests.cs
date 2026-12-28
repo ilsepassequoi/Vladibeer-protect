@@ -913,6 +913,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var upscale in new[] { true, false })
                 foreach (var over in new[] { true, false })
                     yield return ImageSharpeningAdvisor.Advise(enabled, upscale, over).Advice;
+
+        // Éclairage nocturne — confort / justesse des couleurs, jamais de cadence
+        foreach (var on in new[] { true, false })
+            foreach (var colorAccuracy in new[] { true, false })
+                yield return NightLightAdvisor.Advise(on, colorAccuracy).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
