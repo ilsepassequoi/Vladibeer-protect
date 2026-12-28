@@ -841,6 +841,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var atMaxDist in new[] { true, false })
                 foreach (var competitive in new[] { true, false })
                     yield return DrawDistanceAdvisor.Advise(cpuBound, atMaxDist, competitive).Advice;
+
+        // Réflexions — levier GPU de coût moyen, jamais de cadence chiffrée
+        foreach (ReflectionsMethod reflMethod in System.Enum.GetValues(typeof(ReflectionsMethod)))
+            foreach (var gpuBound in new[] { true, false })
+                yield return ReflectionsAdvisor.Advise(reflMethod, gpuBound).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
