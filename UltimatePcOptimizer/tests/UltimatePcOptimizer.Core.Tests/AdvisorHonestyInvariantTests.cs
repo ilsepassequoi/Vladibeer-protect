@@ -923,6 +923,12 @@ public class AdvisorHonestyInvariantTests
         foreach (TcpAutotuningLevel level in System.Enum.GetValues(typeof(TcpAutotuningLevel)))
             foreach (var broken in new[] { true, false })
                 yield return TcpAutotuningAdvisor.Advise(level, broken).Advice;
+
+        // Optimisation des threads du pilote — Auto gère le multithread, jamais de cadence
+        foreach (ThreadedOptimizationSetting setting in
+                 System.Enum.GetValues(typeof(ThreadedOptimizationSetting)))
+            foreach (var troubleshoot in new[] { true, false })
+                yield return ThreadedOptimizationAdvisor.Advise(setting, troubleshoot).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

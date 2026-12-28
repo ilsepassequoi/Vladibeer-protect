@@ -162,6 +162,7 @@ public class AdvisorCatalogGuardTests
         "TextureFilteringAdvisor",
         "TextureQualityAdvisor",
         "ThermalPasteAdvisor",
+        "ThreadedOptimizationAdvisor",
         "TimerResolutionAdvisor",
         "UndervoltAdvisor",
         "UploadHeadroomAdvisor",
