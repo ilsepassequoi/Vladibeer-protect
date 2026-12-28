@@ -857,6 +857,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var gpuBound in new[] { true, false })
                 foreach (var over in new[] { true, false })
                     yield return TessellationAdvisor.Advise(tessMode, gpuBound, over).Advice;
+
+        // Bloom / lens flare — clarté cosmétique, jamais de cadence chiffrée
+        foreach (var bloom in new[] { true, false })
+            foreach (var lensFlare in new[] { true, false })
+                foreach (var clarity in new[] { true, false })
+                    yield return BloomLensFlareAdvisor.Advise(bloom, lensFlare, clarity).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
