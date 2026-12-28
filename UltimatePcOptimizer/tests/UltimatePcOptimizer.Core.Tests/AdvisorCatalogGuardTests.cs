@@ -102,6 +102,7 @@ public class AdvisorCatalogGuardTests
         "MouseInputAdvisor",
         "MouseLiftOffDistanceAdvisor",
         "MouseSurfaceAdvisor",
+        "MsiModeAdvisor",
         "MultiPlaneOverlayAdvisor",
         "MuxSwitchAdvisor",
         "NagleAdvisor",

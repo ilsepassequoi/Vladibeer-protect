@@ -889,6 +889,11 @@ public class AdvisorHonestyInvariantTests
         foreach (VibranceSetting vibrance in System.Enum.GetValues(typeof(VibranceSetting)))
             foreach (var competitive in new[] { true, false })
                 yield return DigitalVibranceAdvisor.Advise(vibrance, competitive).Advice;
+
+        // Mode MSI — latence DPC, jamais de cadence
+        foreach (var msi in new[] { true, false })
+            foreach (var symptom in new[] { true, false })
+                yield return MsiModeAdvisor.Advise(msi, symptom).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
