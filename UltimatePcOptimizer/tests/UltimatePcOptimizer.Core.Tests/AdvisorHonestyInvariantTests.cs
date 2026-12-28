@@ -894,6 +894,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var msi in new[] { true, false })
             foreach (var symptom in new[] { true, false })
                 yield return MsiModeAdvisor.Advise(msi, symptom).Advice;
+
+        // Volet de widgets — confort / activité de fond, jamais de cadence
+        foreach (var enabled in new[] { true, false })
+            foreach (var uses in new[] { true, false })
+                foreach (var hover in new[] { true, false })
+                    yield return WidgetsBoardAdvisor.Advise(enabled, uses, hover).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

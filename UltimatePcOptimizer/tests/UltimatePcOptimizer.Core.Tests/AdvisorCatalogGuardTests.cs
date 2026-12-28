@@ -165,6 +165,7 @@ public class AdvisorCatalogGuardTests
         "UsbControllerSharingAdvisor",
         "UsbSelectiveSuspendAdvisor",
         "VramCapacityAdvisor",
+        "WidgetsBoardAdvisor",
         "WindowsKeyLockAdvisor",
         "WindowsUpdateInterruptionAdvisor",
         "WindowsVisualEffectsAdvisor",
