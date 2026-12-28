@@ -50,6 +50,7 @@ public class AdvisorCatalogGuardTests
         "CpuMitigationsAdvisor",
         "DefaultCommunicationDeviceAdvisor",
         "DeliveryOptimizationAdvisor",
+        "DigitalVibranceAdvisor",
         "DiskSpaceAdvisor",
         "DisplayCableAdvisor",
         "DisplayLinkBandwidthAdvisor",

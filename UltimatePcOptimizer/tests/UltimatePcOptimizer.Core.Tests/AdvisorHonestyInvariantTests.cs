@@ -884,6 +884,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var large in new[] { true, false })
                 foreach (var comp in new[] { true, false })
                     yield return CloudSyncAdvisor.Advise(running, large, comp).Advice;
+
+        // Vibrance numérique — visibilité/préférence, jamais de cadence
+        foreach (VibranceSetting vibrance in System.Enum.GetValues(typeof(VibranceSetting)))
+            foreach (var competitive in new[] { true, false })
+                yield return DigitalVibranceAdvisor.Advise(vibrance, competitive).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
