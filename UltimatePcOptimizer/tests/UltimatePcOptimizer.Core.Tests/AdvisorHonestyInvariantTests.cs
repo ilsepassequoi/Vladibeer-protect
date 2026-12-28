@@ -797,6 +797,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var chatter in new[] { true, false })
             foreach (var wantsLatency in new[] { true, false })
                 yield return MouseDebounceAdvisor.Advise(chatter, wantsLatency).Advice;
+
+        // Snapping d'angle / lissage de la souris — fidélité de l'entrée, jamais de cadence
+        foreach (var snap in new[] { true, false })
+            foreach (var smooth in new[] { true, false })
+                yield return AngleSnappingAdvisor.Advise(snap, smooth).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
