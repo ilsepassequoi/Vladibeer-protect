@@ -835,6 +835,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var vramLimited in new[] { true, false })
             foreach (var atMax in new[] { true, false })
                 yield return TextureQualityAdvisor.Advise(vramLimited, atMax).Advice;
+
+        // Distance d'affichage — levier CPU, jamais de cadence chiffrée
+        foreach (var cpuBound in new[] { true, false })
+            foreach (var atMaxDist in new[] { true, false })
+                foreach (var competitive in new[] { true, false })
+                    yield return DrawDistanceAdvisor.Advise(cpuBound, atMaxDist, competitive).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

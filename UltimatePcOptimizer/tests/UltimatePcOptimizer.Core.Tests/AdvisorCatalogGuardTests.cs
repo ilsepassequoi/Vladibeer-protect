@@ -56,6 +56,7 @@ public class AdvisorCatalogGuardTests
         "DnsResolverAdvisor",
         "DownsamplingAdvisor",
         "DpcLatencyAdvisor",
+        "DrawDistanceAdvisor",
         "DriverBranchAdvisor",
         "EncoderPresetAdvisor",
         "FanCurveAdvisor",
