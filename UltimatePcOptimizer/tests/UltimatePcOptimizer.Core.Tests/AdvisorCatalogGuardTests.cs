@@ -22,6 +22,7 @@ public class AdvisorCatalogGuardTests
     {
         "AccessibilityShortcutAdvisor",
         "AdaptiveSyncAdvisor",
+        "AmbientOcclusionAdvisor",
         "AmdAntiLagAdvisor",
         "AngleSnappingAdvisor",
         "AntiAliasingAdvisor",

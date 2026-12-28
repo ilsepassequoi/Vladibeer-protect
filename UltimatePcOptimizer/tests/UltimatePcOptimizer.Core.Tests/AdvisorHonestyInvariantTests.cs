@@ -825,6 +825,11 @@ public class AdvisorHonestyInvariantTests
         foreach (ShadowQualityLevel shLevel in System.Enum.GetValues(typeof(ShadowQualityLevel)))
             foreach (var gpuBound in new[] { true, false })
                 yield return ShadowQualityAdvisor.Advise(shLevel, gpuBound).Advice;
+
+        // Occlusion ambiante — arbitrage relief/coût, jamais de cadence chiffrée
+        foreach (AmbientOcclusionMethod aoMethod in System.Enum.GetValues(typeof(AmbientOcclusionMethod)))
+            foreach (var gpuBound in new[] { true, false })
+                yield return AmbientOcclusionAdvisor.Advise(aoMethod, gpuBound).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
