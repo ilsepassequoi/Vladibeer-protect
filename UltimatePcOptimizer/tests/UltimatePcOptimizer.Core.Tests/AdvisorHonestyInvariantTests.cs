@@ -820,6 +820,11 @@ public class AdvisorHonestyInvariantTests
                 foreach (var gpuBound in new[] { true, false })
                     foreach (UsageScenario rtScenario in System.Enum.GetValues(typeof(UsageScenario)))
                         yield return RayTracingAdvisor.Advise(supported, enabled, gpuBound, rtScenario).Advice;
+
+        // Qualité des ombres — arbitrage qualité/coût, jamais de cadence chiffrée
+        foreach (ShadowQualityLevel shLevel in System.Enum.GetValues(typeof(ShadowQualityLevel)))
+            foreach (var gpuBound in new[] { true, false })
+                yield return ShadowQualityAdvisor.Advise(shLevel, gpuBound).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
