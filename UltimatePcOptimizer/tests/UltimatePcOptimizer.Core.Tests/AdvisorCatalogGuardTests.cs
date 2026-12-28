@@ -146,6 +146,7 @@ public class AdvisorCatalogGuardTests
         "SysMainAdvisor",
         "TelemetryServiceAdvisor",
         "TextureFilteringAdvisor",
+        "TextureQualityAdvisor",
         "ThermalPasteAdvisor",
         "TimerResolutionAdvisor",
         "UndervoltAdvisor",

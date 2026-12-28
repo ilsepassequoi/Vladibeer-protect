@@ -830,6 +830,11 @@ public class AdvisorHonestyInvariantTests
         foreach (AmbientOcclusionMethod aoMethod in System.Enum.GetValues(typeof(AmbientOcclusionMethod)))
             foreach (var gpuBound in new[] { true, false })
                 yield return AmbientOcclusionAdvisor.Advise(aoMethod, gpuBound).Advice;
+
+        // Qualité des textures — dépend de la VRAM, jamais de cadence
+        foreach (var vramLimited in new[] { true, false })
+            foreach (var atMax in new[] { true, false })
+                yield return TextureQualityAdvisor.Advise(vramLimited, atMax).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
