@@ -156,6 +156,7 @@ public class AdvisorCatalogGuardTests
         "StreamingBitrateAdvisor",
         "StorageSenseAdvisor",
         "SysMainAdvisor",
+        "TcpAutotuningAdvisor",
         "TelemetryServiceAdvisor",
         "TessellationAdvisor",
         "TextureFilteringAdvisor",

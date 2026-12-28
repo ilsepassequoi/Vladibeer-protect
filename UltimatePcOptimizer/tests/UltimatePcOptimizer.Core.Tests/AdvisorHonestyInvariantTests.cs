@@ -918,6 +918,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var on in new[] { true, false })
             foreach (var colorAccuracy in new[] { true, false })
                 yield return NightLightAdvisor.Advise(on, colorAccuracy).Advice;
+
+        // Autotuning TCP — débit, jamais de cadence ni de ping
+        foreach (TcpAutotuningLevel level in System.Enum.GetValues(typeof(TcpAutotuningLevel)))
+            foreach (var broken in new[] { true, false })
+                yield return TcpAutotuningAdvisor.Advise(level, broken).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
