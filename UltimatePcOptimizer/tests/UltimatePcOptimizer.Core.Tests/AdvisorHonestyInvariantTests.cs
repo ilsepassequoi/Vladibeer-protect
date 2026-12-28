@@ -851,6 +851,12 @@ public class AdvisorHonestyInvariantTests
         foreach (VolumetricQuality volQuality in System.Enum.GetValues(typeof(VolumetricQuality)))
             foreach (var gpuBound in new[] { true, false })
                 yield return VolumetricEffectsAdvisor.Advise(volQuality, gpuBound).Advice;
+
+        // Tessellation — plafond pilote ciblé, jamais de cadence chiffrée
+        foreach (TessellationDriverMode tessMode in System.Enum.GetValues(typeof(TessellationDriverMode)))
+            foreach (var gpuBound in new[] { true, false })
+                foreach (var over in new[] { true, false })
+                    yield return TessellationAdvisor.Advise(tessMode, gpuBound, over).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
