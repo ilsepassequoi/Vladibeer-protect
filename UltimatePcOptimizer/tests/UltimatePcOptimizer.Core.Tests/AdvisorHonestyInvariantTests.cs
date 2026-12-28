@@ -846,6 +846,11 @@ public class AdvisorHonestyInvariantTests
         foreach (ReflectionsMethod reflMethod in System.Enum.GetValues(typeof(ReflectionsMethod)))
             foreach (var gpuBound in new[] { true, false })
                 yield return ReflectionsAdvisor.Advise(reflMethod, gpuBound).Advice;
+
+        // Effets volumétriques — gros levier GPU, jamais de cadence chiffrée
+        foreach (VolumetricQuality volQuality in System.Enum.GetValues(typeof(VolumetricQuality)))
+            foreach (var gpuBound in new[] { true, false })
+                yield return VolumetricEffectsAdvisor.Advise(volQuality, gpuBound).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

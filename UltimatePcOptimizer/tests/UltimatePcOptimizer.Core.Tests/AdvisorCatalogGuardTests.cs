@@ -163,6 +163,7 @@ public class AdvisorCatalogGuardTests
         "WriteCachingAdvisor",
         "VramHeadroomAdvisor",
         "VisualClarityEffectsAdvisor",
+        "VolumetricEffectsAdvisor",
         "VSyncAdvisor",
         "VrrFlickerAdvisor",
         "WifiLinkAdvisor",
