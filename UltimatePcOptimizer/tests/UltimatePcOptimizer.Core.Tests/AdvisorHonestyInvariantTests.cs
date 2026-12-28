@@ -878,6 +878,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var disabled in new[] { true, false })
             foreach (var modern in new[] { true, false })
                 yield return CpuMitigationsAdvisor.Advise(disabled, modern).Advice;
+
+        // Synchronisation cloud — activité de fond, jamais de cadence
+        foreach (var running in new[] { true, false })
+            foreach (var large in new[] { true, false })
+                foreach (var comp in new[] { true, false })
+                    yield return CloudSyncAdvisor.Advise(running, large, comp).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
