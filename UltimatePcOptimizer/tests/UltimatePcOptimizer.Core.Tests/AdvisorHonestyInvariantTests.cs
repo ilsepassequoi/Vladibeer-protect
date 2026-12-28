@@ -792,6 +792,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var highPing in new[] { true, false })
             foreach (var nearest in new[] { true, false })
                 yield return ServerRegionAdvisor.Advise(highPing, nearest).Advice;
+
+        // Anti-rebond (debounce) de la souris — latence/fiabilité du clic, jamais de cadence
+        foreach (var chatter in new[] { true, false })
+            foreach (var wantsLatency in new[] { true, false })
+                yield return MouseDebounceAdvisor.Advise(chatter, wantsLatency).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

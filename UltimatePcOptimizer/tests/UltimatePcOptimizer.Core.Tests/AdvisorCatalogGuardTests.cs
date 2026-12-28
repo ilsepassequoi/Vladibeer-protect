@@ -88,6 +88,7 @@ public class AdvisorCatalogGuardTests
         "MonitorInputLagModeAdvisor",
         "MonitorOverdriveAdvisor",
         "MonitorRefreshOverclockAdvisor",
+        "MouseDebounceAdvisor",
         "MouseDpiStepAdvisor",
         "MouseInputAdvisor",
         "MouseLiftOffDistanceAdvisor",
