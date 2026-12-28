@@ -776,6 +776,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var issues in new[] { true, false })
             foreach (var certified in new[] { true, false })
                 yield return DisplayCableAdvisor.Advise(issues, certified).Advice;
+
+        // Mise à l'échelle entière — clarté/préférence, jamais de cadence
+        foreach (var below in new[] { true, false })
+            foreach (var divisor in new[] { true, false })
+                foreach (var enabled in new[] { true, false })
+                    yield return IntegerScalingAdvisor.Advise(below, divisor, enabled).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

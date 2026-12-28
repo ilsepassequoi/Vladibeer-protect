@@ -68,6 +68,7 @@ public class AdvisorCatalogGuardTests
         "HdrAdvisor",
         "HeadsetAudioConnectionAdvisor",
         "InstantReplayAdvisor",
+        "IntegerScalingAdvisor",
         "IntegrityCheckAdvisor",
         "Ipv6Advisor",
         "JumboFramesAdvisor",
