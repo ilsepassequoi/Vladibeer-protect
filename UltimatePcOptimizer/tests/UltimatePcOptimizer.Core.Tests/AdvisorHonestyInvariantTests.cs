@@ -813,6 +813,13 @@ public class AdvisorHonestyInvariantTests
         foreach (AntiAliasingMethod aaMethod in System.Enum.GetValues(typeof(AntiAliasingMethod)))
             foreach (var gpuBound in new[] { true, false })
                 yield return AntiAliasingAdvisor.Advise(aaMethod, gpuBound).Advice;
+
+        // Lancer de rayons — arbitrage qualité/coût, jamais de cadence chiffrée
+        foreach (var supported in new[] { true, false })
+            foreach (var enabled in new[] { true, false })
+                foreach (var gpuBound in new[] { true, false })
+                    foreach (UsageScenario rtScenario in System.Enum.GetValues(typeof(UsageScenario)))
+                        yield return RayTracingAdvisor.Advise(supported, enabled, gpuBound, rtScenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

@@ -116,6 +116,7 @@ public class AdvisorCatalogGuardTests
         "PsuAdequacyAdvisor",
         "QosDscpAdvisor",
         "RawInputAdvisor",
+        "RayTracingAdvisor",
         "RefreshRateAdvisor",
         "RefreshRateSelectionAdvisor",
         "ResizableBarAdvisor",
