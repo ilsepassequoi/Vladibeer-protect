@@ -808,6 +808,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var flushingDisabled in new[] { true, false })
                 foreach (var backup in new[] { true, false })
                     yield return WriteCachingAdvisor.Advise(caching, flushingDisabled, backup).Advice;
+
+        // Anticrénelage — arbitrage netteté/performance, jamais de cadence chiffrée
+        foreach (AntiAliasingMethod aaMethod in System.Enum.GetValues(typeof(AntiAliasingMethod)))
+            foreach (var gpuBound in new[] { true, false })
+                yield return AntiAliasingAdvisor.Advise(aaMethod, gpuBound).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

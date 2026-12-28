@@ -24,6 +24,7 @@ public class AdvisorCatalogGuardTests
         "AdaptiveSyncAdvisor",
         "AmdAntiLagAdvisor",
         "AngleSnappingAdvisor",
+        "AntiAliasingAdvisor",
         "AntivirusExclusionAdvisor",
         "AudioEnhancementsAdvisor",
         "AudioExclusiveModeAdvisor",
