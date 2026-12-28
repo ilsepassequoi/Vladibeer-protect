@@ -153,6 +153,7 @@ public class AdvisorCatalogGuardTests
         "WindowsKeyLockAdvisor",
         "WindowsUpdateInterruptionAdvisor",
         "WindowsVisualEffectsAdvisor",
+        "WriteCachingAdvisor",
         "VramHeadroomAdvisor",
         "VisualClarityEffectsAdvisor",
         "VSyncAdvisor",

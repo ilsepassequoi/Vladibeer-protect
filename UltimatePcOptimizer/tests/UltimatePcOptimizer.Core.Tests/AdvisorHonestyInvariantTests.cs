@@ -802,6 +802,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var snap in new[] { true, false })
             foreach (var smooth in new[] { true, false })
                 yield return AngleSnappingAdvisor.Advise(snap, smooth).Advice;
+
+        // Cache d'écriture du disque — débit d'écriture / sécurité, jamais de cadence
+        foreach (var caching in new[] { true, false })
+            foreach (var flushingDisabled in new[] { true, false })
+                foreach (var backup in new[] { true, false })
+                    yield return WriteCachingAdvisor.Advise(caching, flushingDisabled, backup).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
