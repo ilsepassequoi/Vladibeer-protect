@@ -873,6 +873,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var same in new[] { true, false })
             foreach (var intentional in new[] { true, false })
                 yield return DefaultCommunicationDeviceAdvisor.Advise(same, intentional).Advice;
+
+        // Atténuations CPU — arbitrage sécurité/performance, jamais de cadence
+        foreach (var disabled in new[] { true, false })
+            foreach (var modern in new[] { true, false })
+                yield return CpuMitigationsAdvisor.Advise(disabled, modern).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

@@ -46,6 +46,7 @@ public class AdvisorCatalogGuardTests
         "CpuAffinityAdvisor",
         "CpuCStatesAdvisor",
         "CpuCoreAdvisor",
+        "CpuMitigationsAdvisor",
         "DefaultCommunicationDeviceAdvisor",
         "DeliveryOptimizationAdvisor",
         "DiskSpaceAdvisor",
