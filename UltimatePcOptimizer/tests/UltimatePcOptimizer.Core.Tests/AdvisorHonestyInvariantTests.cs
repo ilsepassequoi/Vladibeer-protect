@@ -929,6 +929,11 @@ public class AdvisorHonestyInvariantTests
                  System.Enum.GetValues(typeof(ThreadedOptimizationSetting)))
             foreach (var troubleshoot in new[] { true, false })
                 yield return ThreadedOptimizationAdvisor.Advise(setting, troubleshoot).Advice;
+
+        // Profondeur de bits audio — choix de format, jamais de cadence
+        foreach (AudioBitDepth depth in System.Enum.GetValues(typeof(AudioBitDepth)))
+            foreach (var glitches in new[] { true, false })
+                yield return AudioBitDepthAdvisor.Advise(depth, glitches).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

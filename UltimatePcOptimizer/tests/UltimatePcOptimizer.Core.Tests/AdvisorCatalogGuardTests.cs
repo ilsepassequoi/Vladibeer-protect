@@ -27,6 +27,7 @@ public class AdvisorCatalogGuardTests
         "AngleSnappingAdvisor",
         "AntiAliasingAdvisor",
         "AntivirusExclusionAdvisor",
+        "AudioBitDepthAdvisor",
         "AudioEnhancementsAdvisor",
         "AudioExclusiveModeAdvisor",
         "AudioSampleRateAdvisor",
