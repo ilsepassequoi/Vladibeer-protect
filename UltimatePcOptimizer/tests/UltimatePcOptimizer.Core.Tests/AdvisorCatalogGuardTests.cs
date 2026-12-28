@@ -95,6 +95,7 @@ public class AdvisorCatalogGuardTests
         "MultiPlaneOverlayAdvisor",
         "MuxSwitchAdvisor",
         "NagleAdvisor",
+        "NatTypeAdvisor",
         "NetworkAdapterTuningAdvisor",
         "NetworkLinkAdvisor",
         "NetworkThrottlingIndexAdvisor",

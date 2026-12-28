@@ -782,6 +782,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var divisor in new[] { true, false })
                 foreach (var enabled in new[] { true, false })
                     yield return IntegerScalingAdvisor.Advise(below, divisor, enabled).Advice;
+
+        // Type de NAT — connectivité, jamais de cadence
+        foreach (var nat in new[] { NatType.Open, NatType.Moderate, NatType.Strict, NatType.Unknown })
+            foreach (var issues in new[] { true, false })
+                yield return NatTypeAdvisor.Advise(nat, issues).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
