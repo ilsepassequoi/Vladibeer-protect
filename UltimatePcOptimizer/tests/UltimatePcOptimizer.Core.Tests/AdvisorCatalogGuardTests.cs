@@ -120,6 +120,7 @@ public class AdvisorCatalogGuardTests
         "QosDscpAdvisor",
         "RawInputAdvisor",
         "RayTracingAdvisor",
+        "ReceiveSideScalingAdvisor",
         "ReflectionsAdvisor",
         "RefreshRateAdvisor",
         "RefreshRateSelectionAdvisor",

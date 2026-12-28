@@ -863,6 +863,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var lensFlare in new[] { true, false })
                 foreach (var clarity in new[] { true, false })
                     yield return BloomLensFlareAdvisor.Advise(bloom, lensFlare, clarity).Advice;
+
+        // RSS (carte réseau) — traitement des paquets, jamais de cadence
+        foreach (var supported in new[] { true, false })
+            foreach (var enabled in new[] { true, false })
+                yield return ReceiveSideScalingAdvisor.Advise(supported, enabled).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
