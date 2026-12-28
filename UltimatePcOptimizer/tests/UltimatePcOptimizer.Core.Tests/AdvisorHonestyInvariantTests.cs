@@ -868,6 +868,11 @@ public class AdvisorHonestyInvariantTests
         foreach (var supported in new[] { true, false })
             foreach (var enabled in new[] { true, false })
                 yield return ReceiveSideScalingAdvisor.Advise(supported, enabled).Advice;
+
+        // Périphérique de communication par défaut — routage audio, jamais de cadence
+        foreach (var same in new[] { true, false })
+            foreach (var intentional in new[] { true, false })
+                yield return DefaultCommunicationDeviceAdvisor.Advise(same, intentional).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
