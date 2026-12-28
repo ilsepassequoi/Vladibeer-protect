@@ -940,6 +940,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var bothers in new[] { true, false })
                 foreach (var limited in new[] { true, false })
                     yield return FieldOfViewAdvisor.Advise(scenario, bothers, limited).Advice;
+
+        // Ombrage à taux variable (VRS) — levier de temps GPU, jamais de cadence promise
+        foreach (VrsSetting setting in System.Enum.GetValues(typeof(VrsSetting)))
+            foreach (var bound in new[] { true, false })
+                foreach (var artifacts in new[] { true, false })
+                    yield return VariableRateShadingAdvisor.Advise(setting, bound, artifacts).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
