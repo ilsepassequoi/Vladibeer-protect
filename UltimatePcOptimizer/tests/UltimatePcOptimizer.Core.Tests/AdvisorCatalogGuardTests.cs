@@ -117,6 +117,7 @@ public class AdvisorCatalogGuardTests
         "PcieLinkAdvisor",
         "PointerPrecisionAdvisor",
         "PointerSpeedAdvisor",
+        "PowerModeSliderAdvisor",
         "PowerPlanAdvisor",
         "PowerSourceAdvisor",
         "PowerThrottlingAdvisor",

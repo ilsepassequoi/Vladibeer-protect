@@ -900,6 +900,13 @@ public class AdvisorHonestyInvariantTests
             foreach (var uses in new[] { true, false })
                 foreach (var hover in new[] { true, false })
                     yield return WidgetsBoardAdvisor.Advise(enabled, uses, hover).Advice;
+
+        // Curseur de mode d'alimentation — biais énergétique, jamais de cadence
+        foreach (var slider in new[] { true, false })
+            foreach (WindowsPowerMode setting in System.Enum.GetValues(typeof(WindowsPowerMode)))
+                foreach (var ac in new[] { true, false })
+                    foreach (var laptop in new[] { true, false })
+                        yield return PowerModeSliderAdvisor.Advise(slider, setting, ac, laptop).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
