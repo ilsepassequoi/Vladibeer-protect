@@ -984,6 +984,12 @@ public class AdvisorHonestyInvariantTests
         foreach (var enabled in new[] { true, false })
             foreach (var conflict in new[] { true, false })
                 yield return HardwareAccelerationAdvisor.Advise(enabled, conflict).Advice;
+
+        // Cadence du flux diffusé — qualité du flux, jamais de cadence JEU promise
+        foreach (StreamFrameRate rate in System.Enum.GetValues(typeof(StreamFrameRate)))
+            foreach (var fast in new[] { true, false })
+                foreach (var starved in new[] { true, false })
+                    yield return StreamFrameRateAdvisor.Advise(rate, fast, starved).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

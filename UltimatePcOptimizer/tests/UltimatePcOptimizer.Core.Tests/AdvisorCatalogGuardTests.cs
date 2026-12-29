@@ -157,6 +157,7 @@ public class AdvisorCatalogGuardTests
         "SrgbClampAdvisor",
         "StorageOptimizeAdvisor",
         "StreamAudioBitrateAdvisor",
+        "StreamFrameRateAdvisor",
         "StreamHealthAdvisor",
         "StreamKeyframeAdvisor",
         "StreamOutputDownscaleAdvisor",
