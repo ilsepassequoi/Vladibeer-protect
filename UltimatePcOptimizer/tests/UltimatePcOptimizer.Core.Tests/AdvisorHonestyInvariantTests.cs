@@ -946,6 +946,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var bound in new[] { true, false })
                 foreach (var artifacts in new[] { true, false })
                     yield return VariableRateShadingAdvisor.Advise(setting, bound, artifacts).Advice;
+
+        // Qualité des particules / effets — levier GPU des scènes chargées, jamais de cadence promise
+        foreach (ParticleQualityLevel level in System.Enum.GetValues(typeof(ParticleQualityLevel)))
+            foreach (var bound in new[] { true, false })
+                foreach (UsageScenario scenario in System.Enum.GetValues(typeof(UsageScenario)))
+                    yield return ParticleQualityAdvisor.Advise(level, bound, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

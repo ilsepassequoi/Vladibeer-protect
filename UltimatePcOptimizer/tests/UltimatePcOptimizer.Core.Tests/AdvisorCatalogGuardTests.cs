@@ -119,6 +119,7 @@ public class AdvisorCatalogGuardTests
         "PagefileAdvisor",
         "PcieAspmAdvisor",
         "PcieLinkAdvisor",
+        "ParticleQualityAdvisor",
         "PointerPrecisionAdvisor",
         "PointerSpeedAdvisor",
         "PowerModeSliderAdvisor",
