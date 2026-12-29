@@ -996,6 +996,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var cooling in new[] { true, false })
                 foreach (var validated in new[] { true, false })
                     yield return PrecisionBoostOverdriveAdvisor.Advise(state, cooling, validated).Advice;
+
+        // Capture webcam (source distincte) — coût USB/CPU, jamais de cadence JEU promise
+        foreach (WebcamOutputLevel level in System.Enum.GetValues(typeof(WebcamOutputLevel)))
+            foreach (var sixty in new[] { true, false })
+                foreach (var prominent in new[] { true, false })
+                    yield return WebcamCaptureAdvisor.Advise(level, sixty, prominent).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

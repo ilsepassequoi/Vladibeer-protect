@@ -182,6 +182,7 @@ public class AdvisorCatalogGuardTests
         "VariableRateShadingAdvisor",
         "VramCapacityAdvisor",
         "WaterQualityAdvisor",
+        "WebcamCaptureAdvisor",
         "WidgetsBoardAdvisor",
         "WindowsKeyLockAdvisor",
         "WindowsUpdateInterruptionAdvisor",
