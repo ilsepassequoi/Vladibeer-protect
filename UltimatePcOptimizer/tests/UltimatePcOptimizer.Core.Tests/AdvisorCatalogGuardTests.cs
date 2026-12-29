@@ -79,6 +79,7 @@ public class AdvisorCatalogGuardTests
         "GpuOverclockAdvisor",
         "GpuSchedulingAdvisor",
         "HairQualityAdvisor",
+        "HardwareAccelerationAdvisor",
         "HdrAdvisor",
         "HeadsetAudioConnectionAdvisor",
         "ImageSharpeningAdvisor",

@@ -979,6 +979,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var cpuBound in new[] { true, false })
                 foreach (var gpuPhysics in new[] { true, false })
                     yield return PhysicsQualityAdvisor.Advise(level, cpuBound, gpuPhysics).Advice;
+
+        // Accélération matérielle des applications — anti-placebo, jamais de cadence promise
+        foreach (var enabled in new[] { true, false })
+            foreach (var conflict in new[] { true, false })
+                yield return HardwareAccelerationAdvisor.Advise(enabled, conflict).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
