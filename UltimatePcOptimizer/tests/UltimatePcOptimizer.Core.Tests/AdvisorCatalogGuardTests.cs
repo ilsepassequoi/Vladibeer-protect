@@ -156,6 +156,7 @@ public class AdvisorCatalogGuardTests
         "SpatialAudioAdvisor",
         "SqmShaperAdvisor",
         "SrgbClampAdvisor",
+        "SteamInputAdvisor",
         "StorageOptimizeAdvisor",
         "StreamAudioBitrateAdvisor",
         "StreamFrameRateAdvisor",

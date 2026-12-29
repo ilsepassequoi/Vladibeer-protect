@@ -1002,6 +1002,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var sixty in new[] { true, false })
                 foreach (var prominent in new[] { true, false })
                     yield return WebcamCaptureAdvisor.Advise(level, sixty, prominent).Advice;
+
+        // Steam Input (couche logicielle de remappage) — latence d'entrée/compat, jamais de cadence promise
+        foreach (var enabled in new[] { true, false })
+            foreach (var native in new[] { true, false })
+                foreach (var needs in new[] { true, false })
+                    yield return SteamInputAdvisor.Advise(enabled, native, needs).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
