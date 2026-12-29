@@ -990,6 +990,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var fast in new[] { true, false })
                 foreach (var starved in new[] { true, false })
                     yield return StreamFrameRateAdvisor.Advise(rate, fast, starved).Advice;
+
+        // Precision Boost Overdrive / Curve Optimizer — réglage avancé, jamais de cadence promise
+        foreach (PboState state in System.Enum.GetValues(typeof(PboState)))
+            foreach (var cooling in new[] { true, false })
+                foreach (var validated in new[] { true, false })
+                    yield return PrecisionBoostOverdriveAdvisor.Advise(state, cooling, validated).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

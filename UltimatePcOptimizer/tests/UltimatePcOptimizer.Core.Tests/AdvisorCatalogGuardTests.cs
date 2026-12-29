@@ -131,6 +131,7 @@ public class AdvisorCatalogGuardTests
         "PowerPlanAdvisor",
         "PowerSourceAdvisor",
         "PowerThrottlingAdvisor",
+        "PrecisionBoostOverdriveAdvisor",
         "ProcessPriorityAdvisor",
         "PsuAdequacyAdvisor",
         "QosDscpAdvisor",
