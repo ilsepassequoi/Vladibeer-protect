@@ -958,6 +958,11 @@ public class AdvisorHonestyInvariantTests
             foreach (var bound in new[] { true, false })
                 foreach (UsageScenario scenario in System.Enum.GetValues(typeof(UsageScenario)))
                     yield return FoliageQualityAdvisor.Advise(level, bound, scenario).Advice;
+
+        // Densité de foule / PNJ — levier CPU des scènes peuplées, jamais de cadence promise
+        foreach (CrowdDensityLevel level in System.Enum.GetValues(typeof(CrowdDensityLevel)))
+            foreach (var cpuBound in new[] { true, false })
+                yield return CrowdDensityAdvisor.Advise(level, cpuBound).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
