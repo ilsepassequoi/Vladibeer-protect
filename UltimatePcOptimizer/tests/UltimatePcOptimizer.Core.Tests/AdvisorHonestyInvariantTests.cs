@@ -952,6 +952,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var bound in new[] { true, false })
                 foreach (UsageScenario scenario in System.Enum.GetValues(typeof(UsageScenario)))
                     yield return ParticleQualityAdvisor.Advise(level, bound, scenario).Advice;
+
+        // Qualité de la végétation / du feuillage — levier des mondes ouverts, jamais de cadence promise
+        foreach (FoliageQualityLevel level in System.Enum.GetValues(typeof(FoliageQualityLevel)))
+            foreach (var bound in new[] { true, false })
+                foreach (UsageScenario scenario in System.Enum.GetValues(typeof(UsageScenario)))
+                    yield return FoliageQualityAdvisor.Advise(level, bound, scenario).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
