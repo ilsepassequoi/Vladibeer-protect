@@ -973,6 +973,12 @@ public class AdvisorHonestyInvariantTests
         foreach (HairQualityLevel level in System.Enum.GetValues(typeof(HairQualityLevel)))
             foreach (var gpuBound in new[] { true, false })
                 yield return HairQualityAdvisor.Advise(level, gpuBound).Advice;
+
+        // Qualité de la physique — levier CPU/GPU des scènes de destruction, jamais de cadence promise
+        foreach (PhysicsQualityLevel level in System.Enum.GetValues(typeof(PhysicsQualityLevel)))
+            foreach (var cpuBound in new[] { true, false })
+                foreach (var gpuPhysics in new[] { true, false })
+                    yield return PhysicsQualityAdvisor.Advise(level, cpuBound, gpuPhysics).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
