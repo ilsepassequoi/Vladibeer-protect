@@ -963,6 +963,11 @@ public class AdvisorHonestyInvariantTests
         foreach (CrowdDensityLevel level in System.Enum.GetValues(typeof(CrowdDensityLevel)))
             foreach (var cpuBound in new[] { true, false })
                 yield return CrowdDensityAdvisor.Advise(level, cpuBound).Advice;
+
+        // Qualité de l'eau — levier GPU des scènes d'eau, jamais de cadence promise
+        foreach (WaterQualityLevel level in System.Enum.GetValues(typeof(WaterQualityLevel)))
+            foreach (var gpuBound in new[] { true, false })
+                yield return WaterQualityAdvisor.Advise(level, gpuBound).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

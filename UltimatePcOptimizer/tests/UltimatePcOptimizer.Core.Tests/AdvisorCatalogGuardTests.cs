@@ -176,6 +176,7 @@ public class AdvisorCatalogGuardTests
         "UsbSelectiveSuspendAdvisor",
         "VariableRateShadingAdvisor",
         "VramCapacityAdvisor",
+        "WaterQualityAdvisor",
         "WidgetsBoardAdvisor",
         "WindowsKeyLockAdvisor",
         "WindowsUpdateInterruptionAdvisor",
