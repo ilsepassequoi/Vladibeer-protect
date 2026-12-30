@@ -1032,6 +1032,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var inconsistent in new[] { true, false })
                 foreach (var pumping in new[] { true, false })
                     yield return MicCompressorAdvisor.Advise(enabled, inconsistent, pumping).Advice;
+
+        // Limiteur du micro — protection contre la distorsion, jamais de cadence promise
+        foreach (var enabled in new[] { true, false })
+            foreach (var clipping in new[] { true, false })
+                foreach (var squashing in new[] { true, false })
+                    yield return MicLimiterAdvisor.Advise(enabled, clipping, squashing).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
