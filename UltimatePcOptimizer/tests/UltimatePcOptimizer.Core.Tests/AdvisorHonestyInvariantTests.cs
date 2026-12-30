@@ -1038,6 +1038,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var clipping in new[] { true, false })
                 foreach (var squashing in new[] { true, false })
                     yield return MicLimiterAdvisor.Advise(enabled, clipping, squashing).Advice;
+
+        // Écoute de contrôle du micro — confort de réglage, jamais de cadence promise
+        foreach (var enabled in new[] { true, false })
+            foreach (var headphones in new[] { true, false })
+                foreach (var echo in new[] { true, false })
+                    yield return MicMonitoringAdvisor.Advise(enabled, headphones, echo).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
