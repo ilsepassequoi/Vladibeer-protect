@@ -67,6 +67,7 @@ public class AdvisorCatalogGuardTests
         "DrawDistanceAdvisor",
         "DriverBranchAdvisor",
         "EncoderPresetAdvisor",
+        "EncoderSelectionAdvisor",
         "FanCurveAdvisor",
         "FastStartupAdvisor",
         "FastSyncAdvisor",

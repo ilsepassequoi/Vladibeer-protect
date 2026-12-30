@@ -1050,6 +1050,13 @@ public class AdvisorHonestyInvariantTests
             foreach (var studio in new[] { true, false })
                 foreach (var forgo in new[] { true, false })
                     yield return StreamPreviewRenderAdvisor.Advise(tight, studio, forgo).Advice;
+
+        // Choix du moteur d'encodage — libère du CPU, jamais de cadence promise
+        foreach (var hw in new[] { true, false })
+            foreach (var x264 in new[] { true, false })
+                foreach (var tight in new[] { true, false })
+                    foreach (var dedicated in new[] { true, false })
+                        yield return EncoderSelectionAdvisor.Advise(hw, x264, tight, dedicated).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
