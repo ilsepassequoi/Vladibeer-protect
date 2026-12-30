@@ -1075,6 +1075,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var pinned in new[] { true, false })
                 foreach (var tested in new[] { true, false })
                     yield return IngestServerAdvisor.Advise(drops, pinned, tested).Advice;
+
+        // Délai de diffusion — protection anti-sniping vs interactivité, jamais de cadence promise
+        foreach (var sniping in new[] { true, false })
+            foreach (var delay in new[] { true, false })
+                foreach (var interactive in new[] { true, false })
+                    yield return StreamDelayAdvisor.Advise(sniping, delay, interactive).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
