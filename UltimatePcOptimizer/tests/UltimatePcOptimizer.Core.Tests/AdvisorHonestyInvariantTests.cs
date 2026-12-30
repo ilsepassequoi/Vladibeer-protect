@@ -1051,6 +1051,12 @@ public class AdvisorHonestyInvariantTests
                 foreach (var imbalanced in new[] { true, false })
                     yield return MicMonoDownmixAdvisor.Advise(stereo, genuineStereo, imbalanced).Advice;
 
+        // Mode d'activation du micro — confidentialité des communications, jamais de cadence promise
+        foreach (var vad in new[] { true, false })
+            foreach (var concern in new[] { true, false })
+                foreach (var spareKey in new[] { true, false })
+                    yield return MicActivationModeAdvisor.Advise(vad, concern, spareKey).Advice;
+
         // Rendu de l'aperçu du logiciel de diffusion — coût GPU au rendu, jamais de cadence promise
         foreach (var tight in new[] { true, false })
             foreach (var studio in new[] { true, false })

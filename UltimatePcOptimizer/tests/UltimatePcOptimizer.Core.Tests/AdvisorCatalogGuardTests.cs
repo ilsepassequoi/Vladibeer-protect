@@ -100,6 +100,7 @@ public class AdvisorCatalogGuardTests
         "MemoryCompressionAdvisor",
         "MemoryIntegrityAdvisor",
         "MemoryProfileAdvisor",
+        "MicActivationModeAdvisor",
         "MicCompressorAdvisor",
         "MicLimiterAdvisor",
         "MicMonitoringAdvisor",
