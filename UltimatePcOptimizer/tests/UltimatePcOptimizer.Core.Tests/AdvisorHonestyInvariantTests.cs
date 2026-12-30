@@ -1045,6 +1045,12 @@ public class AdvisorHonestyInvariantTests
                 foreach (var echo in new[] { true, false })
                     yield return MicMonitoringAdvisor.Advise(enabled, headphones, echo).Advice;
 
+        // Downmix mono du micro — clarté de la voix, jamais de cadence promise
+        foreach (var stereo in new[] { true, false })
+            foreach (var genuineStereo in new[] { true, false })
+                foreach (var imbalanced in new[] { true, false })
+                    yield return MicMonoDownmixAdvisor.Advise(stereo, genuineStereo, imbalanced).Advice;
+
         // Rendu de l'aperçu du logiciel de diffusion — coût GPU au rendu, jamais de cadence promise
         foreach (var tight in new[] { true, false })
             foreach (var studio in new[] { true, false })
