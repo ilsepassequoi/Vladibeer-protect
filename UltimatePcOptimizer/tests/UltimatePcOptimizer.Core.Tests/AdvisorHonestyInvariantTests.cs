@@ -1020,6 +1020,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var highFps in new[] { true, false })
                 foreach (var inactive in new[] { true, false })
                     yield return BrowserSourceAdvisor.Advise(has, highFps, inactive).Advice;
+
+        // Porte de bruit du micro — clarté de la voix, jamais de cadence promise
+        foreach (var enabled in new[] { true, false })
+            foreach (var bleed in new[] { true, false })
+                foreach (var clip in new[] { true, false })
+                    yield return MicNoiseGateAdvisor.Advise(enabled, bleed, clip).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
