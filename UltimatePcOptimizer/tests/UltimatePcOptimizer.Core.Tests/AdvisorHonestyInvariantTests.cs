@@ -1026,6 +1026,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var bleed in new[] { true, false })
                 foreach (var clip in new[] { true, false })
                     yield return MicNoiseGateAdvisor.Advise(enabled, bleed, clip).Advice;
+
+        // Compresseur du micro — constance de la voix, jamais de cadence promise
+        foreach (var enabled in new[] { true, false })
+            foreach (var inconsistent in new[] { true, false })
+                foreach (var pumping in new[] { true, false })
+                    yield return MicCompressorAdvisor.Advise(enabled, inconsistent, pumping).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
