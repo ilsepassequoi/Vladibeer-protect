@@ -1069,6 +1069,12 @@ public class AdvisorHonestyInvariantTests
                 foreach (var tight in new[] { true, false })
                     foreach (var dedicated in new[] { true, false })
                         yield return EncoderSelectionAdvisor.Advise(hw, x264, tight, dedicated).Advice;
+
+        // Choix du serveur d'ingestion — réduit les images perdues, jamais de cadence promise
+        foreach (var drops in new[] { true, false })
+            foreach (var pinned in new[] { true, false })
+                foreach (var tested in new[] { true, false })
+                    yield return IngestServerAdvisor.Advise(drops, pinned, tested).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
