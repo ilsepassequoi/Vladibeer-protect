@@ -1044,6 +1044,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var headphones in new[] { true, false })
                 foreach (var echo in new[] { true, false })
                     yield return MicMonitoringAdvisor.Advise(enabled, headphones, echo).Advice;
+
+        // Rendu de l'aperçu du logiciel de diffusion — coût GPU au rendu, jamais de cadence promise
+        foreach (var tight in new[] { true, false })
+            foreach (var studio in new[] { true, false })
+                foreach (var forgo in new[] { true, false })
+                    yield return StreamPreviewRenderAdvisor.Advise(tight, studio, forgo).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
