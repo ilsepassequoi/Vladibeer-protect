@@ -1008,6 +1008,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var native in new[] { true, false })
                 foreach (var needs in new[] { true, false })
                     yield return SteamInputAdvisor.Advise(enabled, native, needs).Advice;
+
+        // Méthode de capture du logiciel de diffusion — efficacité/fiabilité, jamais de cadence promise
+        foreach (StreamCaptureMethod method in System.Enum.GetValues(typeof(StreamCaptureMethod)))
+            foreach (var needsMore in new[] { true, false })
+                foreach (var hook in new[] { true, false })
+                    yield return StreamCaptureMethodAdvisor.Advise(method, needsMore, hook).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

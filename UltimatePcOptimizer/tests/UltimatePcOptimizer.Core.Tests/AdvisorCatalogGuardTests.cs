@@ -159,6 +159,7 @@ public class AdvisorCatalogGuardTests
         "SteamInputAdvisor",
         "StorageOptimizeAdvisor",
         "StreamAudioBitrateAdvisor",
+        "StreamCaptureMethodAdvisor",
         "StreamFrameRateAdvisor",
         "StreamHealthAdvisor",
         "StreamKeyframeAdvisor",
