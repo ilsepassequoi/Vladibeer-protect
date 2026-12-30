@@ -1014,6 +1014,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var needsMore in new[] { true, false })
                 foreach (var hook in new[] { true, false })
                     yield return StreamCaptureMethodAdvisor.Advise(method, needsMore, hook).Advice;
+
+        // Sources navigateur du logiciel de diffusion — surcharge CPU/GPU, jamais de cadence promise
+        foreach (var has in new[] { true, false })
+            foreach (var highFps in new[] { true, false })
+                foreach (var inactive in new[] { true, false })
+                    yield return BrowserSourceAdvisor.Advise(has, highFps, inactive).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

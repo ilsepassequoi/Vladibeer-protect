@@ -34,6 +34,7 @@ public class AdvisorCatalogGuardTests
         "BFramesAdvisor",
         "BacklightStrobingAdvisor",
         "BloomLensFlareAdvisor",
+        "BrowserSourceAdvisor",
         "CaseAirflowAdvisor",
         "CloudSyncAdvisor",
         "CommunicationsDuckingAdvisor",
