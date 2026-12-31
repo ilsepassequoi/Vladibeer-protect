@@ -159,6 +159,7 @@ public class AdvisorCatalogGuardTests
         "ReflectionsAdvisor",
         "RefreshRateAdvisor",
         "RefreshRateSelectionAdvisor",
+        "ReplayBufferAdvisor",
         "ResizableBarAdvisor",
         "ResolutionScalingAdvisor",
         "RestorePointAdvisor",
