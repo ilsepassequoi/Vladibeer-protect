@@ -95,6 +95,7 @@ public class AdvisorCatalogGuardTests
         "Ipv6Advisor",
         "JumboFramesAdvisor",
         "KeyboardActuationAdvisor",
+        "KeyboardConnectionAdvisor",
         "KeyboardPollingAdvisor",
         "KeyboardRolloverAdvisor",
         "LaunchOptionsAdvisor",

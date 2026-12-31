@@ -495,6 +495,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var scenario in Scenarios)
                 yield return MouseConnectionAdvisor.Advise(connection, scenario).Advice;
 
+        // Connexion clavier — latence d'entrée, par scénario
+        foreach (var connection in new[] { KeyboardConnection.Wired, KeyboardConnection.Dongle24Ghz,
+                     KeyboardConnection.Bluetooth })
+            foreach (var scenario in Scenarios)
+                yield return KeyboardConnectionAdvisor.Advise(connection, scenario).Advice;
+
         // Méthode de plafonnement des FPS — latence, jamais de cadence promise
         foreach (var inUse in new[] { true, false })
             foreach (var loc in new[] { FrameCapLocation.InGameLimiter, FrameCapLocation.ExternalLimiter,
