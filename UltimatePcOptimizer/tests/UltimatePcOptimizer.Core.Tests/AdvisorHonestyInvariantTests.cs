@@ -1093,6 +1093,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var differ in new[] { true, false })
                 foreach (var stutter in new[] { true, false })
                     yield return MixedRefreshRateAdvisor.Advise(multi, differ, stutter).Advice;
+
+        // Suite logicielle de périphériques en tâche de fond — anti-hype, jamais de cadence promise
+        foreach (var running in new[] { true, false })
+            foreach (var relied in new[] { true, false })
+                foreach (var tight in new[] { true, false })
+                    yield return PeripheralSoftwareOverheadAdvisor.Advise(running, relied, tight).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
