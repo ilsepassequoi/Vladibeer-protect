@@ -1,0 +1,15 @@
+# Build output
+bin/
+obj/
+build/publish-*/
+*.user
+*.suo
+.vs/
+
+# Publish artifacts (rebuild with docs/BUILD.md — never commit the ~150 MB exe)
+publish/
+*.exe
+*.pdb
+
+# Local app data captured during manual testing
+*.log

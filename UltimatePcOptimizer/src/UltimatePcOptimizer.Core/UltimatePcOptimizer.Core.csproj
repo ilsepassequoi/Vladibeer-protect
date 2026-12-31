@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Platform-neutral on purpose: this project holds domain models, the
+         rules engine, audit orchestration and reporting. It builds and is
+         unit-tested on any OS (incl. the Linux CI used to author it). All
+         Windows-specific collection lives behind the interfaces in
+         Abstractions/ and is implemented in SystemInsight.Windows. -->
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="UltimatePcOptimizer.Core.Tests" />
+  </ItemGroup>
+
+</Project>
