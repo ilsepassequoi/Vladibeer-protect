@@ -513,6 +513,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var tight in new[] { true, false })
                 yield return ChromaKeyAdvisor.Advise(method, tight).Advice;
 
+        // Conversion SDR vers HDR (Auto HDR / RTX HDR) — qualité d'image, jamais de FPS
+        foreach (var hdr in new[] { true, false })
+            foreach (var conv in new[] { true, false })
+                foreach (var wrong in new[] { true, false })
+                    yield return AutoHdrAdvisor.Advise(hdr, conv, wrong).Advice;
+
         // Sous-échantillonnage chroma — fidélité couleur / netteté du texte
         foreach (var format in new[] { ChromaFormat.Full444, ChromaFormat.Reduced422, ChromaFormat.Reduced420 })
             yield return ChromaSubsamplingAdvisor.Advise(format).Advice;
