@@ -1081,6 +1081,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var delay in new[] { true, false })
                 foreach (var interactive in new[] { true, false })
                     yield return StreamDelayAdvisor.Advise(sniping, delay, interactive).Advice;
+
+        // Mode de latence de la plateforme — expérience spectateur, jamais de cadence promise
+        foreach (var on in new[] { true, false })
+            foreach (var interaction in new[] { true, false })
+                foreach (var buffering in new[] { true, false })
+                    yield return StreamLatencyModeAdvisor.Advise(on, interaction, buffering).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);

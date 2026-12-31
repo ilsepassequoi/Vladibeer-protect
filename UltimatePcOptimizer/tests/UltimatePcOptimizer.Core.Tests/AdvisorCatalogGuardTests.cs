@@ -173,6 +173,7 @@ public class AdvisorCatalogGuardTests
         "StreamFrameRateAdvisor",
         "StreamHealthAdvisor",
         "StreamKeyframeAdvisor",
+        "StreamLatencyModeAdvisor",
         "StreamOutputDownscaleAdvisor",
         "StreamPreviewRenderAdvisor",
         "StreamRateControlAdvisor",
