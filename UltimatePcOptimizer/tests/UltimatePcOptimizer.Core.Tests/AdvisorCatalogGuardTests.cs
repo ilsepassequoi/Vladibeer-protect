@@ -76,6 +76,7 @@ public class AdvisorCatalogGuardTests
         "FieldOfViewAdvisor",
         "FocusAssistAdvisor",
         "FoliageQualityAdvisor",
+        "FrameCapMethodAdvisor",
         "FrameGenerationAdvisor",
         "FullscreenOptimizationsAdvisor",
         "GameDriveMediaAdvisor",

@@ -495,6 +495,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var scenario in Scenarios)
                 yield return MouseConnectionAdvisor.Advise(connection, scenario).Advice;
 
+        // Méthode de plafonnement des FPS — latence, jamais de cadence promise
+        foreach (var inUse in new[] { true, false })
+            foreach (var loc in new[] { FrameCapLocation.InGameLimiter, FrameCapLocation.ExternalLimiter,
+                         FrameCapLocation.DriverLimiter })
+                yield return FrameCapMethodAdvisor.Advise(inUse, loc).Advice;
+
         // Sous-échantillonnage chroma — fidélité couleur / netteté du texte
         foreach (var format in new[] { ChromaFormat.Full444, ChromaFormat.Reduced422, ChromaFormat.Reduced420 })
             yield return ChromaSubsamplingAdvisor.Advise(format).Advice;
