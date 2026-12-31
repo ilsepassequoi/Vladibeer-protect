@@ -507,6 +507,12 @@ public class AdvisorHonestyInvariantTests
                          FrameCapLocation.DriverLimiter })
                 yield return FrameCapMethodAdvisor.Advise(inUse, loc).Advice;
 
+        // Méthode de suppression d'arrière-plan (chroma key / IA) — charge & qualité, jamais de FPS
+        foreach (var method in new[] { BackgroundRemovalMethod.None, BackgroundRemovalMethod.ChromaKeyWithScreen,
+                     BackgroundRemovalMethod.ChromaKeyNoScreen, BackgroundRemovalMethod.AiSoftwareRemoval })
+            foreach (var tight in new[] { true, false })
+                yield return ChromaKeyAdvisor.Advise(method, tight).Advice;
+
         // Sous-échantillonnage chroma — fidélité couleur / netteté du texte
         foreach (var format in new[] { ChromaFormat.Full444, ChromaFormat.Reduced422, ChromaFormat.Reduced420 })
             yield return ChromaSubsamplingAdvisor.Advise(format).Advice;
