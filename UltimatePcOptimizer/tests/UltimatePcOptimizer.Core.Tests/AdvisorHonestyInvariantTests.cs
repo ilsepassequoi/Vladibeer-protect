@@ -1105,6 +1105,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var crackle in new[] { true, false })
                 foreach (var latency in new[] { true, false })
                     yield return AudioBufferSizeAdvisor.Advise(adjustable, crackle, latency).Advice;
+
+        // Voie d'affichage d'une source capturée — latence d'entrée, jamais de cadence promise
+        foreach (var card in new[] { true, false })
+            foreach (var preview in new[] { true, false })
+                foreach (var passthrough in new[] { true, false })
+                    yield return CaptureCardPassthroughAdvisor.Advise(card, preview, passthrough).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
