@@ -102,6 +102,7 @@ public class AdvisorCatalogGuardTests
         "KeyboardRolloverAdvisor",
         "LaunchOptionsAdvisor",
         "LiveWallpaperAdvisor",
+        "LocalDimmingAdvisor",
         "MaximumProcessorStateAdvisor",
         "MemoryCapacityAdvisor",
         "MemoryCompressionAdvisor",

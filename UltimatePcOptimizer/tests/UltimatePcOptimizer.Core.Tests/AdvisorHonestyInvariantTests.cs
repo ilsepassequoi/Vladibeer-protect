@@ -525,6 +525,13 @@ public class AdvisorHonestyInvariantTests
                 foreach (var enc in new[] { true, false })
                     yield return ReplayBufferAdvisor.Advise(en, used, enc).Advice;
 
+        // Gradation locale (local dimming / FALD) — contraste côté affichage, jamais de FPS
+        foreach (var sup in new[] { true, false })
+            foreach (var en in new[] { true, false })
+                foreach (var scenario in Scenarios)
+                    foreach (var sym in new[] { true, false })
+                        yield return LocalDimmingAdvisor.Advise(sup, en, scenario, sym).Advice;
+
         // Sous-échantillonnage chroma — fidélité couleur / netteté du texte
         foreach (var format in new[] { ChromaFormat.Full444, ChromaFormat.Reduced422, ChromaFormat.Reduced420 })
             yield return ChromaSubsamplingAdvisor.Advise(format).Advice;
