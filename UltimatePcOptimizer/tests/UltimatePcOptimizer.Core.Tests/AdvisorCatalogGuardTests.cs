@@ -109,6 +109,7 @@ public class AdvisorCatalogGuardTests
         "MicNoiseGateAdvisor",
         "MicNoiseSuppressionAdvisor",
         "MinimumProcessorStateAdvisor",
+        "MixedRefreshRateAdvisor",
         "MmcssResponsivenessAdvisor",
         "MonitorInputLagModeAdvisor",
         "MonitorOverdriveAdvisor",

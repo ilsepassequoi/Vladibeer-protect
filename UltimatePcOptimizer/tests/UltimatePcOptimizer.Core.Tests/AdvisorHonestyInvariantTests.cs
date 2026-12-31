@@ -1087,6 +1087,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var interaction in new[] { true, false })
                 foreach (var buffering in new[] { true, false })
                     yield return StreamLatencyModeAdvisor.Advise(on, interaction, buffering).Advice;
+
+        // Fréquences multi-écrans discordantes — régularité d'affichage, jamais de cadence promise
+        foreach (var multi in new[] { true, false })
+            foreach (var differ in new[] { true, false })
+                foreach (var stutter in new[] { true, false })
+                    yield return MixedRefreshRateAdvisor.Advise(multi, differ, stutter).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
