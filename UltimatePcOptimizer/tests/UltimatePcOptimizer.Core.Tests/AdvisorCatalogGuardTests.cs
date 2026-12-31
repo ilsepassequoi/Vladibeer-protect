@@ -28,6 +28,7 @@ public class AdvisorCatalogGuardTests
         "AntiAliasingAdvisor",
         "AntivirusExclusionAdvisor",
         "AudioBitDepthAdvisor",
+        "AudioBufferSizeAdvisor",
         "AudioEnhancementsAdvisor",
         "AudioExclusiveModeAdvisor",
         "AudioSampleRateAdvisor",

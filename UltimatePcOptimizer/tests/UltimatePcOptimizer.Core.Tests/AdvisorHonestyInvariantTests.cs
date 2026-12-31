@@ -1099,6 +1099,12 @@ public class AdvisorHonestyInvariantTests
             foreach (var relied in new[] { true, false })
                 foreach (var tight in new[] { true, false })
                     yield return PeripheralSoftwareOverheadAdvisor.Advise(running, relied, tight).Advice;
+
+        // Taille du tampon audio — latence/propreté audio, jamais de cadence promise
+        foreach (var adjustable in new[] { true, false })
+            foreach (var crackle in new[] { true, false })
+                foreach (var latency in new[] { true, false })
+                    yield return AudioBufferSizeAdvisor.Advise(adjustable, crackle, latency).Advice;
     }
 
     private static long Gib(double g) => (long)(g * 1024d * 1024d * 1024d);
